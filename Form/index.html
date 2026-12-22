@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Grievance Form | Smart Consumer Solution (SCS-HELP)</title>
+    
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="canonical" href="https://www.scshelp.in/Form">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Digital consumer grievance filing terminal for Smart Consumer Solution (SCS-HELP). Submit your dispute for 100% free legal diagnostic and notice drafting.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        scs: { green: '#10b981', blue: '#0284c7', darkBg: '#030712', cardDark: '#0b1329', gold: '#fbbf24' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-scs-darkBg dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-scs-blue selection:text-white transition-colors duration-300">
+
+    <!-- TOP CONTROL BAR (THEME & LANGUAGE ONLY) -->
+    <div class="bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-800 px-4 py-2 flex justify-between items-center text-xs">
+        <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="font-bold text-scs-blue hover:underline flex items-center gap-1.5">
+            <i class="fas fa-arrow-left"></i> <span id="backHome">Back to Home</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <button onclick="translateLang()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fas fa-globe text-scs-blue"></i> <span id="langLabel">EN / HI</span></button>
+            <button onclick="switchTheme()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-xs"><i class="fas fa-moon text-scs-blue"></i></button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-white/90 dark:bg-scs-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="SCS Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <span class="text-base sm:text-lg font-black text-slate-900 dark:text-white uppercase block leading-none">Smart Consumer Solution</span>
+                    <span class="text-[9px] font-bold text-scs-blue tracking-widest uppercase block mt-1">Official Grievance Desk</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="text-xs font-bold px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-scs-blue">Track Status</a>
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="text-xs font-bold px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:text-scs-blue">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY: COMPLAINT FILING TERMINAL -->
+    <main class="max-w-3xl w-full mx-auto px-4 py-10 sm:py-16 my-auto text-center">
+        <div class="bg-white dark:bg-scs-cardDark p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl relative overflow-hidden space-y-6">
+            
+            <div class="w-16 h-16 rounded-2xl bg-scs-blue/10 flex items-center justify-center text-scs-blue text-3xl mx-auto">
+                <i class="fas fa-file-pen"></i>
+            </div>
+
+            <div class="space-y-2">
+                <span class="inline-block bg-scs-blue/10 text-scs-blue border border-scs-blue/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Official Digital Intake Terminal
+                </span>
+                <h1 id="pageTitle" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                    File Consumer Complaint Online
+                </h1>
+                <p id="pageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto leading-relaxed">
+                    Click the button below to complete your grievance dossier. Preliminary legal evaluation and case diagnostic is 100% free of charge.
+                </p>
+            </div>
+
+            <!-- PRIMARY BUTTON TO FILL FORM (UPDATED GOOGLE FORM LINK + IFRAME BYPASS) -->
+            <div class="pt-2 space-y-2">
+                <a id="directFormBtn" href="https://forms.gle/9yDssGbHBUgBDaQHA" target="_blank" rel="noopener noreferrer" onclick="openExternalForm(event, 'https://forms.gle/9yDssGbHBUgBDaQHA')" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-scs-blue hover:bg-blue-600 text-white font-black px-8 py-4 rounded-xl text-sm uppercase tracking-wider shadow-lg shadow-scs-blue/20 transition transform hover:-translate-y-0.5 active:scale-95">
+                    <span id="btnFormText">Fill Complaint Form</span>
+                    <i class="fas fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+                <p class="text-[11px] text-slate-400">
+                    Direct Link: <a href="https://forms.gle/9yDssGbHBUgBDaQHA" target="_blank" rel="noopener noreferrer" class="text-scs-blue underline font-semibold">https://forms.gle/9yDssGbHBUgBDaQHA</a>
+                </p>
+            </div>
+
+            <!-- WHAT HAPPENS AFTER SUBMISSION -->
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800 text-left space-y-4">
+                <div class="text-center sm:text-left">
+                    <h3 id="afterSubTitle" class="text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center justify-center sm:justify-start gap-2">
+                        <i class="fas fa-list-check text-scs-green"></i> What Happens After You Submit the Form?
+                    </h3>
+                    <p id="afterSubDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Here is the exact step-by-step workflow followed by our operations desk upon receiving your complaint:</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 text-xs">
+                    <!-- Step 1 -->
+                    <div class="flex items-start gap-3 p-3.5 bg-slate-50 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">1</span>
+                        <div>
+                            <strong id="step1Head" class="text-slate-900 dark:text-white block mb-0.5">Automated Acknowledgment & Reference Number Generation:</strong>
+                            <span id="step1Desc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                An official PDF acknowledgment receipt containing your unique Reference Number (e.g. <code class="font-bold text-scs-blue bg-white dark:bg-slate-950 px-1 py-0.5 rounded border border-slate-200 dark:border-slate-800">SCS-X-XXXX-XXX</code>) is automatically generated and sent to your registered email address.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-start gap-3 p-3.5 bg-slate-50 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">2</span>
+                        <div>
+                            <strong id="step2Head" class="text-slate-900 dark:text-white block mb-0.5">Factual Evaluation & Legal Diagnostic (4 to 6 Business Hours):</strong>
+                            <span id="step2Desc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Our legal case evaluation officer reviews your transaction invoices, dispute timeline, and rejection grounds to determine liability under consumer protection regulations.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-start gap-3 p-3.5 bg-slate-50 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">3</span>
+                        <div>
+                            <strong id="step3Head" class="text-slate-900 dark:text-white block mb-0.5">Live Status Tracking on Web Portal:</strong>
+                            <span id="step3Desc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                You can visit our <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="text-scs-blue font-bold hover:underline">Status Tracking Page</a> anytime, enter your Reference Ticket ID and mobile number, and monitor real-time case updates and helpdesk remarks.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex items-start gap-3 p-3.5 bg-slate-50 dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">4</span>
+                        <div>
+                            <strong id="step4Head" class="text-slate-900 dark:text-white block mb-0.5">Statutory Drafting & Corporate Escalation:</strong>
+                            <span id="step4Desc" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Customized legal notice drafts are structured for your approval, followed by systematic escalation to the opposing company's senior grievance cells and nodal officers.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Assistance Channels -->
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                <p id="needHelpText" class="text-xs text-slate-400 font-semibold">
+                    Need immediate assistance or wish to forward additional documents?
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="mailto:support@scshelp.in?cc=scshelp.in@gmail.com&subject=Grievance%20Documents%20Submission&body=Hello%20SCS%20Team%2C%0A%0AI%20am%20submitting%20my%20complaint%20records%20and%20receipts%20for%20evaluation.%0A%0AComplainant%20Name%3A%0AContact%20Number%3A%0AOpposing%20Company%3A%0A%0A[Please%20keep%20scshelp.in@gmail.com%20in%20CC%20for%20ticket%20logging]" class="w-full sm:w-auto text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope text-scs-blue"></i> Email Documents (support@scshelp.in)
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=918955580536&text=Hello%20SCS%20Team!%20I%20have%20submitted%20my%20complaint%20and%20want%20to%20share%20documents%2Freceipts." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-xs font-bold bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#25D366] border border-[#25D366]/30 px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Helpdesk (+91 89555 80536)
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 text-xs text-center text-slate-500">
+        <div class="max-w-5xl mx-auto px-4 space-y-4">
+            <div class="flex flex-wrap justify-center items-center gap-4 font-bold text-slate-600 dark:text-slate-400">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue">Home</a> &bull;
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="text-scs-blue">Digital Form</a> &bull;
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue">Status Tracking</a> &bull;
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue">Contact Us</a> &bull;
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue">Terms</a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex justify-center items-center gap-4 text-base">
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" rel="noopener noreferrer" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" rel="noopener noreferrer" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" rel="noopener noreferrer" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+            <div class="text-[11px] text-slate-400 dark:text-slate-600">
+                &copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- NAVIGATION & TRANSLATE SCRIPT -->
+    <script>
+        // BULLETPROOF NAVIGATION FOR GOOGLE SITES IFRAMES
+        function navigateUrl(event, targetUrl) {
+            if (event) event.preventDefault();
+            try {
+                if (window.top && window.top.location) {
+                    window.top.location.href = targetUrl;
+                    return;
+                }
+            } catch (e) {}
+            var win = window.open(targetUrl, '_top');
+            if (!win) {
+                window.open(targetUrl, '_blank');
+            }
+        }
+
+        // BULLETPROOF EXTERNAL FORM OPENER (BYPASSES GOOGLE SITES SANDBOX BLOCK)
+        function openExternalForm(event, formUrl) {
+            if (event) event.preventDefault();
+            var newTab = window.open(formUrl, '_blank', 'noopener,noreferrer');
+            if (!newTab || newTab.closed || typeof newTab.closed === 'undefined') {
+                try {
+                    window.top.location.href = formUrl;
+                } catch (e) {
+                    window.location.href = formUrl;
+                }
+            }
+        }
+
+        var currentLang = "en";
+        function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
+
+        var langData = {
+            hi: {
+                backHome: "मुख्य पृष्ठ",
+                pageTitle: "उपभोक्ता शिकायत ऑनलाइन दर्ज करें",
+                pageSub: "अपनी शिकायत का पूरा विवरण जमा करने के लिए नीचे दिए गए बटन पर क्लिक करें। प्रारंभिक केस परीक्षण 100% निशुल्क है।",
+                btnFormText: "शिकायत फॉर्म भरें",
+                afterSubTitle: '<i class="fas fa-list-check text-scs-green"></i> फॉर्म सबमिट करने के बाद क्या होगा?',
+                afterSubDesc: "फॉर्म सबमिट करने के बाद हमारी टीम द्वारा अपनाई जाने वाली सटीक चरणबद्ध प्रक्रिया:",
+                step1Head: "स्वचालित पावती रसीद व रेफरेंस नंबर आवंटन:",
+                step1Desc: "फॉर्म सबमिट होते ही आपके रजिस्टर्ड ईमेल पर रेफरेंस नंबर (उदा: SCS-X-XXXX-XXX) युक्त आधिकारिक PDF रसीद प्राप्त होगी।",
+                step2Head: "केस का कानूनी व तकनीकी मूल्यांकन (4 से 6 कार्य घंटे):",
+                step2Desc: "हमारे कानूनी अधिकारी आपके बिल, बैंक स्टेटमेंट व विवाद के कारणों का उपभोक्ता संरक्षण नियमों के तहत परीक्षण करेंगे।",
+                step3Head: "पोर्टल पर लाइव स्थिति की ट्रैकिंग:",
+                step3Desc: "आप किसी भी समय हमारे स्टेटस ट्रैकिंग पेज पर जाकर अपना रेफरेंस नंबर व मोबाइल नंबर दर्ज कर लाइव अपडेट देख सकते हैं।",
+                step4Head: "वैधानिक ड्राफ्टिंग व कंपनी को आधिकारिक नोटिस:",
+                step4Desc: "आपकी सहमति के बाद पेशेवर कानूनी प्रारूप तैयार कर संबंधित कंपनी के नोडल अधिकारियों तक पहुंचाया जाएगा।",
+                needHelpText: "क्या आपको तत्काल सहायता चाहिए या अतिरिक्त दस्तावेज भेजने हैं?"
+            },
+            en: {
+                backHome: "Back to Home",
+                pageTitle: "File Consumer Complaint Online",
+                pageSub: "Click the button below to complete your grievance dossier. Preliminary legal evaluation and case diagnostic is 100% free of charge.",
+                btnFormText: "Fill Complaint Form",
+                afterSubTitle: '<i class="fas fa-list-check text-scs-green"></i> What Happens After You Submit the Form?',
+                afterSubDesc: "Here is the exact step-by-step workflow followed by our operations desk upon receiving your complaint:",
+                step1Head: "Automated Acknowledgment & Reference Number Generation:",
+                step1Desc: "An official PDF acknowledgment receipt containing your unique Reference Number (e.g. SCS-X-XXXX-XXX) is automatically generated and sent to your registered email address.",
+                step2Head: "Factual Evaluation & Legal Diagnostic (4 to 6 Business Hours):",
+                step2Desc: "Our legal case evaluation officer reviews your transaction invoices, dispute timeline, and rejection grounds to determine liability under consumer protection regulations.",
+                step3Head: "Live Status Tracking on Web Portal:",
+                step3Desc: "You can visit our Status Tracking Page anytime, enter your Reference Ticket ID and mobile number, and monitor real-time case updates and helpdesk remarks.",
+                step4Head: "Statutory Drafting & Corporate Escalation:",
+                step4Desc: "Customized legal notice drafts are structured for your approval, followed by systematic escalation to the opposing company's senior grievance cells and nodal officers.",
+                needHelpText: "Need immediate assistance or wish to forward additional documents?"
+            }
+        };
+
+        function translateLang() {
+            currentLang = (currentLang === "en") ? "hi" : "en";
+            var d = langData[currentLang];
+            document.getElementById("backHome").innerText = d.backHome;
+            document.getElementById("pageTitle").innerText = d.pageTitle;
+            document.getElementById("pageSub").innerText = d.pageSub;
+            document.getElementById("btnFormText").innerText = d.btnFormText;
+            document.getElementById("afterSubTitle").innerHTML = d.afterSubTitle;
+            document.getElementById("afterSubDesc").innerText = d.afterSubDesc;
+            document.getElementById("step1Head").innerText = d.step1Head;
+            document.getElementById("step1Desc").innerText = d.step1Desc;
+            document.getElementById("step2Head").innerText = d.step2Head;
+            document.getElementById("step2Desc").innerText = d.step2Desc;
+            document.getElementById("step3Head").innerText = d.step3Head;
+            document.getElementById("step3Desc").innerHTML = d.step3Desc;
+            document.getElementById("step4Head").innerText = d.step4Head;
+            document.getElementById("step4Desc").innerText = d.step4Desc;
+            document.getElementById("needHelpText").innerText = d.needHelpText;
+        }
+    </script>
+</body>
+</html>

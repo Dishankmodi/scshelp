@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Service Feedback | Smart Consumer Solution (SCS-HELP)</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: transparent; padding: 8px; display: flex; justify-content: center; width: 100%; }
+    .card { background: #ffffff; width: 100%; max-width: 420px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; overflow: hidden; margin: auto; }
+    .header { background: #0f172a; color: #ffffff; padding: 16px 14px; text-align: center; }
+    .header h2 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .header p { font-size: 11px; color: #93c5fd; margin-top: 3px; }
+    .body { padding: 16px 14px; }
+    .field { margin-bottom: 12px; width: 100%; }
+    label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; text-transform: uppercase; }
+    input, select, textarea { width: 100%; min-height: 42px; padding: 8px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; color: #0f172a; outline: none; background: #f8fafc; }
+    input:focus, select:focus, textarea:focus { border-color: #2563eb; background: #ffffff; }
+    textarea { min-height: 65px; resize: vertical; }
+    .error-msg { font-size: 11px; color: #dc2626; margin-top: 3px; display: none; font-weight: 500; }
+    .stars-wrap { text-align: center; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; }
+    .stars { display: flex; justify-content: center; gap: 10px; margin-top: 4px; direction: rtl; }
+    .stars input { display: none; }
+    .stars label { font-size: 34px; color: #cbd5e1; cursor: pointer; padding: 0 2px; }
+    .stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color: #f59e0b; }
+    .btn { width: 100%; height: 46px; background: #1e3a8a; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+    .btn:hover { background: #0f172a; }
+    .btn:disabled { background: #94a3b8; }
+    #statusBox { display: none; text-align: center; padding: 30px 10px; }
+    .icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; font-size: 24px; }
+    .success-icon { background: #dcfce7; color: #16a34a; }
+    .warn-icon { background: #fef3c7; color: #d97706; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h2>Smart Consumer Solutions (SCS-HELP)</h2>
+      <p>Service Resolution & Quality Feedback</p>
+    </div>
+
+    <div class="body" id="formArea">
+      <form id="feedbackForm" onsubmit="handleForm(event)">
+        
+        <div class="field">
+          <label>Case / Ticket Reference No. *</label>
+          <input type="text" id="ticket" placeholder="e.g. SCS-X-XXXX-XXX" required>
+          <div class="error-msg" id="ticketErr">Format: SCS-X-XXXX-XXX</div>
+        </div>
+
+        <div class="field">
+          <label>Customer Full Name *</label>
+          <input type="text" id="custName" placeholder="Your Full Name" required>
+          <div class="error-msg" id="nameErr">Letters only (min 3 characters).</div>
+        </div>
+
+        <div class="field">
+          <label>Mobile Number *</label>
+          <input type="tel" id="mobile" placeholder="10-digit Mobile Number" maxlength="10" required>
+          <div class="error-msg" id="mobileErr">Must be 10 digits starting with 6,7,8,9.</div>
+        </div>
+
+        <div class="field">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="example@domain.com" required>
+          <div class="error-msg" id="emailErr">Please enter a valid email address.</div>
+        </div>
+
+        <div class="stars-wrap">
+          <label>Overall Service Rating *</label>
+          <div class="stars">
+            <input type="radio" id="s5" name="rating" value="5 Star" checked><label for="s5">★</label>
+            <input type="radio" id="s4" name="rating" value="4 Star"><label for="s4">★</label>
+            <input type="radio" id="s3" name="rating" value="3 Star"><label for="s3">★</label>
+            <input type="radio" id="s2" name="rating" value="2 Star"><label for="s2">★</label>
+            <input type="radio" id="s1" name="rating" value="1 Star"><label for="s1">★</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Resolution Speed</label>
+          <select id="speed">
+            <option value="Prompt (On-Time)">Prompt (On-Time)</option>
+            <option value="Average">Average</option>
+            <option value="Delayed Response">Delayed Response</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Communication Clarity</label>
+          <select id="clarity">
+            <option value="Clear & Transparent">Clear & Transparent</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Hard to reach / Unclear">Hard to reach / Unclear</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Area of Improvement</label>
+          <select id="issueCat">
+            <option value="No Issues (Satisfied)">No Issues (Completely Satisfied)</option>
+            <option value="Delayed Drafting / Response">Delayed Drafting / Legal Notice Timing</option>
+            <option value="Incomplete Legal Drafting">Incomplete Details in Notice/Draft</option>
+            <option value="Executive Not Responding">Executive Not Responding on Time</option>
+            <option value="Opposite Party Delay">Opposite Party / Utility Response Delay</option>
+            <option value="Other Service Deficiency">Other Service Deficiency</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Detailed Remarks (Optional)</label>
+          <textarea id="remarks" rows="2" placeholder="Write any specific feedback or suggestion..."></textarea>
+        </div>
+
+        <button type="submit" class="btn" id="sBtn">Submit Feedback</button>
+      </form>
+    </div>
+
+    <div class="body" id="statusBox">
+      <div class="icon" id="statusIcon">✓</div>
+      <h3 id="statusTitle" style="color:#0f172a; margin-bottom:6px; font-size:18px;">Feedback Registered!</h3>
+      <p id="statusDesc" style="color:#64748b; font-size:13px; line-height:1.5;">Thank you. Your feedback helps us improve our redressal standards.</p>
+    </div>
+  </div>
+
+  <script>
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvDC1pU9RwqFJ6udf3nktp6DHFzih5LPZsnBDROWS3VuMbepYt45ayPMG9GpaWQuQc/exec";
+
+    function handleForm(e) {
+      e.preventDefault();
+
+      var tktEl = document.getElementById('ticket');
+      var nameEl = document.getElementById('custName');
+      var mobEl = document.getElementById('mobile');
+      var emEl = document.getElementById('email');
+
+      var tktPattern = /^SCS-[EF]-2026-\d{3,4}$/i;
+      var namePattern = /^[A-Za-z\s]{3,40}$/;
+      var mobPattern = /^[6-9]\d{9}$/;
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      var isValid = true;
+
+      if (!tktPattern.test(tktEl.value.trim())) {
+        document.getElementById('ticketErr').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('ticketErr').style.display = 'none';
+      }
+
+      if (!namePattern.test(nameEl.value.trim())) {
+        document.getElementById('nameErr').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('nameErr').style.display = 'none';
+      }
+
+      if (!mobPattern.test(mobEl.value.trim())) {
+        document.getElementById('mobileErr').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('mobileErr').style.display = 'none';
+      }
+
+      if (!emailPattern.test(emEl.value.trim())) {
+        document.getElementById('emailErr').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('emailErr').style.display = 'none';
+      }
+
+      if (!isValid) return;
+
+      var btn = document.getElementById('sBtn');
+      btn.disabled = true;
+      btn.innerText = 'Submitting...';
+
+      var payload = {
+        ticket: tktEl.value.trim().toUpperCase(),
+        name: nameEl.value.trim(),
+        mobile: mobEl.value.trim(),
+        email: emEl.value.trim(),
+        rating: document.querySelector('input[name="rating"]:checked').value,
+        speed: document.getElementById('speed').value,
+        clarity: document.getElementById('clarity').value,
+        issueCategory: document.getElementById('issueCat').value,
+        remarks: document.getElementById('remarks').value.trim()
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        document.getElementById('formArea').style.display = 'none';
+        var box = document.getElementById('statusBox');
+        box.style.display = 'block';
+
+        if (data.status === 'duplicate') {
+          document.getElementById('statusIcon').className = 'icon warn-icon';
+          document.getElementById('statusIcon').innerText = '!';
+          document.getElementById('statusTitle').innerText = 'Feedback Already Exists';
+          document.getElementById('statusDesc').innerText = data.message;
+        } else {
+          document.getElementById('statusIcon').className = 'icon success-icon';
+          document.getElementById('statusIcon').innerText = '✓';
+          document.getElementById('statusTitle').innerText = 'Thank You!';
+          document.getElementById('statusDesc').innerText = 'Your response has been registered successfully.';
+        }
+      })
+      .catch(function() {
+        document.getElementById('formArea').style.display = 'none';
+        document.getElementById('statusBox').style.display = 'block';
+      });
+    }
+  </script>
+</body>
+</html>

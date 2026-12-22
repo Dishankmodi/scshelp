@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Grievance Status | Smart Consumer Solution (SCS-HELP)</title>
+    
+    <!-- Favicon & Canonical -->
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="canonical" href="https://www.scshelp.in/track">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Check real-time complaint status using reference ID with Smart Consumer Solution (SCS-HELP). How to find your reference number guide.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        scs: { green: '#10b981', blue: '#0284c7', darkBg: '#030712', cardDark: '#0b1329', gold: '#fbbf24' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-scs-darkBg dark:text-slate-100 font-sans antialiased selection:bg-scs-blue selection:text-white transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- TOP CONTROL BAR (THEME & LANGUAGE ONLY) -->
+    <div class="bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-800 px-4 py-2 flex justify-between items-center text-xs">
+        <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="font-bold text-scs-blue hover:underline flex items-center gap-1.5">
+            <i class="fas fa-arrow-left"></i> <span id="backHome">Back to Home</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <button onclick="translateLang()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:border-scs-blue transition flex items-center gap-1.5 shadow-sm">
+                <i class="fas fa-globe text-scs-blue"></i> <span id="langLabel">EN / HI</span>
+            </button>
+            <button onclick="switchTheme()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:border-scs-blue transition shadow-sm">
+                <i class="fas fa-sun text-scs-gold dark:hidden"></i>
+                <i class="fas fa-moon text-scs-blue hidden dark:inline"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ENTERPRISE HEADER -->
+    <header class="bg-white/90 dark:bg-scs-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="SCS Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <span class="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight leading-none uppercase block">
+                        Smart Consumer Solution
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-scs-blue tracking-widest uppercase block mt-1">
+                        SCS-HELP &bull; Live Tracking Engine
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigation Links with navigateUrl -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue transition">Home</a>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue transition">Digital Form</a>
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="text-scs-blue">Status Tracking</a>
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue transition">Contact Us</a>
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue transition">Terms</a>
+            </nav>
+
+            <div>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="bg-scs-blue hover:bg-blue-600 text-white font-extrabold px-4 sm:px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow transition inline-block">
+                    File Complaint
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN TRACKING DASHBOARD -->
+    <main class="max-w-2xl w-full mx-auto px-4 py-10 sm:py-16 my-auto">
+        <div class="bg-white dark:bg-scs-cardDark border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-scs-blue via-teal-400 to-scs-green"></div>
+
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-scs-blue/10 flex items-center justify-center text-scs-blue text-2xl mx-auto mb-3">
+                    <i class="fas fa-magnifying-glass"></i>
+                </div>
+                <h1 id="pageTitle" class="text-xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Real-Time Ticket Tracking</h1>
+                <p id="pageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Check case evaluation stage, administrative logging, and corporate responses.</p>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="event.preventDefault(); checkTicketStatus();" class="space-y-4 text-xs sm:text-sm">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label id="lblTicket" class="text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300">Reference No / Ticket ID *</label>
+                        <!-- Find Ref Helper Link -->
+                        <button type="button" onclick="toggleRefHelpModal()" class="text-[11px] font-bold text-scs-blue hover:underline flex items-center gap-1">
+                            <i class="fas fa-circle-question text-amber-500"></i> <span id="dontKnowText">Don't know Reference No?</span>
+                        </button>
+                    </div>
+                    <input type="text" id="ticketInput" required placeholder="e.g. SCS-X-XXXX-XXX" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-900 dark:text-white font-bold text-sm focus:outline-none focus:border-scs-blue">
+                </div>
+                <div>
+                    <label id="lblMobile" class="block text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300 mb-1.5">Registered Mobile Number *</label>
+                    <input type="tel" id="mobileInput" required placeholder="10-Digit Registered Mobile Number" pattern="[0-9]{10}" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-slate-900 dark:text-white font-bold text-sm focus:outline-none focus:border-scs-blue">
+                </div>
+                
+                <button type="submit" id="searchBtn" class="w-full bg-scs-blue hover:bg-blue-600 text-white font-extrabold py-3.5 rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-scs-blue/20 flex items-center justify-center gap-2 mt-2">
+                    <i class="fas fa-search"></i> <span>Fetch Live Case Record</span>
+                </button>
+            </form>
+            
+            <!-- Result Box -->
+            <div id="statusResult" class="hidden mt-6 p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 border border-scs-blue/40 rounded-2xl text-left space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                    <span id="resTicket" class="text-xs sm:text-sm font-black text-scs-blue font-mono"></span>
+                    <span id="resBadge" class="text-[10px] sm:text-xs font-extrabold px-3 py-1 rounded-full uppercase"></span>
+                </div>
+                
+                <div>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase block mb-1.5">💬 Official Case Remarks / Status Update:</span>
+                    <p id="resDesc" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-semibold bg-white dark:bg-scs-cardDark p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                    </p>
+                </div>
+            </div>
+
+            <!-- Fast How to Find Box inside Card -->
+            <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 text-xs space-y-3">
+                <div class="flex items-start gap-3 bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl">
+                    <i class="fas fa-receipt text-amber-500 text-lg mt-0.5 shrink-0"></i>
+                    <div>
+                        <h4 id="helpCardTitle" class="font-bold text-slate-900 dark:text-white mb-1">Where to find your Reference Number?</h4>
+                        <p id="helpCardDesc" class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">
+                            Your Reference ID (format: <code class="font-bold text-scs-blue bg-white dark:bg-slate-950 px-1 py-0.5 rounded border border-slate-200 dark:border-slate-800">SCS-X-XXXX-XXX</code>) is mentioned on the <strong>Official PDF Receipt</strong> received on your registered email immediately upon complaint registration.
+                        </p>
+                        <button type="button" onclick="toggleRefHelpModal()" class="text-scs-blue font-bold underline mt-1.5 inline-block text-[11px]">
+                            Click here for step-by-step search methods &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 🔍 MODAL: DETAILED HOW TO FIND REFERENCE NUMBER GUIDE -->
+    <div id="refHelpModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-scs-cardDark border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl space-y-5 my-auto">
+            <button onclick="toggleRefHelpModal()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500 text-xl font-bold p-1">&times;</button>
+
+            <div class="text-center">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mx-auto mb-2">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+                <h3 id="modalHelpTitle" class="text-lg font-bold text-slate-900 dark:text-white">How to Find Your Reference Number</h3>
+                <p id="modalHelpSub" class="text-xs text-slate-500 dark:text-slate-400 mt-1">If you have misplaced your Reference ID, follow these simple steps:</p>
+            </div>
+
+            <div class="space-y-3.5 text-xs text-slate-700 dark:text-slate-300">
+                <!-- Method 1 -->
+                <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">1</span>
+                    <div>
+                        <strong class="text-slate-900 dark:text-white block mb-0.5">Check Your Registered Email:</strong>
+                        Open Gmail or your email app and search for <strong>"SCS"</strong> or <strong>"support@scshelp.in"</strong>. Open the email containing <em>"Official Acknowledgment / PDF Receipt"</em>. The Reference Number is printed on the attached PDF.
+                    </div>
+                </div>
+
+                <!-- Method 2 -->
+                <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">2</span>
+                    <div>
+                        <strong class="text-slate-900 dark:text-white block mb-0.5">Check WhatsApp Conversation:</strong>
+                        If you registered via our helpdesk on WhatsApp, check your chat history with <strong>+91 89555 80536</strong>. The case officer issues your reference number directly in the chat.
+                    </div>
+                </div>
+
+                <!-- Method 3 -->
+                <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
+                    <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">3</span>
+                    <div>
+                        <strong class="text-slate-900 dark:text-white block mb-0.5">Still Can't Find It? Ask Helpdesk:</strong>
+                        Click below to message our helpdesk directly with your registered name and mobile number. Our team will verify and retrieve your ticket ID.
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-2 pt-2">
+                <a href="https://api.whatsapp.com/send?phone=918955580536&text=Hello%20SCS-HELP%2C%20I%20have%20forgotten%20my%20complaint%20Reference%20Number.%20Please%20help%20me%20retrieve%20it." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-black py-3 px-4 rounded-xl text-center text-xs flex items-center justify-center gap-2 shadow">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Retrieve via WhatsApp (+91 89555 80536)</span>
+                </a>
+                <button onclick="toggleRefHelpModal()" class="w-full sm:w-auto px-4 py-3 bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER WITH SOCIAL LINKS -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 text-xs text-center text-slate-500">
+        <div class="max-w-5xl mx-auto px-4 space-y-4">
+            <div class="flex flex-wrap justify-center items-center gap-4 font-bold text-slate-600 dark:text-slate-400">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue">Home</a> &bull;
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue">Digital Form</a> &bull;
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="text-scs-blue">Status Tracking</a> &bull;
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue">Contact Us</a> &bull;
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue">Terms</a>
+            </div>
+
+            <!-- Exact Social Links Provided -->
+            <div class="flex justify-center items-center gap-4 text-base">
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <div class="text-[11px] text-slate-400 dark:text-slate-600">
+                &copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT WITH BULLETPROOF REDIRECTION -->
+    <script>
+        // Bulletproof Navigation across Google Sites Iframes
+        function navigateUrl(event, targetUrl) {
+            if (event) event.preventDefault();
+            try {
+                if (window.top && window.top.location) {
+                    window.top.location.href = targetUrl;
+                    return;
+                }
+            } catch (e) {}
+            var win = window.open(targetUrl, '_top');
+            if (!win) {
+                window.open(targetUrl, '_blank');
+            }
+        }
+
+        var currentLang = "en";
+        function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
+
+        function toggleRefHelpModal() {
+            var m = document.getElementById("refHelpModal");
+            m.classList.toggle("hidden");
+        }
+
+        async function checkTicketStatus() {
+            var ticket = document.getElementById("ticketInput").value.trim();
+            var mobile = document.getElementById("mobileInput").value.trim();
+
+            if (!ticket || !mobile) {
+                alert("Please enter both Reference No / Ticket ID and Mobile Number.");
+                return;
+            }
+
+            var btn = document.getElementById("searchBtn");
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+            btn.disabled = true;
+
+            var webAppUrl = "https://script.google.com/macros/s/AKfycbx_w-J6g3OVnaWeXkoF_Jan296dkjlSD5pGf8eJWD3LDctzRUXZ024vx0WbRTOxFW2O/exec?ticket=" + encodeURIComponent(ticket) + "&mobile=" + encodeURIComponent(mobile);
+            var resultBox = document.getElementById("statusResult");
+            var badgeElem = document.getElementById("resBadge");
+
+            try {
+                var response = await fetch(webAppUrl);
+                var data = await response.json();
+                resultBox.classList.remove("hidden");
+
+                if (data.found) {
+                    document.getElementById("resTicket").innerText = "REF: " + data.ticket.toUpperCase();
+                    badgeElem.innerText = data.status.toUpperCase();
+                    badgeElem.className = "text-[10px] font-extrabold bg-scs-green/20 text-scs-green border border-scs-green/30 px-3 py-0.5 rounded-full uppercase";
+                    document.getElementById("resDesc").innerText = data.reply;
+                } else {
+                    document.getElementById("resTicket").innerText = "TICKET: " + ticket.toUpperCase();
+                    badgeElem.innerText = "NOT FOUND";
+                    badgeElem.className = "text-[10px] font-extrabold bg-red-500/20 text-red-500 border border-red-500/30 px-3 py-0.5 rounded-full uppercase";
+                    document.getElementById("resDesc").innerText = "RECORD NOT FOUND. Please check your Reference Number (e.g. SCS-X-XXXX-XXX) and 10-digit mobile number, or click 'Don't know Reference No?' above.";
+                }
+            } catch (err) {
+                alert("Unable to fetch status. Please verify your internet connection.");
+            } finally {
+                btn.innerHTML = '<i class="fas fa-search"></i> <span>Fetch Live Case Record</span>';
+                btn.disabled = false;
+            }
+        }
+
+        var langData = {
+            hi: {
+                backHome: "मुख्य पृष्ठ",
+                pageTitle: "रियल-टाइम टिकट ट्रैकिंग",
+                pageSub: "केस मूल्यांकन स्थिति, प्रशासनिक रिकॉर्ड एवं आधिकारिक प्रतिक्रिया देखें।",
+                lblTicket: "रेफरेंस नंबर / टिकट आईडी *",
+                dontKnowText: "रेफरेंस नंबर नहीं पता?",
+                lblMobile: "पंजीकृत मोबाइल नंबर *",
+                helpCardTitle: "रेफरेंस नंबर कहाँ मिलेगा?",
+                helpCardDesc: "आपका रेफरेंस नंबर (प्रारूप: SCS-X-XXXX-XXX) शिकायत दर्ज होते ही आपके ईमेल पर भेजी गई आधिकारिक PDF पावती रसीद पर लिखा होता है।",
+                modalHelpTitle: "रेफरेंस नंबर कैसे खोजें?",
+                modalHelpSub: "यदि आपका रेफरेंस नंबर खो गया है, तो निम्न आसान तरीकों से प्राप्त करें:"
+            },
+            en: {
+                pageTitle: "Real-Time Ticket Tracking",
+                pageSub: "Check case evaluation stage, administrative logging, and corporate responses.",
+                lblTicket: "Reference No / Ticket ID *",
+                dontKnowText: "Don't know Reference No?",
+                lblMobile: "Registered Mobile Number *",
+                helpCardTitle: "Where to find your Reference Number?",
+                helpCardDesc: "Your Reference ID (format: SCS-X-XXXX-XXX) is mentioned on the Official PDF Receipt received on your registered email upon complaint registration.",
+                modalHelpTitle: "How to Find Your Reference Number",
+                modalHelpSub: "If you have misplaced your Reference ID, follow these simple steps:"
+            }
+        };
+
+        function translateLang() {
+            currentLang = (currentLang === "en") ? "hi" : "en";
+            var d = langData[currentLang];
+            document.getElementById("backHome").innerText = d.backHome;
+            document.getElementById("pageTitle").innerText = d.pageTitle;
+            document.getElementById("pageSub").innerText = d.pageSub;
+            document.getElementById("lblTicket").innerText = d.lblTicket;
+            document.getElementById("dontKnowText").innerText = d.dontKnowText;
+            document.getElementById("lblMobile").innerText = d.lblMobile;
+            document.getElementById("helpCardTitle").innerText = d.helpCardTitle;
+            document.getElementById("helpCardDesc").innerHTML = d.helpCardDesc;
+            document.getElementById("modalHelpTitle").innerText = d.modalHelpTitle;
+            document.getElementById("modalHelpSub").innerText = d.modalHelpSub;
+        }
+    </script>
+</body>
+</html>

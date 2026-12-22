@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Communication Hierarchy | Smart Consumer Solution (SCS-HELP)</title>
+    
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="canonical" href="https://www.scshelp.in/contact">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Contact directory, email hierarchy, and departmental communication desks of Smart Consumer Solution (SCS-HELP).">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        scs: { green: '#10b981', blue: '#0284c7', darkBg: '#030712', cardDark: '#0b1329', gold: '#fbbf24' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-scs-darkBg dark:text-slate-100 font-sans antialiased selection:bg-scs-blue selection:text-white transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- TOP CONTROL BAR (THEME & LANGUAGE ONLY) -->
+    <div class="bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-800 px-4 py-2 flex justify-between items-center text-xs">
+        <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="font-bold text-scs-blue hover:underline flex items-center gap-1.5">
+            <i class="fas fa-arrow-left"></i> <span id="backHome">Back to Home</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <button onclick="translateLang()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-xs shadow-sm"><i class="fas fa-globe text-scs-blue"></i> <span id="langLabel">EN / HI</span></button>
+            <button onclick="switchTheme()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-xs shadow-sm"><i class="fas fa-moon text-scs-blue"></i></button>
+        </div>
+    </div>
+
+    <!-- ENTERPRISE HEADER -->
+    <header class="bg-white/90 dark:bg-scs-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="SCS Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <span class="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight leading-none uppercase block">
+                        Smart Consumer Solution
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-scs-blue tracking-widest uppercase block mt-1">
+                        SCS-HELP &bull; Escalation & Communications Desk
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigation Links with navigateUrl -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue transition">Home</a>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue transition">Digital Form</a>
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue transition">Status Tracking</a>
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="text-scs-blue">Contact Us</a>
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue transition">Terms</a>
+            </nav>
+
+            <div>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="bg-scs-blue hover:bg-blue-600 text-white font-extrabold px-4 sm:px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow transition inline-block">
+                    File Complaint
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="max-w-5xl mx-auto px-4 py-10 sm:py-16">
+        
+        <div class="text-center mb-12">
+            <span class="inline-block bg-scs-blue/10 text-scs-blue border border-scs-blue/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Institutional Helpdesk Architecture</span>
+            <h1 id="pageTitle" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Contact & Escalation Hierarchy</h1>
+            <p id="pageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">Comprehensive directory of specialized communication channels and operational desks</p>
+            <div class="w-16 h-1 bg-scs-blue mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <!-- Multi-tier Email Hierarchy Grid -->
+        <div class="mb-12">
+            <div class="text-center sm:text-left mb-6">
+                <h2 id="hierHead" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-2">
+                    <i class="fas fa-sitemap text-scs-blue"></i> Departmental Email Channels & Scope of Work
+                </h2>
+                <p id="hierSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Please ensure emails are directed to the appropriate desk according to your dispute progression</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                
+                <!-- Tier 1: Primary Support -->
+                <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border-2 border-scs-blue/60 shadow-lg relative flex flex-col justify-between">
+                    <div class="absolute -top-3 right-4 bg-scs-blue text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                        Tier 1 (Customer Care)
+                    </div>
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-scs-blue/10 flex items-center justify-center text-scs-blue text-lg mb-3">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3 id="t1Title" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Customer Care & Intake Desk</h3>
+                        <p id="t1Desc" class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+                            Handles all general intake queries, initial case file diagnostics, complaint submissions, and legal draft preparation. <strong>Use this email for initiating any new case.</strong>
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
+                        <a href="mailto:support@scshelp.in?cc=scshelp.in@gmail.com" class="text-xs font-bold text-scs-blue hover:underline break-all block">support@scshelp.in</a>
+                        <span class="text-[10px] text-amber-500 dark:text-amber-400 font-bold block mt-1">
+                            * Mandatory CC for ticket generation: scshelp.in@gmail.com
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tier 2: Senior Grievance Cell -->
+                <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-lg mb-3">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 id="t2Title" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Senior Grievance Escalation Cell</h3>
+                        <p id="t2Desc" class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+                            Dedicated to reviewing disputes that remain unaddressed past standard operational timelines or cases requiring supervisory review.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
+                        <a href="mailto:grievance@scshelp.in" class="text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-scs-blue break-all block">grievance@scshelp.in</a>
+                        <span class="text-[10px] text-slate-400 block mt-1">Reserved for Level-2 Case Reviews</span>
+                    </div>
+                </div>
+
+                <!-- Tier 3: Principal Nodal Office -->
+                <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-400 text-lg mb-3">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3 id="t3Title" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Principal Nodal Office</h3>
+                        <p id="t3Desc" class="text-xs text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">
+                            Handles high-level statutory compliance, regulatory notices, direct communications to company board directors, and formal institutional escalation.
+                        </p>
+                    </div>
+                    <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
+                        <a href="mailto:nodal@scshelp.in" class="text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-scs-blue break-all block">nodal@scshelp.in</a>
+                        <span class="text-[10px] text-slate-400 block mt-1">Institutional & Final Escalation</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Office Address & Quick Message Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+            
+            <div class="space-y-4">
+                <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-scs-blue/10 flex items-center justify-center text-scs-blue text-xl shrink-0"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <h3 id="addrHead" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Corporate Headquarters & Operations</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">8/274 Mukta Prasad Colony, Bikaner, Rajasthan (334004), India</p>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-scs-green/10 flex items-center justify-center text-scs-green text-xl shrink-0"><i class="fas fa-phone-volume"></i></div>
+                    <div>
+                        <h3 id="phoneHead" class="text-sm font-bold text-slate-900 dark:text-white mb-1">Central Helpline Desk</h3>
+                        <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300"><a href="tel:+918955580536" class="hover:text-scs-blue">+91 89555 80536</a></p>
+                        <p id="phoneTime" class="text-[11px] text-slate-400 mt-1">Monday – Saturday: 9:30 AM to 7:00 PM IST</p>
+                    </div>
+                </div>
+                <a href="https://api.whatsapp.com/send?phone=918955580536&text=Hello%20Smart%20Consumer%20Solution%20(SCS-HELP)%2C%20I%20am%20reaching%20out%20for%20consumer%20grievance%20assistance." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-black py-4 px-6 rounded-2xl shadow flex items-center justify-center gap-3 text-sm transition transform active:scale-95">
+                    <i class="fab fa-whatsapp text-2xl"></i> <span>Connect on WhatsApp (+91 89555 80536)</span>
+                </a>
+            </div>
+
+            <!-- Mailto Transmission Box (Transmits directly to support@scshelp.in with CC to scshelp.in@gmail.com) -->
+            <div class="bg-white dark:bg-scs-cardDark p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h3 id="formHead" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Transmit Message via Email</h3>
+                <p id="formSub" class="text-xs text-slate-500 dark:text-slate-400 mb-5">Submitting opens your email application pre-addressed to <strong>support@scshelp.in</strong> with automated reference CC.</p>
+                <form onsubmit="event.preventDefault(); transmitEmailInquiry();" class="space-y-3.5 text-xs sm:text-sm">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Full Legal Name *</label>
+                        <input type="text" id="mName" required placeholder="Complainant Name" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-scs-blue">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Contact Phone / WhatsApp *</label>
+                        <input type="tel" id="mPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-scs-blue">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Dispute Sector *</label>
+                        <select id="mSector" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-scs-blue">
+                            <option>Banking / Debit Card / Unauthorized UPI Dispute</option>
+                            <option>Warranty Rejection Notice</option>
+                            <option>Insurance Claim Settlement</option>
+                            <option>E-Commerce Non-Delivery / Faulty Return</option>
+                            <option>Telecom & Broadband Overbilling</option>
+                            <option>Other Consumer Grievance</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">Brief Facts & Disputed Value *</label>
+                        <textarea id="mDetails" rows="3" required placeholder="State opposing company name, disputed amount, and brief summary..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-scs-blue"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-scs-blue hover:bg-blue-600 text-white font-extrabold py-3.5 rounded-xl uppercase tracking-wider text-xs shadow flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope-open-text"></i> <span>Send via Official Email</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER WITH SOCIAL LINKS -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-10 text-xs text-center">
+        <div class="max-w-5xl mx-auto px-4 space-y-6">
+            <div class="flex flex-wrap justify-center items-center gap-4 font-bold text-slate-600 dark:text-slate-400">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue">Home</a> &bull;
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue">Digital Form</a> &bull;
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue">Status Tracking</a> &bull;
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="text-scs-blue">Contact & Hierarchy</a> &bull;
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue">Terms & Conditions</a>
+            </div>
+
+            <!-- Exact Social Links Provided -->
+            <div class="flex justify-center items-center gap-4 text-base">
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <div class="text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+                📍 Central Administrative HQ: 8/274 Mukta Prasad Colony, Bikaner, Rajasthan (334004)<br>
+                📧 Primary: support@scshelp.in (CC: scshelp.in@gmail.com) | 📞 +91 89555 80536
+            </div>
+            <div class="text-[11px] text-slate-400 dark:text-slate-600">&copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT WITH BULLETPROOF REDIRECTION -->
+    <script>
+        // Bulletproof Navigation across Google Sites Iframes
+        function navigateUrl(event, targetUrl) {
+            if (event) event.preventDefault();
+            try {
+                if (window.top && window.top.location) {
+                    window.top.location.href = targetUrl;
+                    return;
+                }
+            } catch (e) {}
+            var win = window.open(targetUrl, '_top');
+            if (!win) {
+                window.open(targetUrl, '_blank');
+            }
+        }
+
+        // DEFAULT IS ENGLISH
+        var currentLang = "en";
+        function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
+
+        function transmitEmailInquiry() {
+            var name = document.getElementById("mName").value.trim();
+            var phone = document.getElementById("mPhone").value.trim();
+            var sector = document.getElementById("mSector").value;
+            var details = document.getElementById("mDetails").value.trim();
+
+            var subject = encodeURIComponent("Grievance Evaluation Request - " + sector + " [" + name + "]");
+            var body = encodeURIComponent(
+                "Hello SCS Evaluation Desk,\n\n" +
+                "Complainant Name: " + name + "\n" +
+                "Contact Number: " + phone + "\n" +
+                "Dispute Category: " + sector + "\n\n" +
+                "Case Summary & Facts:\n" + details + "\n\n" +
+                "[Please keep scshelp.in@gmail.com in CC for automated intake ticket logging]"
+            );
+
+            window.location.href = "mailto:support@scshelp.in?cc=scshelp.in@gmail.com&subject=" + subject + "&body=" + body;
+        }
+
+        var langData = {
+            hi: {
+                backHome: "मुख्य पृष्ठ",
+                pageTitle: "संपर्क एवं एस्केलेशन पदानुक्रम",
+                pageSub: "विभागीय संचार माध्यमों एवं प्रशासनिक डेस्क की विस्तृत निर्देशिका",
+                hierHead: '<i class="fas fa-sitemap text-scs-blue"></i> विभागीय ईमेल चैनल एवं कार्यक्षेत्र',
+                hierSub: "अपनी शिकायत की स्थिति के अनुसार उचित ईमेल चैनल का उपयोग करें",
+                t1Title: "कस्टमर केयर एवं प्रथम स्तर",
+                t1Desc: "सभी नई शिकायतों, प्रारंभिक केस मूल्यांकन, ड्राफ्टिंग एवं सामान्य पूछताछ के लिए। नई शिकायतों के लिए सदैव इसी ईमेल का उपयोग करें।",
+                t2Title: "सीनियर ग्रीवेंस सेल (लेवल 2)",
+                t2Desc: "ऐसी शिकायतों के लिए जो मानक समयसीमा में अनिर्णीत हैं अथवा जिन पर पर्यवेक्षी समीक्षा की आवश्यकता है।",
+                t3Title: "प्रिंसिपल नोडल ऑफिस (लेवल 3)",
+                t3Desc: "नियामक अनुपालन, संस्थागत मध्यस्थता, एवं कंपनी डायरेक्टर्स तक अंतिम एस्केलेशन के लिए आरक्षित।",
+                addrHead: "कॉर्पोरेट मुख्यालय एवं कार्यस्थल",
+                phoneHead: "केंद्रीय हेल्पलाइन डेस्क",
+                phoneTime: "सोमवार - शनिवार: प्रातः 9:30 से सायं 7:00 तक IST",
+                formHead: "ईमेल द्वारा संदेश प्रेषित करें",
+                formSub: "सबमिट करने पर आपका ईमेल क्लाइंट खुल जाएगा जिसमें support@scshelp.in और CC में scshelp.in@gmail.com पहले से दर्ज होगा।"
+            },
+            en: {
+                backHome: "Back to Home",
+                pageTitle: "Contact & Escalation Hierarchy",
+                pageSub: "Comprehensive directory of specialized communication channels and operational desks",
+                hierHead: '<i class="fas fa-sitemap text-scs-blue"></i> Departmental Email Channels & Scope of Work',
+                hierSub: "Please ensure emails are directed to the appropriate desk according to your dispute progression",
+                t1Title: "Customer Care & Intake Desk",
+                t1Desc: "Handles all general intake queries, initial case file diagnostics, complaint submissions, and legal draft preparation. Always use this email for initiating any new case.",
+                t2Title: "Senior Grievance Escalation Cell",
+                t2Desc: "Dedicated to supervising delayed, highly disputed, or unresolved cases where the opposing corporate entity has failed to respond within standard initial timelines.",
+                t3Title: "Principal Nodal Office",
+                t3Desc: "Handles high-level statutory compliance, regulatory notices, direct communications to company board directors, and formal institutional escalation.",
+                addrHead: "Corporate Headquarters & Operations",
+                phoneHead: "Central Helpline Desk",
+                phoneTime: "Monday – Saturday: 9:30 AM to 7:00 PM IST",
+                formHead: "Transmit Message via Email",
+                formSub: "Submitting opens your email application pre-addressed to support@scshelp.in with automated reference CC."
+            }
+        };
+
+        function translateLang() {
+            currentLang = (currentLang === "en") ? "hi" : "en";
+            var d = langData[currentLang];
+            document.getElementById("backHome").innerText = d.backHome;
+            document.getElementById("pageTitle").innerText = d.pageTitle;
+            document.getElementById("pageSub").innerText = d.pageSub;
+            document.getElementById("hierHead").innerHTML = d.hierHead;
+            document.getElementById("hierSub").innerText = d.hierSub;
+            document.getElementById("t1Title").innerText = d.t1Title;
+            document.getElementById("t1Desc").innerHTML = d.t1Desc;
+            document.getElementById("t2Title").innerText = d.t2Title;
+            document.getElementById("t2Desc").innerText = d.t2Desc;
+            document.getElementById("t3Title").innerText = d.t3Title;
+            document.getElementById("t3Desc").innerText = d.t3Desc;
+            document.getElementById("addrHead").innerText = d.addrHead;
+            document.getElementById("phoneHead").innerText = d.phoneHead;
+            document.getElementById("phoneTime").innerText = d.phoneTime;
+            document.getElementById("formHead").innerText = d.formHead;
+            document.getElementById("formSub").innerHTML = d.formSub;
+        }
+    </script>
+</body>
+</html>

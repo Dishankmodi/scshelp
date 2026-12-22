@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Consumer Solution (SCS-HELP) | Consumer Grievance Consultancy</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="canonical" href="https://www.scshelp.in">
+    <meta name="robots" content="index, follow">
+
+    <meta name="description" content="Smart Consumer Solution (SCS-HELP), independent consumer grievance consultancy for banking disputes, UPI issues, warranty rejections, insurance settlements, and statutory legal drafting.">
+    <meta name="keywords" content="Smart Consumer Solution, SCS-HELP, Consumer Grievance Bikaner, Consumer Helpline, UPI Dispute Help, Warranty Rejection Notice, Consumer Protection">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Smart Consumer Solution (SCS-HELP) | Consumer Grievance Consultancy">
+    <meta property="og:description" content="Independent consumer dispute consultancy for banking, UPI, warranty, and insurance issues.">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <meta property="og:url" content="https://www.scshelp.in">
+    <meta property="og:type" content="website">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Smart Consumer Solution (SCS-HELP)",
+      "alternateName": "SCS HELP",
+      "url": "https://www.scshelp.in",
+      "logo": "https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "8/274 Mukta Prasad Colony",
+        "addressLocality": "Bikaner",
+        "addressRegion": "Rajasthan",
+        "postalCode": "334004",
+        "addressCountry": "IN"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-8955580536",
+          "contactType": "customer service",
+          "email": "support@scshelp.in"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "grievance office",
+          "email": "grievance@scshelp.in"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "nodal officer",
+          "email": "nodal@scshelp.in"
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Tailwind CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        scs: {
+                            green: '#10b981',
+                            blue: '#0284c7',
+                            darkBg: '#030712',
+                            cardDark: '#0b1329',
+                            gold: '#fbbf24'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scroll { overflow: hidden !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-scs-darkBg dark:text-slate-100 font-sans antialiased selection:bg-scs-blue selection:text-white transition-colors duration-300">
+
+    <!-- PAGE LOADER -->
+    <div id="pageLoader" class="fixed inset-0 z-50 bg-slate-950 flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="relative flex items-center justify-center">
+            <div class="w-20 h-20 border-4 border-scs-blue/20 border-t-scs-blue rounded-full animate-spin"></div>
+            <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Logo" class="w-10 h-10 object-contain absolute">
+        </div>
+        <p class="mt-4 text-xs font-extrabold uppercase tracking-widest text-slate-400 animate-pulse">Smart Consumer Solution (SCS-HELP)...</p>
+    </div>
+
+    <!-- SIDE DRAWER NAVIGATION MENU -->
+    <div id="sideMenuOverlay" onclick="toggleSideMenu()" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden transition-opacity duration-300"></div>
+    <aside id="sideMenuDrawer" class="fixed top-0 right-0 z-50 h-full w-72 sm:w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+        <div>
+            <div class="flex items-center justify-between pb-5 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="SCS Logo" class="w-8 h-8 object-contain">
+                    <span class="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">Portal Navigation</span>
+                </div>
+                <button onclick="toggleSideMenu()" class="text-slate-400 hover:text-red-500 text-xl font-bold p-1">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="mt-6 space-y-2 text-xs font-bold uppercase tracking-wider">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-scs-blue bg-scs-blue/10">
+                    <i class="fas fa-house text-sm w-5"></i> <span>Home Overview</span>
+                </a>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-scs-blue transition">
+                    <i class="fas fa-file-pen text-sm w-5"></i> <span>Fill Digital Form</span>
+                </a>
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-scs-blue transition">
+                    <i class="fas fa-magnifying-glass text-sm w-5"></i> <span>Track Status</span>
+                </a>
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-scs-blue transition">
+                    <i class="fas fa-sitemap text-sm w-5"></i> <span>Contact & Directory</span>
+                </a>
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-scs-blue transition">
+                    <i class="fas fa-scale-balanced text-sm w-5"></i> <span>Terms & Conditions</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4">
+            <a href="tel:+918955580536" class="w-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2">
+                <i class="fas fa-phone text-scs-green"></i> +91 89555 80536
+            </a>
+            <div class="flex justify-center items-center gap-3 text-sm">
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="text-[10px] text-center text-slate-400">&copy; 2026 SCS-HELP Portal</p>
+        </div>
+    </aside>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-scs-blue to-scs-green text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-md">
+        🔥 100% FREE Initial Case Diagnostic & Dispute Evaluation
+    </div>
+
+    <!-- TOP CONTROL BAR -->
+    <div class="bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-800 px-4 py-2 flex justify-end items-center text-xs">
+        <div class="flex items-center gap-2">
+            <button onclick="translateLang()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:border-scs-blue transition flex items-center gap-1.5 shadow-sm">
+                <i class="fas fa-globe text-scs-blue"></i> <span id="langLabel">EN / HI</span>
+            </button>
+            <button onclick="switchTheme()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:border-scs-blue transition shadow-sm">
+                <i class="fas fa-sun text-scs-gold dark:hidden"></i>
+                <i class="fas fa-moon text-scs-blue hidden dark:inline"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-scs-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="SCS Logo" class="w-10 h-10 sm:w-11 sm:h-11 object-contain">
+                <div>
+                    <span class="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight leading-none uppercase block">SMART CONSUMER SOLUTION</span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-scs-blue tracking-widest uppercase block mt-0.5">SCS-HELP &bull; Consumer Grievance Portal</span>
+                </div>
+            </a>
+
+            <!-- Right Controls: File Complaint + Side Menu Button -->
+            <div class="flex items-center gap-3">
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hidden sm:inline-block bg-scs-blue hover:bg-blue-600 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow transition">
+                    File Complaint
+                </a>
+                <button onclick="toggleSideMenu()" aria-label="Open Menu" class="bg-slate-100 dark:bg-scs-cardDark border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 hover:border-scs-blue transition shadow-sm">
+                    <i class="fas fa-bars text-sm text-scs-blue"></i>
+                    <span class="hidden sm:inline font-bold uppercase tracking-wider">Menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="py-12 sm:py-20 text-center border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 dark:from-scs-darkBg dark:via-slate-950 dark:to-scs-darkBg">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="mb-6 flex justify-center">
+                <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Smart Consumer Solution Logo" class="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-lg">
+            </div>
+
+            <h1 id="titleText" class="text-2xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase leading-tight mb-2">SMART CONSUMER SOLUTION (SCS-HELP)</h1>
+            <p id="subtitleText" class="text-xs sm:text-sm font-extrabold text-scs-blue uppercase tracking-widest mb-6">Consumer Dispute Redressal & Legal Drafting Desk</p>
+            <p id="heroDesc" class="text-slate-600 dark:text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto mb-10">Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.</p>
+
+            <!-- Action Gateway Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="bg-scs-blue hover:bg-blue-600 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs tracking-wide shadow-md flex items-center justify-center gap-2">
+                    <i class="fas fa-file-pen text-sm"></i> File Digital Form
+                </a>
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="bg-amber-600 hover:bg-amber-500 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs tracking-wide shadow-md flex items-center justify-center gap-2">
+                    <i class="fas fa-magnifying-glass text-sm"></i> Status Tracking Page
+                </a>
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="bg-scs-green hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs tracking-wide shadow-md flex items-center justify-center gap-2">
+                    <i class="fas fa-sitemap text-sm"></i> Department Directory
+                </a>
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs tracking-wide shadow-md flex items-center justify-center gap-2 border border-slate-700">
+                    <i class="fas fa-scale-balanced text-sm"></i> Terms & Protocols
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTMENTAL EMAIL ARCHITECTURE -->
+    <section class="py-12 sm:py-16 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-scs-blue uppercase tracking-widest bg-scs-blue/10 px-3 py-1 rounded-full border border-scs-blue/20">Operational Directory</span>
+                <h2 id="deptTitle" class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Departmental Escalation & Email Structure</h2>
+                <p id="deptSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-xl mx-auto">Understand the specialized role of each institutional communication channel</p>
+                <div class="w-16 h-1 bg-scs-blue mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tier 1 -->
+                <div class="bg-slate-50 dark:bg-scs-cardDark p-6 rounded-2xl border-2 border-scs-blue/60 shadow-md flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider bg-scs-blue text-white px-2.5 py-0.5 rounded-full mb-3 inline-block">Level 1 &bull; Primary Intake</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Customer Care & Evaluation Desk</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Responsible for initial case intake, preliminary evaluation, drafting notice preparation, and customer care follow-ups. <strong>All general inquiries must be sent here.</strong></p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                        <a href="mailto:support@scshelp.in?cc=scshelp.in@gmail.com" class="text-xs font-bold text-scs-blue hover:underline break-all block">support@scshelp.in</a>
+                        <p class="text-[11px] text-amber-500 dark:text-amber-400 font-bold mt-1">* Mandatory CC for ticket generation: scshelp.in@gmail.com</p>
+                    </div>
+                </div>
+
+                <!-- Tier 2 -->
+                <div class="bg-slate-50 dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2.5 py-0.5 rounded-full mb-3 inline-block">Level 2 &bull; Senior Desk</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Senior Grievance Escalation Cell</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Supervises delayed or contested files. Activated when an opposing company fails to resolve issues within standard initial timeframes.</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                        <a href="mailto:grievance@scshelp.in" class="text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-scs-blue break-all block">grievance@scshelp.in</a>
+                        <p class="text-[11px] text-slate-400 mt-1">For Second-Tier Operational Escalations</p>
+                    </div>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-slate-50 dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-purple-500/10 text-purple-400 border border-purple-500/20 px-2.5 py-0.5 rounded-full mb-3 inline-block">Level 3 &bull; Principal Nodal</span>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Principal Nodal Office</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">Dedicated exclusively to regulatory compliance, institutional communications, direct corporate director reaching, and formal mediation.</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
+                        <a href="mailto:nodal@scshelp.in" class="text-xs font-bold text-slate-800 dark:text-slate-200 hover:text-scs-blue break-all block">nodal@scshelp.in</a>
+                        <p class="text-[11px] text-slate-400 mt-1">Final Institutional Escalation Channel</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICIAL SERVICE FRAMEWORK CARDS -->
+    <section class="py-12 sm:py-16 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-10 sm:mb-12">
+                <h2 id="secTitle1" class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">💼 Official Grievance Management Framework</h2>
+                <div class="w-16 h-1 bg-scs-blue mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Drafting Desk -->
+                <div class="bg-slate-50 dark:bg-scs-cardDark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-scs-blue transition shadow-xl">
+                    <span id="badge1" class="inline-block bg-scs-blue/10 text-scs-blue border border-scs-blue/30 text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-4">Drafting Desk</span>
+                    <h3 id="card1Head" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">1. Drafting Assistance</h3>
+                    <p id="card1Text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">Designed for consumers who want a professionally structured legal grievance format compliant with consumer guidelines to dispatch independently.</p>
+                    <ul id="card1List" class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-4">
+                        <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> Custom drafting aligned with consumer protection rules</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>Unique Identification:</b> Record deployment with a Unique Ticket ID</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>Live Tracking Status:</b> Realtime ticket status update via Portal</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>Revision Cap:</b> Maximum of 3 dynamic edits available</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> Accurate formatting for appropriate nodal officer escalations</li>
+                    </ul>
+                </div>
+
+                <!-- Full Support Desk -->
+                <div class="bg-slate-50 dark:bg-scs-cardDark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-scs-green transition shadow-xl">
+                    <span id="badge2" class="inline-block bg-scs-green/10 text-scs-green border border-scs-green/30 text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-4">Full Support Desk</span>
+                    <h3 id="card2Head" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-3">2. Full Support Desk</h3>
+                    <p id="card2Text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">Complete end-to-end management where our operations team takes charge of structuring the case file and executing systematic corporate follow-ups.</p>
+                    <ul id="card2List" class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 pt-4">
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> Official dynamic escalation and continuous grid follow-ups</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Unique Ticket System:</b> Priority tracking number generation</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Live Tracking Status:</b> Realtime ticket status update via Portal</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Corporate Escalation Matrix:</b> Direct reaching to grievance cells & directors</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Realtime Case Updates:</b> Direct case progress notifications & status logging</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Timeline Policy:</b> Strictly valid for maximum 1 Year post log</li>
+                        <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Resolution Report:</b> Complete analytical closure report post resolution</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-12 sm:py-16 bg-slate-50 dark:bg-scs-darkBg border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <h3 id="faqHead" class="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">❓ Frequently Asked Questions (FAQ)</h3>
+                <p id="faqSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Answers to common questions regarding grievance filing and process framework</p>
+                <div class="w-16 h-1 bg-scs-blue mx-auto rounded-full mt-3"></div>
+            </div>
+            <div class="space-y-4 text-xs sm:text-sm">
+                <div class="bg-white dark:bg-scs-cardDark p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h4 id="faqQ1" class="font-bold text-slate-900 dark:text-white mb-2 text-sm sm:text-base flex items-center gap-2"><span class="text-scs-blue">Q1.</span> What is the next step after submitting a complaint?</h4>
+                    <p id="faqA1" class="text-slate-600 dark:text-slate-300 leading-relaxed">Immediately after submitting the form, you will receive an official acknowledgment receipt (with a Reference Ticket Number) on your registered email. Our legal case team will evaluate your case file within 4 to 6 business hours.</p>
+                </div>
+                <div class="bg-white dark:bg-scs-cardDark p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h4 id="faqQ2" class="font-bold text-slate-900 dark:text-white mb-2 text-sm sm:text-base flex items-center gap-2"><span class="text-scs-blue">Q2.</span> Is Smart Consumer Solution (SCS-HELP) a law firm or court advocate?</h4>
+                    <p id="faqA2" class="text-slate-600 dark:text-slate-300 leading-relaxed">No, Smart Consumer Solution (SCS-HELP) is an independent Consumer Consultancy Desk. We assist consumers with grievance drafting, corporate escalations, and official correspondence with nodal officers. We do not provide courtroom representation.</p>
+                </div>
+                <div class="bg-white dark:bg-scs-cardDark p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h4 id="faqQ3" class="font-bold text-slate-900 dark:text-white mb-2 text-sm sm:text-base flex items-center gap-2"><span class="text-scs-blue">Q3.</span> How do I track my complaint status?</h4>
+                    <p id="faqA3" class="text-slate-600 dark:text-slate-300 leading-relaxed">Navigate to our dedicated <b>Status Tracking Page</b>, enter your Reference Ticket Number (e.g., SCS-X-XXXX-XXX) along with your registered mobile number to check real-time progress and nodal replies.</p>
+                </div>
+                <div class="bg-white dark:bg-scs-cardDark p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h4 id="faqQ4" class="font-bold text-slate-900 dark:text-white mb-2 text-sm sm:text-base flex items-center gap-2"><span class="text-scs-blue">Q4.</span> How is the service fee determined?</h4>
+                    <p id="faqA4" class="text-slate-600 dark:text-slate-300 leading-relaxed">Initial case diagnostic and evaluation is 100% FREE. Afterwards, if formal drafting or active intervention is required, fees are established transparently based on case complexity and disputed claim value via mutual consent.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH FIXED DIRECTORY LINKS -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-10 text-xs">
+        <div class="max-w-5xl mx-auto px-4 space-y-6 text-center">
+            <div class="flex flex-wrap justify-center items-center gap-4 font-bold text-slate-600 dark:text-slate-400">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="text-scs-blue hover:underline">Home</a> &bull;
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue hover:underline">Digital Form</a> &bull;
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue hover:underline">Status Tracking</a> &bull;
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue hover:underline">Contact & Hierarchy</a> &bull;
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue hover:underline">Terms & Conditions</a>
+            </div>
+            <div class="flex justify-center items-center gap-4 text-base">
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+                📍 Central Administrative HQ: 8/274 Mukta Prasad Colony, Bikaner, Rajasthan (334004)<br>
+                📧 Primary Support: support@scshelp.in (CC: scshelp.in@gmail.com) | 📞 +91 89555 80536
+            </div>
+            <div class="text-[11px] text-slate-400 dark:text-slate-600">
+                &copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.<br>
+                Disclaimer: We are an independent consumer dispute assistance consultancy and not an advocate law firm.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT WITH BULLETPROOF REDIRECTION -->
+    <script>
+        window.addEventListener("load", function () {
+            var loader = document.getElementById("pageLoader");
+            if (loader) {
+                loader.style.opacity = "0";
+                setTimeout(function () { loader.style.display = "none"; }, 700);
+            }
+        });
+
+        // 🚀 BULLETPROOF NAVIGATION FOR GOOGLE SITES IFRAMES
+        function navigateUrl(event, targetUrl) {
+            if (event) event.preventDefault();
+            try {
+                if (window.top && window.top.location) {
+                    window.top.location.href = targetUrl;
+                    return;
+                }
+            } catch (e) {
+                // cross-origin fallback
+            }
+            var win = window.open(targetUrl, '_top');
+            if (!win) {
+                window.open(targetUrl, '_blank');
+            }
+        }
+
+        var currentLang = "en";
+        function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
+
+        function toggleSideMenu() {
+            var drawer = document.getElementById("sideMenuDrawer");
+            var overlay = document.getElementById("sideMenuOverlay");
+            var body = document.body;
+            if (drawer.classList.contains("translate-x-full")) {
+                drawer.classList.remove("translate-x-full");
+                overlay.classList.remove("hidden");
+                body.classList.add("no-scroll");
+            } else {
+                drawer.classList.add("translate-x-full");
+                overlay.classList.add("hidden");
+                body.classList.remove("no-scroll");
+            }
+        }
+
+        var dictionary = {
+            hi: {
+                titleText: "SMART CONSUMER SOLUTION (SCS-HELP)",
+                subtitleText: "उपभोक्ता विवाद निवारण एवं कानूनी प्रारूप डेस्क",
+                heroDesc: "गलत वारंटी रिजेक्शन, अटका हुआ इन्श्योरेंस क्लेम, अनधिकृत बैंकिंग कटौती अथवा ई-कॉमर्स सेवा में कमी से परेशान हैं? अपनी शिकायत दर्ज करें और पाएं कस्टमाइज्ड कानूनी ड्राफ्टिंग व कॉर्पोरेट एस्केलेशन सहयोग।",
+                deptTitle: "विभागीय एस्केलेशन एवं ईमेल संरचना",
+                deptSub: "अपनी शिकायत के चरण के अनुसार उचित ईमेल का चयन करें",
+                secTitle1: "💼 आधिकारिक शिकायत प्रबंधन फ्रेमवर्क",
+                badge1: "ड्राफ्टिंग डेस्क",
+                card1Head: "1. ड्राफ्टिंग असिस्टेंस",
+                card1Text: "यह सेवा उन उपभोक्ताओं के लिए है जो नोडल अधिकारियों को भेजने हेतु नियमों के अनुसार तैयार आधिकारिक शिकायत प्रारूप (Draft) हमसे प्राप्त करना चाहते हैं।",
+                card1List: `
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> कंज्यूमर प्रोटेक्शन रूल्स के तहत कस्टमाइज्ड ड्राफ्टिंग</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>यूनिक आइडेंटिफिकेशन:</b> रिकॉर्ड के लिए एक यूनिक टिकट आईडी (Ticket ID) प्रदान की जाएगी</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>लाइव ट्रैकिंग स्टेटस:</b> पोर्टल के जरिए अपने टिकट का रियलटाइम स्टेटस देखें</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>संशोधन सीमा:</b> अधिकतम 3 बार (3 Times) ही एडिट उपलब्ध</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> शिकायत दर्ज करने के लिए उचित और सटीक आधिकारिक प्रारूप</li>
+                `,
+                badge2: "फुल सपोर्ट डेस्क",
+                card2Head: "2. फुल सपोर्ट डेस्क",
+                card2Text: "इस सेवा के अंतर्गत ड्राफ्ट तैयार करने से लेकर कंपनियों के वरिष्ठ अधिकारियों साथ आधिकारिक फॉलो-अप की पूरी जिम्मेदारी हमारी टीम द्वारा संभाली जाती है।",
+                card2List: `
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> हमारी तरफ से ऑफिशियल एस्केलेशन और लगातार फॉलो-अप</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>यूनिक टिकट सिस्टम:</b> उच्च प्राथमिकता ट्रैकिंग नंबर अलॉटमेंट</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>लाइव ट्रैकिंग स्टेटस:</b> पोर्टल के जरिए अपने टिकट का रियलटाइम स्टेटस देखें</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>कॉर्पोरेट एस्केलेशन मैट्रिक्स:</b> कंपनी शिकायत सेल और डायरेक्टर्स तक सीधी पहुंच</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>रियलटाइम केस अपडेट्स:</b> प्रत्यक्ष केस प्रगति और स्थिति ट्रैकिंग</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>समयसीमा नीति:</b> पंजीकरण से अधिकतम 1 वर्ष (1 Year) तक वैध</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>क्लोज़र रिपोर्ट:</b> केस क्लोज होने पर संपूर्ण विश्लेषणात्मक समाधान रिपोर्ट</li>
+                `,
+                faqHead: "❓ अक्सर पूछे जाने वाले प्रश्न (FAQ)",
+                faqSub: "उपभोक्ता अधिकारों एवं प्रक्रिया को समझने के लिए प्रमुख उत्तर",
+                faqQ1: '<span class="text-scs-blue">Q1.</span> शिकायत दर्ज करने के बाद अगला कदम क्या होगा?',
+                faqA1: "फॉर्म जमा करने के तुरंत बाद आपको आपके रजिस्टर्ड ईमेल पर रेफरेंस नंबर के साथ आधिकारिक पावती रसीद मिल जाएगी। हमारी टीम 4 से 6 कार्य घंटों में केस का मूल्यांकन करेगी।",
+                faqQ2: '<span class="text-scs-blue">Q2.</span> क्या Smart Consumer Solution (SCS-HELP) कोई लॉ फर्म या कोर्ट का वकील है?',
+                faqA2: "नहीं, Smart Consumer Solution (SCS-HELP) एक स्वतंत्र उपभोक्ता परामर्श डेस्क है। हम ड्राफ्टिंग और कॉर्पोरेट एस्केलेशन में सहायता करते हैं, कोर्ट में वकालत नहीं करते।",
+                faqQ3: '<span class="text-scs-blue">Q3.</span> केस का स्टेटस कैसे चेक करें?',
+                faqA3: "हमारे स्टेटस ट्रैकिंग पेज पर जाएं और अपनी रसीद में लिखा रेफरेंस नंबर व मोबाइल नंबर दर्ज करके लाइव स्थिति देखें।",
+                faqQ4: '<span class="text-scs-blue">Q4.</span> सेवाओं का शुल्क कैसे तय होता है?',
+                faqA4: "प्रारंभिक केस परीक्षण 100% निशुल्क है। इसके बाद मामले की जटिलता और विवादित राशि के आधार पर आपसी सहमति से पारदर्शी रूप से सेवा शुल्क तय होता है।"
+            },
+            en: {
+                titleText: "SMART CONSUMER SOLUTION (SCS-HELP)",
+                subtitleText: "Consumer Dispute Redressal & Legal Drafting Desk",
+                heroDesc: "Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.",
+                deptTitle: "Departmental Escalation & Email Structure",
+                deptSub: "Understand the specialized role of each institutional communication channel",
+                secTitle1: "💼 Official Grievance Management Framework",
+                badge1: "Drafting Desk",
+                card1Head: "1. Drafting Assistance",
+                card1Text: "Designed for consumers who want a professionally structured legal grievance format compliant with consumer guidelines to dispatch independently.",
+                card1List: `
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> Custom drafting aligned with consumer protection rules</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>Unique Identification:</b> Record deployment with a Unique Ticket ID</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>Live Tracking Status:</b> Realtime ticket status update via Portal</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> <b>Revision Cap:</b> Maximum of 3 dynamic edits available</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-blue font-bold">✦</span> Accurate formatting for appropriate nodal officer escalations</li>
+                `,
+                badge2: "Full Support Desk",
+                card2Head: "2. Full Support Desk",
+                card2Text: "Complete end-to-end management where our operations team takes charge of structuring the case file and executing systematic corporate follow-ups.",
+                card2List: `
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> Official dynamic escalation and continuous grid follow-ups</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Unique Ticket System:</b> Priority tracking number generation</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Live Tracking Status:</b> Realtime ticket status update via Portal</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Corporate Escalation Matrix:</b> Direct reaching to grievance cells & directors</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Realtime Case Updates:</b> Direct case progress notifications & status logging</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Timeline Policy:</b> Strictly valid for maximum 1 Year post log</li>
+                    <li class="flex items-start gap-2"><span class="text-scs-green font-bold">✦</span> <b>Resolution Report:</b> Complete analytical closure report post resolution</li>
+                `,
+                faqHead: "❓ Frequently Asked Questions (FAQ)",
+                faqSub: "Answers to common questions regarding grievance filing and process framework",
+                faqQ1: '<span class="text-scs-blue">Q1.</span> What is the next step after submitting a complaint?',
+                faqA1: "Immediately after submitting the form, you will receive an official acknowledgment receipt (with a Reference Ticket Number) on your registered email. Our legal case team will evaluate your case file within 4 to 6 business hours.",
+                faqQ2: '<span class="text-scs-blue">Q2.</span> Is Smart Consumer Solution (SCS-HELP) a law firm or court advocate?',
+                faqA2: "No, Smart Consumer Solution (SCS-HELP) is an independent Consumer Consultancy Desk. We assist consumers with grievance drafting, corporate escalations, and official correspondence with nodal officers. We do not provide courtroom representation.",
+                faqQ3: '<span class="text-scs-blue">Q3.</span> How do I track my complaint status?',
+                faqA3: "Navigate to our dedicated Status Tracking Page, enter your Reference Ticket Number (e.g., SCS-X-XXXX-XXX) along with your registered mobile number to check real-time progress and nodal replies.",
+                faqQ4: '<span class="text-scs-blue">Q4.</span> How is the service fee determined?',
+                faqA4: "Initial case diagnostic and evaluation is 100% FREE. Afterwards, if formal drafting or active intervention is required, fees are established transparently based on case complexity and disputed claim value via mutual consent."
+            }
+        };
+
+        function translateLang() {
+            currentLang = (currentLang === "en") ? "hi" : "en";
+            var data = dictionary[currentLang];
+            document.getElementById("titleText").innerText = data.titleText;
+            document.getElementById("subtitleText").innerText = data.subtitleText;
+            document.getElementById("heroDesc").innerText = data.heroDesc;
+            document.getElementById("deptTitle").innerText = data.deptTitle;
+            document.getElementById("deptSub").innerText = data.deptSub;
+            document.getElementById("secTitle1").innerText = data.secTitle1;
+            document.getElementById("badge1").innerText = data.badge1;
+            document.getElementById("badge2").innerText = data.badge2;
+            document.getElementById("card1Head").innerText = data.card1Head;
+            document.getElementById("card2Head").innerText = data.card2Head;
+            document.getElementById("card1Text").innerText = data.card1Text;
+            document.getElementById("card2Text").innerText = data.card2Text;
+            document.getElementById("card1List").innerHTML = data.card1List;
+            document.getElementById("card2List").innerHTML = data.card2List;
+            document.getElementById("faqHead").innerText = data.faqHead;
+            document.getElementById("faqSub").innerText = data.faqSub;
+            document.getElementById("faqQ1").innerHTML = data.faqQ1;
+            document.getElementById("faqA1").innerText = data.faqA1;
+            document.getElementById("faqQ2").innerHTML = data.faqQ2;
+            document.getElementById("faqA2").innerText = data.faqA2;
+            document.getElementById("faqQ3").innerHTML = data.faqQ3;
+            document.getElementById("faqA3").innerText = data.faqA3;
+            document.getElementById("faqQ4").innerHTML = data.faqQ4;
+            document.getElementById("faqA4").innerText = data.faqA4;
+        }
+    </script>
+</body>
+</html>

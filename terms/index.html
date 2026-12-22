@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions | Smart Consumer Solution (SCS-HELP)</title>
+    
+    <!-- Favicon & Canonical Link -->
+    <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m">
+    <link rel="canonical" href="https://www.scshelp.in/terms">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Official Terms & Conditions, compliance framework, and reservation of rights of Smart Consumer Solution (SCS-HELP).">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        scs: { green: '#10b981', blue: '#0284c7', darkBg: '#030712', cardDark: '#0b1329', gold: '#fbbf24' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-scs-darkBg dark:text-slate-100 font-sans antialiased selection:bg-scs-blue selection:text-white transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- TOP CONTROL BAR (THEME & LANGUAGE ONLY) -->
+    <div class="bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-800 px-4 py-2 flex justify-between items-center text-xs">
+        <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="font-bold text-scs-blue hover:underline flex items-center gap-1.5">
+            <i class="fas fa-arrow-left"></i> <span id="backHome">Back to Home</span>
+        </a>
+        <div class="flex items-center gap-2">
+            <button onclick="translateLang()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-xs shadow-sm">
+                <i class="fas fa-globe text-scs-blue"></i> <span id="langLabel">EN / HI</span>
+            </button>
+            <button onclick="switchTheme()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-xs shadow-sm">
+                <i class="fas fa-sun text-scs-gold dark:hidden"></i>
+                <i class="fas fa-moon text-scs-blue hidden dark:inline"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ENTERPRISE HEADER -->
+    <header class="bg-white/90 dark:bg-scs-darkBg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="SCS Logo" class="w-10 h-10 object-contain">
+                <div>
+                    <span class="text-base sm:text-xl font-black text-slate-900 dark:text-white tracking-tight leading-none uppercase block">
+                        Smart Consumer Solution
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] font-bold text-scs-blue tracking-widest uppercase block mt-1">
+                        SCS-HELP &bull; Compliance & Legal Protocols
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue transition">Home</a>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue transition">Digital Form</a>
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue transition">Status Tracking</a>
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue transition">Contact Us</a>
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="text-scs-blue">Terms</a>
+            </nav>
+
+            <div>
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="bg-scs-blue hover:bg-blue-600 text-white font-extrabold px-4 sm:px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider shadow transition inline-block">
+                    File Complaint
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="max-w-4xl mx-auto px-4 py-10 sm:py-16">
+        <div class="text-center mb-10">
+            <span class="inline-block bg-scs-blue/10 text-scs-blue border border-scs-blue/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Statutory Operating Policies</span>
+            <h1 id="pageTitle" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Terms and Conditions of Service</h1>
+            <p id="pageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">Legal guidelines, operational framework, escalation limitations, and policy reservation rights</p>
+            <div class="w-16 h-1 bg-scs-blue mx-auto rounded-full mt-4"></div>
+        </div>
+
+        <div class="space-y-6 text-xs sm:text-sm leading-relaxed">
+            
+            <!-- Reservation of Rights / Modification Clause -->
+            <div class="bg-amber-500/10 border-2 border-amber-500/40 p-6 rounded-2xl shadow-sm">
+                <h2 id="t0Head" class="text-sm sm:text-base font-extrabold text-amber-900 dark:text-amber-300 mb-2 flex items-center gap-2">
+                    <i class="fas fa-shield-halved text-amber-500"></i> Absolute Reservation of Rights & Unilateral Policy Amendments
+                </h2>
+                <p id="t0Body" class="text-slate-700 dark:text-slate-300 leading-relaxed">
+                    Smart Consumer Solution (SCS-HELP) explicitly reserves the absolute, unconditional, and unilateral right to amend, update, modify, add, or delete any clause, policy, service fee guideline, or procedural term at any time without prior individual notice. If any administrative rule, compliance requirement, or statutory provision has been inadvertently omitted from this document, SCS-HELP retains the full legal authority to enforce such standards and update this repository, which shall immediately be binding on all ongoing and prospective complainants.
+                </p>
+            </div>
+
+            <!-- Section 1 -->
+            <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 id="t1Head" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                    <i class="fas fa-scale-balanced text-scs-blue"></i> 1. Institutional Framework & Boundary of Practice
+                </h2>
+                <p id="t1Body" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Smart Consumer Solution (SCS-HELP) is an independent Consumer Consultancy and Grievance Management Organization headquartered in Bikaner, Rajasthan. We provide specialized legal evaluation, complaint drafting compliant with consumer protection acts, and multi-tier corporate escalation assistance. We are not a law firm and do not provide courtroom representation or advocate services regulated under the Bar Council.
+                </p>
+            </div>
+
+            <!-- Section 2 -->
+            <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 id="t2Head" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                    <i class="fas fa-file-pen text-scs-blue"></i> 2. Drafting Assistance Protocols & Revision Limitation
+                </h2>
+                <p id="t2Body" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Under the Drafting Assistance desk, the consumer is delivered an authorized legal notice draft, nodal escalation notice, or statutory format based on records provided. The service includes a maximum cap of three (3) dynamic editorial revisions. Any revision requested beyond this limitation requires formal supplementary re-evaluation.
+                </p>
+            </div>
+
+            <!-- Section 3 -->
+            <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 id="t3Head" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                    <i class="fas fa-clock text-scs-green"></i> 3. Full Support Desk Lifecycle & 1-Year Validity
+                </h2>
+                <p id="t3Body" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    The active administrative tracking, corporate nodal reaching, and grievance grid follow-ups under the Full Support Desk are bound to an unconditional validity of one (1) year from the date of ticket allocation. Cases exceeding this timeline without bilateral resolution are finalized with a comprehensive Analytical Closure Summary.
+                </p>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 id="t4Head" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                    <i class="fas fa-triangle-exclamation text-red-500"></i> 4. Outcome Disclaimer & Non-Warranty
+                </h2>
+                <p id="t4Body" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    While SCS-HELP enforces structured corporate escalations and statutory documentation, no representation or guarantee of a 100% favorable monetary outcome, court award, or settlement is implied. Final determinations rest entirely within the jurisdiction of the corporate management, statutory ombudsmen, and consumer regulatory commissions.
+                </p>
+            </div>
+
+            <!-- Section 5 -->
+            <div class="bg-white dark:bg-scs-cardDark p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <h2 id="t5Head" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                    <i class="fas fa-envelope-circle-check text-scs-gold"></i> 5. Mandatory Communication Routing & Email Integrity
+                </h2>
+                <p id="t5Body" class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    For verification and automated digital recordkeeping, all consumer correspondence must be transmitted to primary customer support at support@scshelp.in with mandatory carbon copy (CC) to scshelp.in@gmail.com. Submissions omitting this CC protocol may experience automated reference tracking latency.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER WITH SOCIAL LINKS -->
+    <footer class="bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-10 text-xs text-center">
+        <div class="max-w-5xl mx-auto px-4 space-y-6">
+            
+            <!-- Quick Directory -->
+            <div class="flex flex-wrap justify-center items-center gap-4 font-bold text-slate-600 dark:text-slate-400">
+                <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="hover:text-scs-blue">Home</a> &bull;
+                <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue">Digital Form</a> &bull;
+                <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue">Status Tracking</a> &bull;
+                <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue">Contact Us</a> &bull;
+                <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="text-scs-blue">Terms & Conditions</a>
+            </div>
+
+            <!-- Exact Social Links Provided -->
+            <div class="flex justify-center items-center gap-4 text-base">
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition">
+                    <i class="fab fa-x-twitter"></i>
+                </a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+
+            <!-- Central Address & Corporate Disclaimer -->
+            <div class="text-slate-500 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+                📍 Central Administrative HQ: 8/274 Mukta Prasad Colony, Bikaner, Rajasthan (334004)<br>
+                📧 Primary: support@scshelp.in (CC: scshelp.in@gmail.com) | 📞 +91 89555 80536
+            </div>
+
+            <div class="text-[11px] text-slate-400 dark:text-slate-600">
+                &copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.<br>
+                Disclaimer: We are an independent consumer dispute assistance consultancy and not an advocate law firm.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT WITH BULLETPROOF REDIRECTION -->
+    <script>
+        // Bulletproof Navigation across Google Sites Iframes
+        function navigateUrl(event, targetUrl) {
+            if (event) event.preventDefault();
+            try {
+                if (window.top && window.top.location) {
+                    window.top.location.href = targetUrl;
+                    return;
+                }
+            } catch (e) {}
+            var win = window.open(targetUrl, '_top');
+            if (!win) {
+                window.open(targetUrl, '_blank');
+            }
+        }
+
+        var currentLang = "en";
+        function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
+
+        var langData = {
+            hi: {
+                backHome: "मुख्य पृष्ठ",
+                pageTitle: "नियम एवं शर्तें (Terms & Conditions)",
+                pageSub: "आधिकारिक दिशानिर्देश, कार्यप्रणाली, एस्केलेशन सीमाएं एवं संशोधन अधिकार",
+                t0Head: '<i class="fas fa-shield-halved text-amber-500"></i> नियमों में संशोधन का पूर्ण अधिकार (Reservation of Rights)',
+                t0Body: 'Smart Consumer Solution (SCS-HELP) के पास यह पूर्ण एवं एकतरफा अधिकार सुरक्षित है कि वह किसी भी समय बिना पूर्व सूचना के अपनी नियम, शर्तों, नीतियों अथवा प्रक्रियाओं में संशोधन, बदलाव अथवा नया प्रावधान जोड़ सके। यदि कोई नियम इस पृष्ठ पर छूट गया है, तो भी संस्थान को अपने अधिकारों और मानकों को लागू करने का पूरा अधिकार है, जो सभी शिकायतों पर तुरंत प्रभाव से बाध्यकारी होगा।',
+                t1Head: '<i class="fas fa-scale-balanced text-scs-blue"></i> 1. संस्थागत स्वरूप एवं कानूनी सीमाएं',
+                t1Body: 'SCS-HELP बीकानेर, राजस्थान से संचालित एक स्वतंत्र उपभोक्ता परामर्श और शिकायत प्रबंधन संस्थान है। हम उपभोक्ता संरक्षण नियमों के तहत कानूनी ड्राफ्टिंग, प्रारंभिक मूल्यांकन और आधिकारिक फॉलो-अप में सहायता करते हैं। हम कोई लॉ फर्म अथवा कोर्ट के अधिवक्ता नहीं हैं।',
+                t2Head: '<i class="fas fa-file-pen text-scs-blue"></i> 2. ड्राफ्टिंग असिस्टेंस एवं संशोधन सीमा',
+                t2Body: 'ड्राफ्टिंग सेवा के अंतर्गत मूल प्रारूप तैयार कर ईमेल पर सौंपे जाने के बाद उपभोक्ता को अधिकतम 3 बार (3 Times) ही संशोधन/संपादन की अनुमति होगी।',
+                t3Head: '<i class="fas fa-clock text-scs-green"></i> 3. फुल सपोर्ट डेस्क की 1 वर्ष वैधता',
+                t3Body: 'Full Support Desk के तहत प्रशासनिक फॉलो-अप की समयसीमा पंजीकरण की तारीख से अधिकतम 1 वर्ष (1 Year) तक सीमित रहेगी।',
+                t4Head: '<i class="fas fa-triangle-exclamation text-red-500"></i> 4. सफलता की गारंटी का अभाव',
+                t4Body: 'संस्थान द्वारा सटीक नियमों के तहत प्रयास किया जाता है, किंतु अंतिम निर्णय संबंधित कंपनी अथवा उपभोक्ता आयोग के क्षेत्राधिकार में होता है। 100% जीत की कोई कानूनी गारंटी नहीं है।',
+                t5Head: '<i class="fas fa-envelope-circle-check text-scs-gold"></i> 5. अनिवार्य ईमेल रूटिंग एवं सीसी प्रोटोकॉल',
+                t5Body: 'स्वचालित रिकॉर्ड और ट्रैकिंग के लिए support@scshelp.in पर ईमेल करते समय scshelp.in@gmail.com को CC में रखना अनिवार्य है।'
+            },
+            en: {
+                backHome: "Back to Home",
+                pageTitle: "Terms and Conditions of Service",
+                pageSub: "Legal guidelines, operational framework, escalation limitations, and policy reservation rights",
+                t0Head: '<i class="fas fa-shield-halved text-amber-500"></i> Absolute Reservation of Rights & Unilateral Policy Amendments',
+                t0Body: 'Smart Consumer Solution (SCS-HELP) explicitly reserves the absolute, unconditional, and unilateral right to amend, update, modify, add, or delete any clause, policy, service fee guideline, or procedural term at any time without prior individual notice. If any administrative rule, compliance requirement, or statutory provision has been inadvertently omitted from this document, SCS-HELP retains the full legal authority to enforce such standards and update this repository, which shall immediately be binding on all ongoing and prospective complainants.',
+                t1Head: '<i class="fas fa-scale-balanced text-scs-blue"></i> 1. Institutional Framework & Boundary of Practice',
+                t1Body: 'Smart Consumer Solution (SCS-HELP) is an independent Consumer Consultancy and Grievance Management Organization headquartered in Bikaner, Rajasthan. We provide specialized legal evaluation, complaint drafting compliant with consumer protection acts, and multi-tier corporate escalation assistance. We are not a law firm and do not provide court courtroom representation or advocate services regulated under the Bar Council.',
+                t2Head: '<i class="fas fa-file-pen text-scs-blue"></i> 2. Drafting Assistance Protocols & Revision Limitation',
+                t2Body: 'Under the Drafting Assistance desk, the consumer is delivered an authorized legal notice draft, nodal escalation notice, or statutory format based on records provided. The service includes a maximum cap of three (3) dynamic editorial revisions. Any revision requested beyond this limitation requires formal supplementary re-evaluation.',
+                t3Head: '<i class="fas fa-clock text-scs-green"></i> 3. Full Support Desk Lifecycle & 1-Year Validity',
+                t3Body: 'The active administrative tracking, corporate nodal reaching, and grievance grid follow-ups under the Full Support Desk are bound to an unconditional validity of one (1) year from the date of ticket allocation. Cases exceeding this timeline without bilateral resolution are finalized with a comprehensive Analytical Closure Summary.',
+                t4Head: '<i class="fas fa-triangle-exclamation text-red-500"></i> 4. Outcome Disclaimer & Non-Warranty',
+                t4Body: 'While SCS-HELP enforces structured corporate escalations and statutory documentation, no representation or guarantee of a 100% favorable monetary outcome, court award, or settlement is implied. Final determinations rest entirely within the jurisdiction of the corporate management, statutory ombudsmen, and consumer regulatory commissions.',
+                t5Head: '<i class="fas fa-envelope-circle-check text-scs-gold"></i> 5. Mandatory Communication Routing & Email Integrity',
+                t5Body: 'For verification and automated digital recordkeeping, all consumer correspondence must be transmitted to primary customer support at support@scshelp.in with mandatory carbon copy (CC) to scshelp.in@gmail.com. Submissions omitting this CC protocol may experience automated reference tracking latency.'
+            }
+        };
+
+        function translateLang() {
+            currentLang = (currentLang === "en") ? "hi" : "en";
+            var d = langData[currentLang];
+            document.getElementById("backHome").innerText = d.backHome;
+            document.getElementById("pageTitle").innerText = d.pageTitle;
+            document.getElementById("pageSub").innerText = d.pageSub;
+            document.getElementById("t0Head").innerHTML = d.t0Head;
+            document.getElementById("t0Body").innerText = d.t0Body;
+            document.getElementById("t1Head").innerHTML = d.t1Head;
+            document.getElementById("t1Body").innerText = d.t1Body;
+            document.getElementById("t2Head").innerHTML = d.t2Head;
+            document.getElementById("t2Body").innerText = d.t2Body;
+            document.getElementById("t3Head").innerHTML = d.t3Head;
+            document.getElementById("t3Body").innerText = d.t3Body;
+            document.getElementById("t4Head").innerHTML = d.t4Head;
+            document.getElementById("t4Body").innerText = d.t4Body;
+            document.getElementById("t5Head").innerHTML = d.t5Head;
+            document.getElementById("t5Body").innerText = d.t5Body;
+        }
+    </script>
+</body>
+</html>
