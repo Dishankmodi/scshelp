@@ -6,9 +6,9 @@
     <title>Smart Consumer Solution (SCS-HELP) | Consumer Grievance Consultancy</title>
     
     <!-- FAVICON -->
-    <link rel="icon" type="image/png" href="Favicon Smart Consumer Solution SCS-HELP.png">
-    <link rel="shortcut icon" href="Favicon Smart Consumer Solution SCS-HELP.png">
-    <link rel="apple-touch-icon" href="Favicon Smart Consumer Solution SCS-HELP.png">
+    <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+    <link rel="shortcut icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+    <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="canonical" href="https://www.scshelp.in">
     <meta name="robots" content="index, follow">
 
@@ -121,6 +121,9 @@
                 <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-scs-blue bg-scs-blue/10">
                     <i class="fas fa-house text-sm w-5"></i> <span>Home Overview</span>
                 </a>
+                <a href="https://www.scshelp.in/office-3d/" onclick="navigateUrl(event, 'https://www.scshelp.in/office-3d/')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10 transition">
+                    <i class="fas fa-cube text-sm w-5"></i> <span>3D Virtual Office</span>
+                </a>
                 <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-scs-blue transition">
                     <i class="fas fa-file-pen text-sm w-5"></i> <span>Fill Digital Form</span>
                 </a>
@@ -151,12 +154,15 @@
 
     <!-- TOP ANNOUNCEMENT BAR -->
     <div class="bg-gradient-to-r from-scs-blue to-scs-green text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-md">
-        🔥 100% FREE Initial Case Diagnostic & Dispute Evaluation
+        🔥 100% FREE Initial Case Diagnostic & Dispute Evaluation &bull; National Consumer Rights Day (24 Dec)
     </div>
 
     <!-- TOP CONTROL BAR -->
     <div class="bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-b border-slate-300 dark:border-slate-800 px-4 py-2 flex justify-end items-center text-xs">
         <div class="flex items-center gap-2">
+            <a href="https://www.scshelp.in/office-3d/" onclick="navigateUrl(event, 'https://www.scshelp.in/office-3d/')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-sm flex items-center gap-1.5 transition">
+                <i class="fas fa-cube"></i> <span>3D Office</span>
+            </a>
             <button onclick="translateLang()" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-bold px-3 py-1.5 rounded-lg text-slate-700 dark:text-slate-200 hover:border-scs-blue transition flex items-center gap-1.5 shadow-sm">
                 <i class="fas fa-globe text-scs-blue"></i> <span id="langLabel">EN / HI</span>
             </button>
@@ -192,18 +198,54 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section class="py-12 sm:py-20 text-center border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 dark:from-scs-darkBg dark:via-slate-950 dark:to-scs-darkBg">
-        <div class="max-w-4xl mx-auto px-4">
-            <div class="mb-6 flex justify-center">
+    <section class="py-12 sm:py-16 text-center border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 dark:from-scs-darkBg dark:via-slate-950 dark:to-scs-darkBg">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="mb-5 flex justify-center">
                 <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Smart Consumer Solution Logo" class="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-lg">
             </div>
 
             <h1 id="titleText" class="text-2xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight uppercase leading-tight mb-2">SMART CONSUMER SOLUTION (SCS-HELP)</h1>
-            <p id="subtitleText" class="text-xs sm:text-sm font-extrabold text-scs-blue uppercase tracking-widest mb-6">Consumer Dispute Redressal & Legal Drafting Desk</p>
-            <p id="heroDesc" class="text-slate-600 dark:text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto mb-10">Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.</p>
+            <p id="subtitleText" class="text-xs sm:text-sm font-extrabold text-scs-blue uppercase tracking-widest mb-4">Consumer Dispute Redressal & Legal Drafting Desk</p>
+            <p id="heroDesc" class="text-slate-600 dark:text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.</p>
+
+            <!-- NATIONAL CONSUMER DAY COUNTDOWN (24 Dec 00:00:00 IST) -->
+            <div id="ncdCountdownBox" class="max-w-3xl mx-auto mb-8 bg-slate-900 text-white rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-scs-gold">
+                        <i class="fas fa-calendar-check mr-1.5"></i> National Consumer Rights Day Countdown (24 Dec IST)
+                    </span>
+                    <span id="ncdBadge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                        LIVE NOW
+                    </span>
+                </div>
+                <div id="ncdTimerGrid" class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <div id="ncdDays" class="text-2xl sm:text-3xl font-black text-scs-gold">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Days</div>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <div id="ncdHours" class="text-2xl sm:text-3xl font-black text-white">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Hours</div>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <div id="ncdMinutes" class="text-2xl sm:text-3xl font-black text-sky-400">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Minutes</div>
+                    </div>
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
+                        <div id="ncdSeconds" class="text-2xl sm:text-3xl font-black text-emerald-400">00</div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Seconds</div>
+                    </div>
+                </div>
+                <div id="ncdCelebration" class="hidden mt-3 text-sm sm:text-base font-black text-emerald-400">
+                    00 : 00 : 00 — Happy National Consumer Rights Day!
+                </div>
+            </div>
 
             <!-- Action Gateway Buttons -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 max-w-5xl mx-auto">
+                <a href="https://www.scshelp.in/office-3d/" onclick="navigateUrl(event, 'https://www.scshelp.in/office-3d/')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs tracking-wide shadow-md flex items-center justify-center gap-2">
+                    <i class="fas fa-cube text-sm"></i> 3D Virtual Office
+                </a>
                 <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="bg-scs-blue hover:bg-blue-600 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs tracking-wide shadow-md flex items-center justify-center gap-2">
                     <i class="fas fa-file-pen text-sm"></i> File Digital Form
                 </a>
@@ -349,6 +391,7 @@
         <div class="max-w-5xl mx-auto px-4 space-y-6 text-center">
             <div class="flex flex-wrap justify-center items-center gap-4 font-bold text-slate-600 dark:text-slate-400">
                 <a href="https://www.scshelp.in" onclick="navigateUrl(event, 'https://www.scshelp.in')" class="text-scs-blue hover:underline">Home</a> &bull;
+                <a href="https://www.scshelp.in/office-3d/" onclick="navigateUrl(event, 'https://www.scshelp.in/office-3d/')" class="hover:text-emerald-500 hover:underline">3D Office</a> &bull;
                 <a href="https://www.scshelp.in/Form" onclick="navigateUrl(event, 'https://www.scshelp.in/Form')" class="hover:text-scs-blue hover:underline">Digital Form</a> &bull;
                 <a href="https://www.scshelp.in/track" onclick="navigateUrl(event, 'https://www.scshelp.in/track')" class="hover:text-scs-blue hover:underline">Status Tracking</a> &bull;
                 <a href="https://www.scshelp.in/contact" onclick="navigateUrl(event, 'https://www.scshelp.in/contact')" class="hover:text-scs-blue hover:underline">Contact & Hierarchy</a> &bull;
@@ -370,7 +413,7 @@
         </div>
     </footer>
 
-    <!-- SCRIPT WITH BULLETPROOF REDIRECTION -->
+    <!-- SCRIPT WITH BULLETPROOF REDIRECTION & NCD COUNTDOWN -->
     <script>
         window.addEventListener("load", function () {
             var loader = document.getElementById("pageLoader");
@@ -380,7 +423,6 @@
             }
         });
 
-        // 🚀 BULLETPROOF NAVIGATION FOR GOOGLE SITES IFRAMES
         function navigateUrl(event, targetUrl) {
             if (event) event.preventDefault();
             try {
@@ -388,14 +430,53 @@
                     window.top.location.href = targetUrl;
                     return;
                 }
-            } catch (e) {
-                // cross-origin fallback
-            }
+            } catch (e) {}
             var win = window.open(targetUrl, '_top');
             if (!win) {
                 window.open(targetUrl, '_blank');
             }
         }
+
+        function openOffice3DModal(event) {
+            navigateUrl(event, "https://www.scshelp.in/office-3d/");
+        }
+
+        function updateNCDCountdown() {
+            var target = new Date("2026-12-24T00:00:00+05:30").getTime();
+            var now = Date.now();
+            var diff = target - now;
+
+            var daysEl = document.getElementById("ncdDays");
+            var hoursEl = document.getElementById("ncdHours");
+            var minsEl = document.getElementById("ncdMinutes");
+            var secsEl = document.getElementById("ncdSeconds");
+            var badgeEl = document.getElementById("ncdBadge");
+            var celebEl = document.getElementById("ncdCelebration");
+
+            if (diff <= 0) {
+                daysEl.innerText = "00";
+                hoursEl.innerText = "00";
+                minsEl.innerText = "00";
+                secsEl.innerText = "00";
+                badgeEl.classList.remove("hidden");
+                celebEl.classList.remove("hidden");
+                return;
+            }
+
+            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            var minutes = Math.floor((diff / (1000 * 60)) % 60);
+            var seconds = Math.floor((diff / 1000) % 60);
+
+            daysEl.innerText = String(days).padStart(2, "0");
+            hoursEl.innerText = String(hours).padStart(2, "0");
+            minsEl.innerText = String(minutes).padStart(2, "0");
+            secsEl.innerText = String(seconds).padStart(2, "0");
+            badgeEl.classList.add("hidden");
+            celebEl.classList.add("hidden");
+        }
+        updateNCDCountdown();
+        setInterval(updateNCDCountdown, 1000);
 
         var currentLang = "en";
         function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
