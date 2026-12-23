@@ -85,6 +85,77 @@
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15,23,42,0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 99px; }
+
+    @media (max-width: 640px) {
+      header.fixed {
+        padding: 8px 10px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+      }
+      header.fixed > div:first-child {
+        width: 100%;
+        padding: 7px 10px !important;
+      }
+      header.fixed > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px !important;
+      }
+      #hudBrandTitle {
+        display: inline-block;
+        max-width: 175px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: bottom;
+      }
+      #speechBox {
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 74px !important;
+        width: auto !important;
+        transform: none !important;
+      }
+      #speechBox .glass-panel {
+        padding: 12px !important;
+      }
+      #dialogueActions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px !important;
+      }
+      #dialogueActions button {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 8px !important;
+        font-size: 11px !important;
+      }
+      footer.fixed {
+        left: 8px !important;
+        right: 8px !important;
+        bottom: 8px !important;
+        padding: 0 !important;
+      }
+      footer.fixed > div {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px !important;
+        padding: 4px !important;
+      }
+      .cam-btn {
+        padding: 7px 4px !important;
+        font-size: 9.5px !important;
+        justify-content: center;
+        gap: 4px !important;
+      }
+      .cam-btn span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 <body>
@@ -257,12 +328,12 @@
     let recepGroup, recepLeftLeg, recepRightLeg, recepRightArm;
     let drinkMesh = null;
     let drinkAnimProgress = 0;
-    let cabinDoors = {}; // roomKey -> { pivot, openTarget, progress, side }
+    let cabinDoors = {};
     let logoTexture = null;
     let logoCircleMeshes = [];
 
     // Camera & Mouse Drag Orbit Offset
-    let cameraMode = 'third'; // 'first' | 'third' | 'top' | 'orbit'
+    let cameraMode = 'third';
     let dragYaw = 0;
     let dragPitch = 0;
     let isDragging = false;
@@ -625,7 +696,6 @@
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, 512, 512);
 
-      // White circular backdrop
       ctx.save();
       ctx.beginPath();
       ctx.arc(256, 256, 244, 0, Math.PI * 2);
@@ -633,14 +703,12 @@
       ctx.fill();
       ctx.clip();
 
-      // Draw original logo centered and nicely padded inside circle
       const scale = Math.min(460 / img.width, 460 / img.height);
       const w = img.width * scale;
       const h = img.height * scale;
       ctx.drawImage(img, (512 - w) / 2, (512 - h) / 2, w, h);
       ctx.restore();
 
-      // Crisp gold inner rim
       ctx.beginPath();
       ctx.arc(256, 256, 244, 0, Math.PI * 2);
       ctx.lineWidth = 12;
@@ -654,7 +722,6 @@
     }
 
     async function loadOriginalLogoTexture(url) {
-      // 1) Try CORS fetch -> blob -> Image (avoids taint issues)
       try {
         const res = await fetch(url, { mode: 'cors' });
         if (res.ok) {
@@ -671,7 +738,6 @@
         }
       } catch (_) {}
 
-      // 2) Fallback: direct Image with crossOrigin='anonymous'
       try {
         const img = await new Promise((resolve, reject) => {
           const i = new Image();
@@ -689,14 +755,12 @@
     function createRoundLogoBadge(radius = 0.75) {
       const group = new THREE.Group();
 
-      // Outer glowing gold ring
       const glowRing = new THREE.Mesh(
         new THREE.TorusGeometry(radius + 0.06, 0.045, 16, 48),
         new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
       );
       group.add(glowRing);
 
-      // Soft halo ring behind gold frame
       const halo = new THREE.Mesh(
         new THREE.CircleGeometry(radius + 0.14, 48),
         new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.35 })
@@ -704,7 +768,6 @@
       halo.position.z = -0.02;
       group.add(halo);
 
-      // Circular logo disc
       const discMat = new THREE.MeshBasicMaterial({ map: logoTexture, transparent: true });
       const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 48), discMat);
       disc.position.z = 0.02;
@@ -719,7 +782,8 @@
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0xe8f0fe);
 
-      camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 150);
+      const initFov = window.innerWidth < 640 ? 64 : 52;
+      camera = new THREE.PerspectiveCamera(initFov, window.innerWidth / window.innerHeight, 0.1, 150);
       camera.position.set(0, 2.5, 16);
       camera.lookAt(0, 1.6, 0);
 
@@ -735,7 +799,6 @@
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      // Safe Logo Texture with CanvasTexture fallback so CORS/network never breaks rendering
       logoTexture = createFallbackLogoTexture();
       loadOriginalLogoTexture(LOGO_URL).then((tex) => {
         if (!tex) return;
@@ -766,7 +829,6 @@
       const ambient = new THREE.AmbientLight(0xffffff, 0.9);
       scene.add(ambient);
 
-      // Bright main key light with shadows
       const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
       dirLight.position.set(10, 18, 16);
       dirLight.castShadow = true;
@@ -781,7 +843,6 @@
       dirLight.shadow.camera.bottom = -d;
       scene.add(dirLight);
 
-      // Warm indoor LED ceiling lights inside reception & each cabin
       const lightCoords = [
         [0, 5.4, 2], [0, 5.4, -4],
         [-9.5, 5.4, -5], [-9.5, 5.4, 3.5],
@@ -800,7 +861,6 @@
       });
     }
 
-    // Procedural Wood Texture
     function createWoodTexture() {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 512;
@@ -820,7 +880,6 @@
       return tex;
     }
 
-    // Procedural Sign Texture
     function createSignTexture(title, subtitle, bg = '#0f172a', accent = '#10b981') {
       const c = document.createElement('canvas');
       c.width = 512; c.height = 160;
@@ -841,7 +900,6 @@
     }
 
     function buildFloorAndExterior() {
-      // Interior Wooden Floor
       const floorGeo = new THREE.PlaneGeometry(28, 20);
       const floorMat = new THREE.MeshStandardMaterial({
         map: createWoodTexture(),
@@ -853,7 +911,6 @@
       floor.receiveShadow = true;
       scene.add(floor);
 
-      // Exterior Plaza / Walkway
       const plazaGeo = new THREE.PlaneGeometry(40, 20);
       const plazaMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 });
       const plaza = new THREE.Mesh(plazaGeo, plazaMat);
@@ -862,7 +919,6 @@
       plaza.receiveShadow = true;
       scene.add(plaza);
 
-      // Red-Blue Welcome Carpet at Entrance
       const carpetGeo = new THREE.PlaneGeometry(4.2, 6.5);
       const carpetMat = new THREE.MeshStandardMaterial({ color: 0x0c4a6e, roughness: 0.85 });
       const carpet = new THREE.Mesh(carpetGeo, carpetMat);
@@ -870,7 +926,6 @@
       carpet.position.set(0, 0.015, 7.2);
       scene.add(carpet);
 
-      // Ceiling (semi-transparent from top so drone view sees inside clearly)
       const ceilGeo = new THREE.PlaneGeometry(28, 20);
       const ceilMat = new THREE.MeshStandardMaterial({
         color: 0xf1f5f9,
@@ -894,13 +949,11 @@
       });
       const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
 
-      // Back Wall
       const backWall = new THREE.Mesh(new THREE.BoxGeometry(28, 6, 0.3), wallMat);
       backWall.position.set(0, 3, -10);
       backWall.receiveShadow = true;
       scene.add(backWall);
 
-      // Left & Right Outer Walls
       const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 6, 20), wallMat);
       leftWall.position.set(-14, 3, 0);
       scene.add(leftWall);
@@ -909,7 +962,6 @@
       rightWall.position.set(14, 3, 0);
       scene.add(rightWall);
 
-      // Front Glass Wall Left & Right of Sliding Gate
       const frontLeft = new THREE.Mesh(new THREE.BoxGeometry(11, 5.2, 0.12), glassMat);
       frontLeft.position.set(-8.5, 2.6, 10);
       scene.add(frontLeft);
@@ -918,12 +970,10 @@
       frontRight.position.set(8.5, 2.6, 10);
       scene.add(frontRight);
 
-      // Front Gate Header Frame
       const header = new THREE.Mesh(new THREE.BoxGeometry(28, 0.9, 0.4), frameMat);
       header.position.set(0, 5.55, 10);
       scene.add(header);
 
-      // Main Entrance Sign above gate
       const mainSign = new THREE.Mesh(
         new THREE.PlaneGeometry(7.2, 1.5),
         new THREE.MeshBasicMaterial({ map: createSignTexture('SMART CONSUMER SOLUTION', 'SCS-HELP OFFICIAL OFFICE', '#0f172a', '#fbbf24') })
@@ -931,12 +981,10 @@
       mainSign.position.set(0, 5.65, 10.22);
       scene.add(mainSign);
 
-      // Real Logo Plaque on Entrance Header Left (circular gold frame)
       const gateLogoBadge = createRoundLogoBadge(0.56);
       gateLogoBadge.position.set(-4.35, 5.65, 10.26);
       scene.add(gateLogoBadge);
 
-      // Automatic Sliding Glass Doors (required for entrance animation)
       const doorGlassMat = new THREE.MeshPhysicalMaterial({
         color: 0xbae6fd,
         transparent: true,
@@ -962,19 +1010,16 @@
       doorRight.position.set(1.5, 2.5, 10);
       scene.add(doorRight);
 
-      // Visitor Chair in front of Reception Desk (customer sits here)
       const vChair = buildVisitorChair(0x0284c7);
       vChair.position.set(0, 0, 0.45);
-      vChair.rotation.y = Math.PI; // Faces reception desk (-Z)
+      vChair.rotation.y = Math.PI;
       scene.add(vChair);
 
-      // Real Logo Badge on Front of Reception Desk (circular gold frame)
       const deskLogoBadge = createRoundLogoBadge(0.46);
       deskLogoBadge.position.set(0, 0.56, -1.11);
       scene.add(deskLogoBadge);
     }
 
-    // Reusable Visitor Chair Builder
     function buildVisitorChair(accentColor = 0x1e3a8a) {
       const g = new THREE.Group();
       const seatMat = new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.6 });
@@ -999,39 +1044,33 @@
       const topMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.1 });
       const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 });
 
-      // Reception Counter Body
       const desk = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.15, 1.3), deskMat);
       desk.position.set(0, 0.58, -1.8);
       desk.castShadow = true;
       desk.receiveShadow = true;
       scene.add(desk);
 
-      // Gold accent strip
       const strip = new THREE.Mesh(new THREE.BoxGeometry(5.22, 0.08, 1.32), goldMat);
       strip.position.set(0, 1.0, -1.8);
       scene.add(strip);
 
-      // Marble Counter Top
       const top = new THREE.Mesh(new THREE.BoxGeometry(5.45, 0.1, 1.48), topMat);
       top.position.set(0, 1.2, -1.8);
       top.castShadow = true;
       scene.add(top);
 
-      // Computer Monitor on Reception Desk
       const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.55, 0.05), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
       monitor.position.set(-1.3, 1.65, -2.0);
       const stand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.28, 0.12), new THREE.MeshStandardMaterial({ color: 0x475569 }));
       stand.position.set(-1.3, 1.35, -2.0);
       scene.add(monitor, stand);
 
-      // Reception Chair
       const chair = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
       chair.position.set(0, 0.6, -3.2);
       scene.add(chair);
     }
 
     function buildLoungesAndPlants() {
-      // Waiting Sofa Lounge (Left-front inside)
       const sofaMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
       const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.5, 1.0), sofaMat);
       sofaBase.position.set(-3.8, 0.3, 5.2);
@@ -1042,7 +1081,6 @@
       sofaBack.rotation.y = Math.PI / 2;
       scene.add(sofaBase, sofaBack);
 
-      // Potted Indoor Plants
       const plantCoords = [
         [-3.2, 8.8], [3.2, 8.8],
         [-3.4, -2.2], [3.4, -2.2],
@@ -1069,7 +1107,6 @@
         opacity: 0.22,
         roughness: 0.1
       });
-      const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 });
       const deskMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.45 });
 
       const cabins = [
@@ -1083,20 +1120,17 @@
       cabins.forEach(c => {
         const wallX = c.side === 'left' ? -6.2 : 6.2;
 
-        // Partition Divider between front & back cabins (on left side only; right side has 3 clean bays)
         if (c.side === 'left' && c.z < 0) {
           const divider = new THREE.Mesh(new THREE.BoxGeometry(7.6, 4.4, 0.16), glassMat);
           divider.position.set(-10, 2.2, -1);
           scene.add(divider);
         }
 
-        // Glass wall facing corridor
         const panelLen = c.side === 'right' ? 3.8 : 6.2;
         const panel = new THREE.Mesh(new THREE.BoxGeometry(0.12, 4.4, panelLen), glassMat);
         panel.position.set(wallX, 2.2, c.z);
         scene.add(panel);
 
-        // Cabin Door (animated pivot)
         const pivot = new THREE.Group();
         pivot.position.set(wallX, 0, c.z + 1.1);
         const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 3.2, 1.5), new THREE.MeshStandardMaterial({ color: c.color, transparent: true, opacity: 0.55 }));
@@ -1105,7 +1139,6 @@
         scene.add(pivot);
         cabinDoors[c.key] = { pivot, openTarget: 0, progress: 0, side: c.side };
 
-        // Signboard above cabin
         const sign = new THREE.Mesh(
           new THREE.PlaneGeometry(3.2, 0.9),
           new THREE.MeshBasicMaterial({ map: createSignTexture(c.label, c.sub, '#0f172a', c.color) })
@@ -1114,7 +1147,6 @@
         sign.rotation.y = c.side === 'left' ? Math.PI / 2 : -Math.PI / 2;
         scene.add(sign);
 
-        // Cabin Desk & Monitor
         const desk = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 1.1), deskMat);
         desk.position.set(c.x, 0.45, c.z - 0.6);
         desk.castShadow = true;
@@ -1124,7 +1156,6 @@
         mon.position.set(c.x, 1.2, c.z - 0.8);
         scene.add(mon);
 
-        // Staff Avatar seated behind cabin desk
         const staff = createHumanoid({ shirtColor: c.staffColor, pantsColor: 0x0f172a });
         staff.group.position.set(c.x, -0.22, c.z - 1.45);
         staff.group.rotation.y = 0;
@@ -1132,13 +1163,11 @@
         staff.rightLeg.rotation.x = -Math.PI * 0.46;
         scene.add(staff.group);
 
-        // Visitor Chair inside Cabin (customer walks through door and sits here)
         const cabinChair = buildVisitorChair(c.color);
         cabinChair.position.set(c.x, 0, c.z + 0.95);
-        cabinChair.rotation.y = Math.PI; // Faces cabin desk (-Z)
+        cabinChair.rotation.y = Math.PI;
         scene.add(cabinChair);
 
-        // Accent floor mat inside cabin
         const mat = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.6), new THREE.MeshStandardMaterial({ color: c.color, transparent: true, opacity: 0.18 }));
         mat.rotation.x = -Math.PI / 2;
         mat.position.set(c.x, 0.02, c.z);
@@ -1147,7 +1176,6 @@
     }
 
     function buildWallSignage() {
-      // Back wall SCS-HELP Main Signage (Clock completely removed)
       const logoWall = new THREE.Mesh(
         new THREE.PlaneGeometry(8.5, 2.4),
         new THREE.MeshBasicMaterial({ map: createSignTexture('SMART CONSUMER SOLUTION', 'SCS-HELP • BIKANER, RAJASTHAN', '#0b1329', '#10b981') })
@@ -1155,7 +1183,6 @@
       logoWall.position.set(0, 3.35, -9.82);
       scene.add(logoWall);
 
-      // Prominent Round Logo Emblem centered on main back wall inside glowing gold frame
       const wallLogoBadge = createRoundLogoBadge(0.88);
       wallLogoBadge.position.set(0, 5.15, -9.74);
       scene.add(wallLogoBadge);
@@ -1171,7 +1198,6 @@
       }
     }
 
-    // Stylized Humanoid Character Factory
     function createHumanoid({ shirtColor, pantsColor, skinColor = 0xd69e6c, hairColor = 0x1e1b18, isGuard = false }) {
       const group = new THREE.Group();
 
@@ -1180,7 +1206,6 @@
       const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.6 });
       const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.8 });
 
-      // Legs
       const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.85, 10), pantsMat);
       leftLeg.position.set(-0.14, 0.42, 0);
       leftLeg.castShadow = true;
@@ -1188,12 +1213,10 @@
       rightLeg.position.set(0.14, 0.42, 0);
       rightLeg.castShadow = true;
 
-      // Torso
       const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.28), shirtMat);
       torso.position.y = 1.2;
       torso.castShadow = true;
 
-      // Arms
       const leftArm = new THREE.Group();
       leftArm.position.set(-0.34, 1.48, 0);
       const lArmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.62, 10), shirtMat);
@@ -1206,12 +1229,10 @@
       rArmMesh.position.y = -0.28;
       rightArm.add(rArmMesh);
 
-      // Head
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), skinMat);
       head.position.y = 1.82;
       head.castShadow = true;
 
-      // Hair or Guard Cap
       if (isGuard) {
         const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.22, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
         cap.position.y = 1.98;
@@ -1229,7 +1250,6 @@
     }
 
     function buildCharacters() {
-      // 1. Visitor (Smart casual sky-blue blazer)
       const v = createHumanoid({ shirtColor: 0x0284c7, pantsColor: 0x1e293b });
       visitorGroup = v.group;
       visitorLeftLeg = v.leftLeg;
@@ -1237,26 +1257,24 @@
       visitorLeftArm = v.leftArm;
       visitorRightArm = v.rightArm;
       visitorGroup.position.set(0, 0, 16.5);
-      visitorGroup.rotation.y = Math.PI; // Facing into office (-Z)
+      visitorGroup.rotation.y = Math.PI;
       scene.add(visitorGroup);
 
-      // 2. Security Guard (Uniformed navy beside gate)
       const g = createHumanoid({ shirtColor: 0x1e3a8a, pantsColor: 0x0f172a, isGuard: true });
       guardGroup = g.group;
       guardRightArm = g.rightArm;
       guardLeftArm = g.leftArm;
       guardGroup.position.set(2.8, 0, 11.4);
-      guardGroup.rotation.y = -Math.PI * 0.25; // Facing approaching visitor
+      guardGroup.rotation.y = -Math.PI * 0.25;
       scene.add(guardGroup);
 
-      // 3. Receptionist (Emerald corporate kurta/blazer behind desk)
       const r = createHumanoid({ shirtColor: 0x059669, pantsColor: 0x0f172a, hairColor: 0x1c1917 });
       recepGroup = r.group;
       recepLeftLeg = r.leftLeg;
       recepRightLeg = r.rightLeg;
       recepRightArm = r.rightArm;
       recepGroup.position.set(0, 0, -2.9);
-      recepGroup.rotation.y = 0; // Facing visitor (+Z)
+      recepGroup.rotation.y = 0;
       scene.add(recepGroup);
     }
 
@@ -1289,7 +1307,6 @@
       document.getElementById('welcomeEnBtn').className = `px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${lang === 'en' ? 'bg-sky-500 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}`;
       document.getElementById('welcomeHiBtn').className = `px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${lang === 'hi' ? 'bg-sky-500 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}`;
 
-      // Refresh active dialogue/panel text strictly in selected language
       if (state === 'idle') setStatus(t.stOutside);
       else if (state === 'hospitality') showHospitalityPrompt(false);
       else if (state === 'menu') showMainMenu();
@@ -1440,21 +1457,18 @@
       const localized = room[currentLang];
       const t = I18N[currentLang];
 
-      // Stand up before walking
       visitorSitTarget = 0;
       state = 'escorting';
       hideDialogue();
       document.getElementById('backBtn').classList.remove('hidden');
       setStatus(t.stEscorting(localized.title));
 
-      // Open target cabin door
       Object.keys(cabinDoors).forEach(k => cabinDoors[k].openTarget = (k === key ? 1 : 0));
 
       const sideSign = room.side === 'left' ? -1 : 1;
       const doorOutsideX = sideSign * 4.9;
       const doorInsideX = sideSign * 7.6;
 
-      // Receptionist walks safely around reception counter (x=3.7) -> corridor -> stops outside cabin doorway
       recepPath = [
         new THREE.Vector3(3.7, 0, -2.9),
         new THREE.Vector3(3.7, 0, 0.2),
@@ -1463,7 +1477,6 @@
         new THREE.Vector3(sideSign * 4.5, 0, room.doorZ)
       ];
 
-      // Visitor walks cleanly in central corridor -> straight through doorway -> straight to cabin chair (never hits walls or desks)
       visitorPath = [
         new THREE.Vector3(0, 0, 1.3),
         new THREE.Vector3(0, 0, room.doorZ),
@@ -1500,7 +1513,6 @@
       state = 'returning';
       setStatus(I18N[currentLang].stReturning);
 
-      // Exit cleanly through the doorway -> corridor -> reception chair
       visitorPath = [
         new THREE.Vector3(sideSign * 7.6, 0, room.doorZ),
         new THREE.Vector3(sideSign * 4.9, 0, room.doorZ),
@@ -1508,7 +1520,6 @@
         new THREE.Vector3(0, 0, 0.45)
       ];
 
-      // Receptionist walks safely around right side of reception desk
       recepPath = [
         new THREE.Vector3(0.8, 0, room.doorZ),
         new THREE.Vector3(3.7, 0, 0.2),
@@ -1558,7 +1569,7 @@
         if (rightLeg) rightLeg.rotation.x *= 0.85;
         if (leftArm) leftArm.rotation.x *= 0.85;
         if (rightArm) rightArm.rotation.x *= 0.85;
-        return false; // arrived
+        return false;
       }
       const target = path[0];
       const dir = new THREE.Vector3().subVectors(target, obj.position);
@@ -1576,7 +1587,6 @@
       const targetYaw = Math.atan2(dir.x, dir.z);
       obj.rotation.y = lerpAngle(obj.rotation.y, targetYaw, dt * 8);
 
-      // Walking limb swing
       const swing = Math.sin(t * 9) * 0.45;
       if (leftLeg) leftLeg.rotation.x = swing;
       if (rightLeg) rightLeg.rotation.x = -swing;
@@ -1607,7 +1617,6 @@
         targetPos.set(Math.sin(t) * 11.5, 5.2 + dragPitch * 3, Math.cos(t) * 11.5);
         lookAtPos.set(0, 1.4, -1.5);
       } else {
-        // Default Third-Person Follow View
         const yaw = visitorGroup.rotation.y + Math.PI + dragYaw;
         const dist = 5.6;
         targetPos.set(
@@ -1627,12 +1636,10 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
-      // Automatic Sliding Gate Animation
       doorOpenProgress += (doorTargetOpen - doorOpenProgress) * dt * 3.5;
       doorLeft.position.x = -1.5 - doorOpenProgress * 2.6;
       doorRight.position.x = 1.5 + doorOpenProgress * 2.6;
 
-      // Single-Hand Guard Salute Animation (RIGHT arm raised to cap brim, LEFT arm relaxed at side)
       guardSaluteAmount += (guardSaluteTarget - guardSaluteAmount) * dt * 6;
       guardRightArm.rotation.z = guardSaluteAmount * -1.42;
       guardRightArm.rotation.x = guardSaluteAmount * -1.08;
@@ -1640,7 +1647,6 @@
         guardLeftArm.rotation.set(0, 0, 0);
       }
 
-      // Smooth Visitor Sitting / Standing Animation
       visitorSitAmount += (visitorSitTarget - visitorSitAmount) * dt * 5;
       if (visitorSitAmount > 0.01) {
         visitorGroup.position.y = -0.24 * visitorSitAmount;
@@ -1655,20 +1661,17 @@
         visitorGroup.position.y = 0;
       }
 
-      // Cabin Doors Animation
       Object.values(cabinDoors).forEach(d => {
         d.progress += (d.openTarget - d.progress) * dt * 4;
         const dir = d.side === 'left' ? -1 : 1;
         d.pivot.rotation.y = dir * d.progress * 1.45;
       });
 
-      // Drink Serving Slide Animation
       if (drinkMesh && drinkAnimProgress < 1) {
         drinkAnimProgress = Math.min(1, drinkAnimProgress + dt * 1.4);
         drinkMesh.position.z = -2.15 + drinkAnimProgress * 0.72;
       }
 
-      // State Machine Logic
       if (state === 'to_gate') {
         const moving = moveAlongPath(visitorGroup, visitorPath, 3.2, dt, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm, elapsed);
         if (visitorGroup.position.z < 14.2) doorTargetOpen = 1;
@@ -1697,7 +1700,7 @@
         }
       } else if (state === 'to_reception') {
         const moving = moveAlongPath(visitorGroup, visitorPath, 3.4, dt, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm, elapsed);
-        if (visitorGroup.position.z < 6.5) doorTargetOpen = 0; // Close gate behind visitor
+        if (visitorGroup.position.z < 6.5) doorTargetOpen = 0;
         if (!moving) {
           visitorGroup.rotation.y = Math.PI;
           showHospitalityPrompt(true);
@@ -1732,6 +1735,7 @@
     function setupEvents() {
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
+        camera.fov = window.innerWidth < 640 ? 64 : 52;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
       });
@@ -1761,3 +1765,4 @@
   </script>
 </body>
 </html>
+```[cite: 6, 7]
