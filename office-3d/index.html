@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Virtual Office | Smart Consumer Solution (SCS-HELP)</title>
+
+  <!-- Favicon & Canonical (GitHub Pages Root Path) -->
+  <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
+  <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
+  <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
+  <link rel="canonical" href="https://www.scshelp.in/office-3d" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Interactive 3D Virtual Office of Smart Consumer Solution (SCS-HELP). Explore our Contact Desk, Founder's Cabin, Ticket Tracking, Register Complaint, and Legal Compliance rooms." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Three.js r158 -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #e8f0fe;
+      color: #f8fafc;
+      user-select: none;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .btn-pill {
+      transition: all 0.2s ease;
+    }
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .btn-pill:active {
+      transform: translateY(0px) scale(0.98);
+    }
+    .cam-btn.active {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 16px rgba(2, 132, 199, 0.5);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    /* Custom scrollbar inside info modal */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15,23,42,0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- WebGL Error Banner -->
+  <div id="webglError" class="hidden fixed inset-x-4 top-20 z-50 max-w-lg mx-auto glass-panel rounded-2xl p-4 border-l-4 border-rose-500 text-rose-100 text-xs sm:text-sm">
+    <div class="flex items-start gap-3">
+      <i class="fa-solid fa-triangle-exclamation text-rose-400 text-lg mt-0.5"></i>
+      <div>
+        <div class="font-bold text-white mb-1">3D Graphics Error</div>
+        <p id="webglErrorMsg">Unable to initialize WebGL 3D office.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HUD: Brand + Controls -->
+  <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-4 pointer-events-none flex flex-wrap items-start justify-between gap-2">
+    <!-- Brand Badge -->
+    <div class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center gap-3 pointer-events-auto">
+      <div class="w-9 h-9 rounded-xl bg-white/95 flex items-center justify-center p-1 shadow-lg overflow-hidden shrink-0">
+        <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Smart Consumer Solution" class="w-full h-full object-contain" onerror="this.style.display='none';this.parentElement.textContent='SCS';" />
+      </div>
+      <div>
+        <h1 class="text-xs sm:text-sm font-extrabold tracking-tight text-white leading-tight">
+          <span id="hudBrandTitle">Smart Consumer Solution</span> <span class="text-emerald-400">(SCS-HELP)</span>
+        </h1>
+        <p id="statusText" class="text-[10px] sm:text-xs text-slate-300 font-medium">
+          <i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>Outside Main Entrance Gate
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Quick Actions -->
+    <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
+      <!-- Language Switcher -->
+      <div class="glass-panel rounded-xl p-0.5 flex items-center text-[11px] font-bold">
+        <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 transition">EN</button>
+        <button id="langHiBtn" onclick="setLanguage('hi')" class="px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-white/10 transition">हिंदी</button>
+      </div>
+      <button id="voiceToggleBtn" onclick="toggleVoice()" class="glass-panel btn-pill rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 text-emerald-300">
+        <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
+        <span id="voiceLabel" class="hidden sm:inline">Voice: ON</span>
+      </button>
+      <button id="backBtn" onclick="goBackToReception()" class="hidden glass-panel btn-pill rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 text-sky-300">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span id="backBtnLabel">Back to Reception</span>
+      </button>
+      <button onclick="restartTour()" class="glass-panel btn-pill rounded-xl px-3 py-2 text-xs font-semibold flex items-center gap-1.5 text-amber-300">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span id="restartBtnLabel" class="hidden sm:inline">Restart</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CENTER/BOTTOM WELCOME PROMPT (Stage 0) -->
+  <div id="startOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-md w-full text-center animate-panel">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/95 flex items-center justify-center p-2 shadow-xl overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Smart Consumer Solution" class="w-full h-full object-contain" />
+      </div>
+      <h2 id="welcomeTitle" class="text-xl sm:text-2xl font-extrabold text-white mb-2">
+        Welcome to SCS-HELP 3D Office
+      </h2>
+      <p id="welcomeDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        Explore the virtual corporate office of <strong class="text-white">Smart Consumer Solution (SCS-HELP)</strong>. Connect with our grievance desk, founder's cabin, complaint tracking room, and legal compliance desk.
+      </p>
+      <div class="flex items-center justify-center gap-2 mb-5">
+        <button id="welcomeEnBtn" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-500 text-slate-950 transition">English</button>
+        <button id="welcomeHiBtn" onclick="setLanguage('hi')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20 transition">हिंदी</button>
+      </div>
+      <button onclick="enterOffice()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/25 btn-pill flex items-center justify-center gap-2">
+        <i class="fa-solid fa-door-open"></i>
+        <span id="enterBtnLabel">Enter Virtual Office</span>
+      </button>
+      <p id="welcomeTip" class="text-[11px] text-slate-400 mt-4">
+        Tip: Drag with your mouse or finger to rotate the camera view.
+      </p>
+    </div>
+  </div>
+
+  <!-- SPEECH BUBBLE (Guard & Receptionist) -->
+  <div id="speechBox" class="hidden fixed bottom-24 sm:bottom-24 left-1/2 -translate-x-1/2 z-20 w-[92%] max-w-lg animate-panel">
+    <div class="glass-panel rounded-2xl p-4 sm:p-5 border-l-4 border-amber-400">
+      <div class="flex items-start gap-3">
+        <div id="speakerAvatar" class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div id="speakerName" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1">Security Guard</div>
+          <p id="speakerText" class="text-xs sm:text-sm text-white leading-relaxed font-medium"></p>
+
+          <!-- Dynamic Action Buttons (Chai/Pani OR Room Selection) -->
+          <div id="dialogueActions" class="mt-3.5 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROOM INFO PANEL (Shown after Escort arrives at chosen cabin) -->
+  <div id="roomInfoPanel" class="hidden fixed right-3 sm:right-5 top-20 sm:top-24 z-20 w-[92%] sm:w-96 max-h-[68vh] overflow-y-auto glass-panel rounded-3xl p-5 animate-panel border-t-4 border-sky-400">
+    <div class="flex items-start justify-between gap-2 mb-3">
+      <div>
+        <span id="roomBadge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 mb-1"></span>
+        <h3 id="roomTitle" class="text-lg font-extrabold text-white"></h3>
+      </div>
+      <button onclick="closeRoomPanel()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center text-sm">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div id="roomContent" class="text-xs sm:text-sm text-slate-200 space-y-3 leading-relaxed"></div>
+    <div class="mt-5 pt-4 border-t border-white/10 flex gap-2">
+      <button onclick="goBackToReception()" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs btn-pill flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-arrow-left"></i> <span id="panelBackLabel">Back to Reception</span>
+      </button>
+      <a href="https://www.scshelp.in" target="_blank" rel="noopener" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs btn-pill flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-globe"></i> <span id="panelWebsiteLabel">Website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- BOTTOM HUD: 4 Camera View Buttons -->
+  <footer class="fixed bottom-0 left-0 right-0 z-20 p-3 sm:p-4 pointer-events-none flex justify-center">
+    <div class="glass-panel rounded-2xl p-1.5 flex items-center gap-1.5 pointer-events-auto max-w-full overflow-x-auto">
+      <button id="cam-first" onclick="setCameraMode('first')" class="cam-btn btn-pill px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-200 border border-transparent flex items-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-eye"></i>
+        <span id="camFirstLabel">First-Person</span>
+      </button>
+      <button id="cam-third" onclick="setCameraMode('third')" class="cam-btn active btn-pill px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-200 border border-transparent flex items-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-person-walking"></i>
+        <span id="camThirdLabel">Follow View</span>
+      </button>
+      <button id="cam-top" onclick="setCameraMode('top')" class="cam-btn btn-pill px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-200 border border-transparent flex items-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-plane-up"></i>
+        <span id="camTopLabel">Drone / Top</span>
+      </button>
+      <button id="cam-orbit" onclick="setCameraMode('orbit')" class="cam-btn btn-pill px-3 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-200 border border-transparent flex items-center gap-1.5 whitespace-nowrap">
+        <i class="fa-solid fa-video"></i>
+        <span id="camOrbitLabel">Reception Orbit</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // SCS-HELP 3D VIRTUAL OFFICE — Three.js Scene & Interactive Tour Logic
+    // =========================================================================
+
+    const LOGO_URL = 'https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m';
+
+    let scene, camera, renderer;
+    let clock = new THREE.Clock();
+
+    // Scene Dynamic Objects
+    let doorLeft, doorRight;
+    let doorOpenProgress = 0;
+    let doorTargetOpen = 0;
+
+    let guardGroup, guardRightArm, guardLeftArm;
+    let guardSaluteAmount = 0;
+    let guardSaluteTarget = 0;
+
+    let visitorGroup, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm;
+    let visitorSitAmount = 0;
+    let visitorSitTarget = 0;
+    let visitorSeatFacing = Math.PI;
+
+    let recepGroup, recepLeftLeg, recepRightLeg, recepRightArm;
+    let drinkMesh = null;
+    let drinkAnimProgress = 0;
+    let cabinDoors = {}; // roomKey -> { pivot, openTarget, progress, side }
+    let logoTexture = null;
+    let logoCircleMeshes = [];
+
+    // Camera & Mouse Drag Orbit Offset
+    let cameraMode = 'third'; // 'first' | 'third' | 'top' | 'orbit'
+    let dragYaw = 0;
+    let dragPitch = 0;
+    let isDragging = false;
+    let prevMouse = { x: 0, y: 0 };
+
+    // Journey State Machine
+    let state = 'idle';
+    let stateTimer = 0;
+    let selectedRoom = null;
+    let voiceEnabled = true;
+    let currentLang = 'en';
+
+    // Waypoint Movement Helpers
+    let visitorPath = [];
+    let recepPath = [];
+
+    // Strict English & Hindi Dictionary (Zero Hinglish)
+    const I18N = {
+      en: {
+        speechLang: 'en-IN',
+        brandTitle: 'Smart Consumer Solution',
+        voiceOn: 'Voice: ON',
+        voiceOff: 'Voice: OFF',
+        backBtn: 'Back to Reception',
+        restartBtn: 'Restart',
+        websiteBtn: 'Website',
+        welcomeTitle: 'Welcome to SCS-HELP 3D Office',
+        welcomeDesc: 'Explore the virtual corporate office of <strong class="text-white">Smart Consumer Solution (SCS-HELP)</strong>. Connect with our grievance desk, founder\'s cabin, complaint tracking room, and legal compliance desk.',
+        enterBtn: 'Enter Virtual Office',
+        welcomeTip: 'Tip: Drag with your mouse or finger to rotate the camera view.',
+        camFirst: 'First-Person',
+        camThird: 'Follow View',
+        camTop: 'Drone / Top',
+        camOrbit: 'Reception Orbit',
+        stOutside: 'Outside Main Entrance Gate',
+        stToGate: 'Walking to Main Glass Gate...',
+        stGuard: 'Security Guard • Greeting',
+        stToReception: 'Walking to Reception Desk...',
+        stHospitality: 'Reception Desk • Hospitality',
+        stMenu: 'Reception Desk • Select Cabin',
+        stEscorting: (t) => `Escorting you to ${t}...`,
+        stInside: (t) => `Inside: ${t}`,
+        stReturning: 'Returning to Reception...',
+        guardSpeaker: 'Security Guard • Main Gate',
+        guardGreet: 'Good day! Welcome to Smart Consumer Solution (SCS-HELP). Please step inside.',
+        recepSpeaker: 'Receptionist • SCS-HELP',
+        hospText: 'Welcome! Please have a seat. Would you like water, tea, or coffee?',
+        btnWater: 'Water',
+        btnTea: 'Tea',
+        btnCoffee: 'Coffee',
+        btnNoThanks: 'No Thanks',
+        btnProceed: 'Proceed to Options →',
+        drinkReply: {
+          water: 'Certainly! Here is a glass of fresh water. Which room would you like to visit?',
+          chai: 'Here is your hot cup of tea. Please let me know which room you would like to visit.',
+          coffee: 'Here is your freshly brewed coffee. Which desk or cabin would you like to visit?'
+        },
+        menuText: 'Which desk or cabin would you like to visit? I will escort you right there.',
+        btnContact: 'Contact Desk',
+        btnFounder: 'Meet Founder',
+        btnTicket: 'Ticket / Track',
+        btnRegister: 'Register Complaint',
+        btnTerms: 'Terms & Conditions',
+        escortSpeak: (t) => `Please follow me. I will escort you to ${t}.`
+      },
+      hi: {
+        speechLang: 'hi-IN',
+        brandTitle: 'स्मार्ट कंज्यूमर सॉल्यूशन',
+        voiceOn: 'आवाज़: चालू',
+        voiceOff: 'आवाज़: बंद',
+        backBtn: 'रिसेप्शन पर वापस',
+        restartBtn: 'पुनः प्रारंभ',
+        websiteBtn: 'वेबसाइट',
+        welcomeTitle: 'SCS-HELP 3D कार्यालय में आपका स्वागत है',
+        welcomeDesc: '<strong class="text-white">स्मार्ट कंज्यूमर सॉल्यूशन (SCS-HELP)</strong> के वर्चुअल कॉर्पोरेट कार्यालय का अनुभव करें। हमारे शिकायत डेस्क, संस्थापक केबिन, टिकट ट्रैकिंग कक्ष और कानूनी अनुपालन डेस्क से जुड़ें।',
+        enterBtn: 'वर्चुअल कार्यालय में प्रवेश करें',
+        welcomeTip: 'सुझाव: कैमरा कोण घुमाने के लिए माउस या उंगली से ड्रैग करें।',
+        camFirst: 'प्रथम-व्यक्ति',
+        camThird: 'फॉलो व्यू',
+        camTop: 'ड्रोन / ऊपर से',
+        camOrbit: 'रिसेप्शन ऑर्बिट',
+        stOutside: 'मुख्य प्रवेश द्वार के बाहर',
+        stToGate: 'मुख्य काँच के द्वार की ओर चल रहे हैं...',
+        stGuard: 'सुरक्षा गार्ड • अभिवादन',
+        stToReception: 'रिसेप्शन डेस्क की ओर चल रहे हैं...',
+        stHospitality: 'रिसेप्शन डेस्क • आतिथ्य',
+        stMenu: 'रिसेप्शन डेस्क • कक्ष चुनें',
+        stEscorting: (t) => `आपको ${t} तक ले जाया जा रहा है...`,
+        stInside: (t) => `कक्ष के अंदर: ${t}`,
+        stReturning: 'रिसेप्शन की ओर वापस जा रहे हैं...',
+        guardSpeaker: 'सुरक्षा गार्ड • मुख्य द्वार',
+        guardGreet: 'नमस्ते! स्मार्ट कंज्यूमर सॉल्यूशन (SCS-HELP) में आपका हार्दिक स्वागत है। कृपया अंदर पधारें।',
+        recepSpeaker: 'रिसेप्शनिस्ट • SCS-HELP',
+        hospText: 'नमस्ते! कृपया बैठिए। क्या आप पानी, चाय या कॉफ़ी लेना पसंद करेंगे?',
+        btnWater: 'पानी',
+        btnTea: 'चाय',
+        btnCoffee: 'कॉफ़ी',
+        btnNoThanks: 'धन्यवाद, नहीं',
+        btnProceed: 'विकल्पों पर आगे बढ़ें →',
+        drinkReply: {
+          water: 'जी अवश्य! यह लीजिए ठंडा पानी। अब बताइए, आप किस कक्ष में जाना चाहेंगे?',
+          chai: 'यह लीजिए आपकी गरमा-गरम चाय। कृपया बताइए, मैं आपको किस कक्ष तक ले चलूँ?',
+          coffee: 'यह लीजिए आपकी ताज़ा कॉफ़ी। अब बताइए, आप किस डेस्क या केबिन में जाना चाहते हैं?'
+        },
+        menuText: 'आप किस डेस्क या केबिन में जाना चाहते हैं? मैं आपको वहाँ छोड़कर आती हूँ।',
+        btnContact: 'संपर्क डेस्क',
+        btnFounder: 'संस्थापक से मिलें',
+        btnTicket: 'टिकट / ट्रैक',
+        btnRegister: 'शिकायत दर्ज करें',
+        btnTerms: 'नियम एवं शर्तें',
+        escortSpeak: (t) => `कृपया मेरे साथ आइए। मैं आपको ${t} तक ले चलती हूँ।`
+      }
+    };
+
+    // Real Room Data for SCS-HELP (Strict English & Hindi)
+    const ROOM_INFO = {
+      contact: {
+        side: 'left',
+        doorZ: -4.4,
+        seatPos: new THREE.Vector3(-10.0, 0, -4.55),
+        en: {
+          badge: 'Level 1 • Contact Desk',
+          title: 'Contact & Helpdesk Cabin',
+          html: `
+            <p class="text-slate-300">Welcome to our primary customer care and evaluation desk. You can file a consumer grievance or send your inquiry directly.</p>
+            <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2">
+              <div><i class="fa-solid fa-envelope text-sky-400 mr-2"></i><strong>Support:</strong> <a href="mailto:support@scshelp.in" class="text-sky-300 underline">support@scshelp.in</a></div>
+              <div><i class="fa-solid fa-phone text-emerald-400 mr-2"></i><strong>Helpline:</strong> +91 89555 80536</div>
+              <div><i class="fa-solid fa-location-dot text-rose-400 mr-2"></i><strong>HQ:</strong> 8/274 Mukta Prasad Colony, Bikaner, Rajasthan 334004</div>
+              <div><i class="fa-solid fa-globe text-cyan-400 mr-2"></i><strong>Website:</strong> <a href="https://www.scshelp.in" target="_blank" class="text-cyan-300 underline">www.scshelp.in</a></div>
+            </div>
+            <p class="text-[11px] text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i>For ticket logging, please keep <strong>scshelp.in@gmail.com</strong> in CC while sending emails.</p>
+          `
+        },
+        hi: {
+          badge: 'स्तर 1 • संपर्क डेस्क',
+          title: 'संपर्क एवं सहायता केबिन',
+          html: `
+            <p class="text-slate-300">हमारे प्राथमिक ग्राहक सेवा और मूल्यांकन डेस्क में आपका स्वागत है। आप सीधे अपनी उपभोक्ता शिकायत या पूछताछ भेज सकते हैं।</p>
+            <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2">
+              <div><i class="fa-solid fa-envelope text-sky-400 mr-2"></i><strong>सहायता ईमेल:</strong> <a href="mailto:support@scshelp.in" class="text-sky-300 underline">support@scshelp.in</a></div>
+              <div><i class="fa-solid fa-phone text-emerald-400 mr-2"></i><strong>हेल्पलाइन:</strong> +91 89555 80536</div>
+              <div><i class="fa-solid fa-location-dot text-rose-400 mr-2"></i><strong>मुख्यालय:</strong> 8/274 मुक्ता प्रसाद कॉलोनी, बीकानेर, राजस्थान 334004</div>
+              <div><i class="fa-solid fa-globe text-cyan-400 mr-2"></i><strong>वेबसाइट:</strong> <a href="https://www.scshelp.in" target="_blank" class="text-cyan-300 underline">www.scshelp.in</a></div>
+            </div>
+            <p class="text-[11px] text-amber-300"><i class="fa-solid fa-circle-info mr-1"></i>टिकट पंजीकरण के लिए ईमेल भेजते समय <strong>scshelp.in@gmail.com</strong> को CC में अवश्य रखें।</p>
+          `
+        }
+      },
+      founder: {
+        side: 'left',
+        doorZ: 4.6,
+        seatPos: new THREE.Vector3(-10.0, 0, 4.45),
+        en: {
+          badge: 'Executive Suite',
+          title: "Founder's Cabin — Dishank Modi",
+          html: `
+            <div class="flex items-center gap-3 bg-gradient-to-r from-amber-500/15 to-sky-500/15 p-3 rounded-xl border border-amber-400/30">
+              <div class="w-11 h-11 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm">DM</div>
+              <div>
+                <div class="font-bold text-white text-sm">Dishank Modi</div>
+                <div class="text-[11px] text-amber-300">Chief Consultant & Founder, SCS-HELP</div>
+              </div>
+            </div>
+            <p class="text-slate-300">Greetings! I am <strong>Dishank Modi</strong>, operating Smart Consumer Solution (SCS-HELP) from Bikaner. Our mission is to empower Indian consumers with strong legal drafting and escalation support for banking, UPI, warranty rejection, insurance, and e-commerce disputes.</p>
+            <div class="bg-slate-900/70 rounded-xl p-3 border border-white/10 text-[11px] space-y-1">
+              <div><i class="fa-solid fa-award text-amber-400 mr-1.5"></i>MSME Udyam Registered Consultancy</div>
+              <div><i class="fa-solid fa-map-pin text-emerald-400 mr-1.5"></i>8/274 Mukta Prasad Colony, Bikaner, RJ 334004</div>
+            </div>
+          `
+        },
+        hi: {
+          badge: 'कार्यकारी कक्ष',
+          title: 'संस्थापक केबिन — दिशांक मोदी',
+          html: `
+            <div class="flex items-center gap-3 bg-gradient-to-r from-amber-500/15 to-sky-500/15 p-3 rounded-xl border border-amber-400/30">
+              <div class="w-11 h-11 rounded-full bg-amber-400 text-slate-950 font-black flex items-center justify-center text-sm">दिमो</div>
+              <div>
+                <div class="font-bold text-white text-sm">दिशांक मोदी</div>
+                <div class="text-[11px] text-amber-300">मुख्य सलाहकार एवं संस्थापक, SCS-HELP</div>
+              </div>
+            </div>
+            <p class="text-slate-300">नमस्ते! मैं <strong>दिशांक मोदी</strong>, बीकानेर से स्मार्ट कंज्यूमर सॉल्यूशन (SCS-HELP) का संचालन करता हूँ। हमारा उद्देश्य प्रत्येक भारतीय उपभोक्ता को बैंकिंग, यूपीआई, वारंटी अस्वीकृति, बीमा और ई-कॉमर्स विवादों में मजबूत कानूनी प्रारूप एवं एस्केलेशन सहायता प्रदान करना है।</p>
+            <div class="bg-slate-900/70 rounded-xl p-3 border border-white/10 text-[11px] space-y-1">
+              <div><i class="fa-solid fa-award text-amber-400 mr-1.5"></i>MSME उद्यम पंजीकृत परामर्श संस्थान</div>
+              <div><i class="fa-solid fa-map-pin text-emerald-400 mr-1.5"></i>8/274 मुक्ता प्रसाद कॉलोनी, बीकानेर, राजस्थान 334004</div>
+            </div>
+          `
+        }
+      },
+      ticket: {
+        side: 'right',
+        doorZ: -4.4,
+        seatPos: new THREE.Vector3(10.0, 0, -4.55),
+        en: {
+          badge: 'Support & Escalation',
+          title: 'Ticket / Track Complaint Room',
+          html: `
+            <p class="text-slate-300">Check the real-time status of your registered complaint or submit a new Digital Grievance Form.</p>
+            <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2 text-xs">
+              <div><strong class="text-emerald-400">Reference Format:</strong> <code>SCS-X-XXXX-XXX</code></div>
+              <div><strong class="text-sky-400">Tier 1:</strong> Customer Care (support@scshelp.in)</div>
+              <div><strong class="text-amber-400">Tier 2:</strong> Grievance Cell (grievance@scshelp.in)</div>
+              <div><strong class="text-purple-400">Tier 3:</strong> Nodal Office (nodal@scshelp.in)</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.scshelp.in/Form" target="_blank" class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">File Form</a>
+              <a href="https://www.scshelp.in/track" target="_blank" class="flex-1 text-center py-2 px-3 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">Track Status</a>
+            </div>
+          `
+        },
+        hi: {
+          badge: 'सहायता एवं एस्केलेशन',
+          title: 'टिकट / शिकायत ट्रैकिंग कक्ष',
+          html: `
+            <p class="text-slate-300">अपनी पंजीकृत शिकायत की लाइव स्थिति देखें या नया डिजिटल शिकायत फॉर्म भरें।</p>
+            <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2 text-xs">
+              <div><strong class="text-emerald-400">संदर्भ संख्या प्रारूप:</strong> <code>SCS-X-XXXX-XXX</code></div>
+              <div><strong class="text-sky-400">स्तर 1:</strong> ग्राहक सेवा (support@scshelp.in)</div>
+              <div><strong class="text-amber-400">स्तर 2:</strong> शिकायत प्रकोष्ठ (grievance@scshelp.in)</div>
+              <div><strong class="text-purple-400">स्तर 3:</strong> नोडल कार्यालय (nodal@scshelp.in)</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://www.scshelp.in/Form" target="_blank" class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">फॉर्म भरें</a>
+              <a href="https://www.scshelp.in/track" target="_blank" class="flex-1 text-center py-2 px-3 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs">स्थिति ट्रैक करें</a>
+            </div>
+          `
+        }
+      },
+      register: {
+        side: 'right',
+        doorZ: 0.1,
+        seatPos: new THREE.Vector3(10.0, 0, -0.05),
+        en: {
+          badge: 'Intake • New Case',
+          title: 'Register Complaint Room',
+          html: `
+            <p class="text-slate-300">Start a new consumer grievance dossier for banking, UPI, warranty rejection, insurance, or e-commerce disputes. Preliminary case evaluation is <strong>100% free</strong>.</p>
+            <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2 text-xs">
+              <div><i class="fa-solid fa-file-pen text-emerald-400 mr-1.5"></i><strong>Step 1:</strong> Submit your dispute details online.</div>
+              <div><i class="fa-solid fa-receipt text-sky-400 mr-1.5"></i><strong>Step 2:</strong> Receive your unique Reference Ticket ID via email.</div>
+              <div><i class="fa-solid fa-scale-balanced text-amber-400 mr-1.5"></i><strong>Step 3:</strong> Legal drafting & escalation within 4–6 business hours.</div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <a href="https://www.scshelp.in/Form" target="_blank" rel="noopener" class="w-full text-center py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-globe"></i> Open Official Digital Form
+              </a>
+              <a href="https://forms.gle/9yDssGbHBUgBDaQHA" target="_blank" rel="noopener" class="w-full text-center py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Google Form
+              </a>
+            </div>
+          `
+        },
+        hi: {
+          badge: 'पंजीकरण • नया मामला',
+          title: 'शिकायत दर्ज करें कक्ष',
+          html: `
+            <p class="text-slate-300">बैंकिंग, यूपीआई, वारंटी अस्वीकृति, बीमा या ई-कॉमर्स विवादों के लिए नई उपभोक्ता शिकायत दर्ज करें। प्रारंभिक केस मूल्यांकन <strong>100% निःशुल्क</strong> है।</p>
+            <div class="bg-slate-900/70 rounded-xl p-3.5 border border-white/10 space-y-2 text-xs">
+              <div><i class="fa-solid fa-file-pen text-emerald-400 mr-1.5"></i><strong>चरण 1:</strong> अपने विवाद का विवरण ऑनलाइन जमा करें।</div>
+              <div><i class="fa-solid fa-receipt text-sky-400 mr-1.5"></i><strong>चरण 2:</strong> ईमेल पर अपनी विशिष्ट संदर्भ टिकट आईडी प्राप्त करें।</div>
+              <div><i class="fa-solid fa-scale-balanced text-amber-400 mr-1.5"></i><strong>चरण 3:</strong> 4–6 कार्य घंटों में कानूनी प्रारूप एवं एस्केलेशन।</div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <a href="https://www.scshelp.in/Form" target="_blank" rel="noopener" class="w-full text-center py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-globe"></i> आधिकारिक डिजिटल फॉर्म खोलें
+              </a>
+              <a href="https://forms.gle/9yDssGbHBUgBDaQHA" target="_blank" rel="noopener" class="w-full text-center py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> गूगल फॉर्म खोलें
+              </a>
+            </div>
+          `
+        }
+      },
+      terms: {
+        side: 'right',
+        doorZ: 4.6,
+        seatPos: new THREE.Vector3(10.0, 0, 4.45),
+        en: {
+          badge: 'Legal & Compliance',
+          title: 'Terms & Conditions Room',
+          html: `
+            <p class="text-slate-300">Legal protocols, operating boundaries, and compliance guidelines of SCS-HELP:</p>
+            <ul class="list-disc pl-4 space-y-1.5 text-slate-200 text-xs">
+              <li><strong>Independent Consultancy:</strong> SCS-HELP is an independent consumer grievance consultancy, not an advocate law firm.</li>
+              <li><strong>Drafting Assistance:</strong> Includes a maximum of 3 editorial revisions.</li>
+              <li><strong>Full Support Validity:</strong> Active follow-up is valid for up to 1 year from ticket allocation.</li>
+              <li><strong>Outcome Disclaimer:</strong> Final decisions rest with the opposing company or consumer commission.</li>
+            </ul>
+            <a href="https://www.scshelp.in/terms" target="_blank" class="block text-center py-2 px-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">Read Full Terms</a>
+          `
+        },
+        hi: {
+          badge: 'कानूनी एवं अनुपालन',
+          title: 'नियम एवं शर्तें कक्ष',
+          html: `
+            <p class="text-slate-300">SCS-HELP के कानूनी प्रोटोकॉल, कार्यक्षेत्र एवं अनुपालन दिशानिर्देश:</p>
+            <ul class="list-disc pl-4 space-y-1.5 text-slate-200 text-xs">
+              <li><strong>स्वतंत्र परामर्श:</strong> SCS-HELP एक स्वतंत्र उपभोक्ता शिकायत परामर्श संस्थान है, अधिवक्ता लॉ फर्म नहीं।</li>
+              <li><strong>ड्राफ्टिंग सहायता:</strong> अधिकतम 3 संपादकीय संशोधनों की सुविधा उपलब्ध है।</li>
+              <li><strong>पूर्ण सहायता वैधता:</strong> टिकट आवंटन से अधिकतम 1 वर्ष तक सक्रिय फॉलो-अप मान्य है।</li>
+              <li><strong>परिणाम अस्वीकरण:</strong> अंतिम निर्णय संबंधित कंपनी अथवा उपभोक्ता आयोग के क्षेत्राधिकार में होता है।</li>
+            </ul>
+            <a href="https://www.scshelp.in/terms" target="_blank" class="block text-center py-2 px-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs">पूर्ण नियम पढ़ें</a>
+          `
+        }
+      }
+    };
+
+    // =========================================================================
+    // INITIALIZE SCENE
+    // =========================================================================
+    window.onload = function () {
+      try {
+        if (typeof THREE === 'undefined') {
+          throw new Error('Three.js library failed to load. Please check your internet connection.');
+        }
+        initScene();
+        setupEvents();
+        setLanguage('en');
+        animate();
+      } catch (err) {
+        console.error('3D Office Init Error:', err);
+        const banner = document.getElementById('webglError');
+        const msg = document.getElementById('webglErrorMsg');
+        if (banner && msg) {
+          msg.textContent = err.message || 'WebGL is not supported or failed to initialize in this browser.';
+          banner.classList.remove('hidden');
+        }
+      }
+    };
+
+    function createFallbackLogoTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(256, 256, 248, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 18;
+      ctx.strokeStyle = '#fbbf24';
+      ctx.stroke();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 124px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('SCS', 256, 224);
+      ctx.fillStyle = '#10b981';
+      ctx.font = 'bold 54px Inter, sans-serif';
+      ctx.fillText('HELP', 256, 330);
+      const tex = new THREE.CanvasTexture(c);
+      if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createCircularLogoTextureFromImage(img) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, 512, 512);
+
+      // White circular backdrop
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(256, 256, 244, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.clip();
+
+      // Draw original logo centered and nicely padded inside circle
+      const scale = Math.min(460 / img.width, 460 / img.height);
+      const w = img.width * scale;
+      const h = img.height * scale;
+      ctx.drawImage(img, (512 - w) / 2, (512 - h) / 2, w, h);
+      ctx.restore();
+
+      // Crisp gold inner rim
+      ctx.beginPath();
+      ctx.arc(256, 256, 244, 0, Math.PI * 2);
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = '#fbbf24';
+      ctx.stroke();
+
+      const tex = new THREE.CanvasTexture(c);
+      if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    async function loadOriginalLogoTexture(url) {
+      // 1) Try CORS fetch -> blob -> Image (avoids taint issues)
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if (res.ok) {
+          const blob = await res.blob();
+          const objUrl = URL.createObjectURL(blob);
+          const img = await new Promise((resolve, reject) => {
+            const i = new Image();
+            i.onload = () => resolve(i);
+            i.onerror = reject;
+            i.src = objUrl;
+          });
+          URL.revokeObjectURL(objUrl);
+          return createCircularLogoTextureFromImage(img);
+        }
+      } catch (_) {}
+
+      // 2) Fallback: direct Image with crossOrigin='anonymous'
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const i = new Image();
+          i.crossOrigin = 'anonymous';
+          i.onload = () => resolve(i);
+          i.onerror = reject;
+          i.src = url;
+        });
+        return createCircularLogoTextureFromImage(img);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function createRoundLogoBadge(radius = 0.75) {
+      const group = new THREE.Group();
+
+      // Outer glowing gold ring
+      const glowRing = new THREE.Mesh(
+        new THREE.TorusGeometry(radius + 0.06, 0.045, 16, 48),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+      );
+      group.add(glowRing);
+
+      // Soft halo ring behind gold frame
+      const halo = new THREE.Mesh(
+        new THREE.CircleGeometry(radius + 0.14, 48),
+        new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.35 })
+      );
+      halo.position.z = -0.02;
+      group.add(halo);
+
+      // Circular logo disc
+      const discMat = new THREE.MeshBasicMaterial({ map: logoTexture, transparent: true });
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 48), discMat);
+      disc.position.z = 0.02;
+      group.add(disc);
+      logoCircleMeshes.push(disc);
+
+      return group;
+    }
+
+    function initScene() {
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xe8f0fe);
+
+      camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 150);
+      camera.position.set(0, 2.5, 16);
+      camera.lookAt(0, 1.6, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0xe8f0fe, 1);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      if (THREE.SRGBColorSpace) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      }
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // Safe Logo Texture with CanvasTexture fallback so CORS/network never breaks rendering
+      logoTexture = createFallbackLogoTexture();
+      loadOriginalLogoTexture(LOGO_URL).then((tex) => {
+        if (!tex) return;
+        logoTexture = tex;
+        logoCircleMeshes.forEach((mesh) => {
+          mesh.material.map = tex;
+          mesh.material.needsUpdate = true;
+        });
+      });
+
+      buildLighting();
+      buildFloorAndExterior();
+      buildOfficeStructure();
+      buildReceptionArea();
+      buildLoungesAndPlants();
+      buildCabins();
+      buildWallSignage();
+      buildCharacters();
+      buildGlowingPathMarkers();
+
+      camera.updateProjectionMatrix();
+    }
+
+    function buildLighting() {
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.2);
+      scene.add(hemi);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.9);
+      scene.add(ambient);
+
+      // Bright main key light with shadows
+      const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
+      dirLight.position.set(10, 18, 16);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 2048;
+      dirLight.shadow.mapSize.height = 2048;
+      dirLight.shadow.camera.near = 1;
+      dirLight.shadow.camera.far = 60;
+      const d = 18;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      // Warm indoor LED ceiling lights inside reception & each cabin
+      const lightCoords = [
+        [0, 5.4, 2], [0, 5.4, -4],
+        [-9.5, 5.4, -5], [-9.5, 5.4, 3.5],
+        [9.5, 5.4, -5], [9.5, 5.4, 3.5]
+      ];
+      lightCoords.forEach(([x, y, z]) => {
+        const pt = new THREE.PointLight(0xfff3e0, 0.8, 18);
+        pt.position.set(x, y, z);
+        scene.add(pt);
+
+        const panelGeo = new THREE.BoxGeometry(2.6, 0.08, 0.7);
+        const panelMat = new THREE.MeshBasicMaterial({ color: 0xfefce8 });
+        const panel = new THREE.Mesh(panelGeo, panelMat);
+        panel.position.set(x, 5.85, z);
+        scene.add(panel);
+      });
+    }
+
+    // Procedural Wood Texture
+    function createWoodTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#8b5e3c';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 16; i++) {
+        const y = i * 32;
+        ctx.fillStyle = i % 2 === 0 ? '#7c5233' : '#946542';
+        ctx.fillRect(0, y, 512, 30);
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.fillRect(0, y + 30, 512, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(5, 5);
+      return tex;
+    }
+
+    // Procedural Sign Texture
+    function createSignTexture(title, subtitle, bg = '#0f172a', accent = '#10b981') {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 512, 160);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(8, 8, 496, 144);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, 256, 72);
+      ctx.fillStyle = accent;
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText(subtitle, 256, 114);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function buildFloorAndExterior() {
+      // Interior Wooden Floor
+      const floorGeo = new THREE.PlaneGeometry(28, 20);
+      const floorMat = new THREE.MeshStandardMaterial({
+        map: createWoodTexture(),
+        roughness: 0.48,
+        metalness: 0.08
+      });
+      const floor = new THREE.Mesh(floorGeo, floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // Exterior Plaza / Walkway
+      const plazaGeo = new THREE.PlaneGeometry(40, 20);
+      const plazaMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 });
+      const plaza = new THREE.Mesh(plazaGeo, plazaMat);
+      plaza.rotation.x = -Math.PI / 2;
+      plaza.position.set(0, -0.02, 20);
+      plaza.receiveShadow = true;
+      scene.add(plaza);
+
+      // Red-Blue Welcome Carpet at Entrance
+      const carpetGeo = new THREE.PlaneGeometry(4.2, 6.5);
+      const carpetMat = new THREE.MeshStandardMaterial({ color: 0x0c4a6e, roughness: 0.85 });
+      const carpet = new THREE.Mesh(carpetGeo, carpetMat);
+      carpet.rotation.x = -Math.PI / 2;
+      carpet.position.set(0, 0.015, 7.2);
+      scene.add(carpet);
+
+      // Ceiling (semi-transparent from top so drone view sees inside clearly)
+      const ceilGeo = new THREE.PlaneGeometry(28, 20);
+      const ceilMat = new THREE.MeshStandardMaterial({
+        color: 0xf1f5f9,
+        roughness: 0.9,
+        side: THREE.FrontSide
+      });
+      const ceiling = new THREE.Mesh(ceilGeo, ceilMat);
+      ceiling.rotation.x = Math.PI / 2;
+      ceiling.position.y = 5.95;
+      scene.add(ceiling);
+    }
+
+    function buildOfficeStructure() {
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.7 });
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.28,
+        roughness: 0.08,
+        metalness: 0.1
+      });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
+
+      // Back Wall
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(28, 6, 0.3), wallMat);
+      backWall.position.set(0, 3, -10);
+      backWall.receiveShadow = true;
+      scene.add(backWall);
+
+      // Left & Right Outer Walls
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 6, 20), wallMat);
+      leftWall.position.set(-14, 3, 0);
+      scene.add(leftWall);
+
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 6, 20), wallMat);
+      rightWall.position.set(14, 3, 0);
+      scene.add(rightWall);
+
+      // Front Glass Wall Left & Right of Sliding Gate
+      const frontLeft = new THREE.Mesh(new THREE.BoxGeometry(11, 5.2, 0.12), glassMat);
+      frontLeft.position.set(-8.5, 2.6, 10);
+      scene.add(frontLeft);
+
+      const frontRight = new THREE.Mesh(new THREE.BoxGeometry(11, 5.2, 0.12), glassMat);
+      frontRight.position.set(8.5, 2.6, 10);
+      scene.add(frontRight);
+
+      // Front Gate Header Frame
+      const header = new THREE.Mesh(new THREE.BoxGeometry(28, 0.9, 0.4), frameMat);
+      header.position.set(0, 5.55, 10);
+      scene.add(header);
+
+      // Main Entrance Sign above gate
+      const mainSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(7.2, 1.5),
+        new THREE.MeshBasicMaterial({ map: createSignTexture('SMART CONSUMER SOLUTION', 'SCS-HELP OFFICIAL OFFICE', '#0f172a', '#fbbf24') })
+      );
+      mainSign.position.set(0, 5.65, 10.22);
+      scene.add(mainSign);
+
+      // Real Logo Plaque on Entrance Header Left (circular gold frame)
+      const gateLogoBadge = createRoundLogoBadge(0.56);
+      gateLogoBadge.position.set(-4.35, 5.65, 10.26);
+      scene.add(gateLogoBadge);
+
+      // Automatic Sliding Glass Doors (required for entrance animation)
+      const doorGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.42,
+        roughness: 0.08,
+        metalness: 0.1
+      });
+      const doorEdgeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.6, roughness: 0.3 });
+
+      doorLeft = new THREE.Group();
+      const dLeftPane = new THREE.Mesh(new THREE.BoxGeometry(2.95, 5.0, 0.1), doorGlassMat);
+      const dLeftHandle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 0.18), doorEdgeMat);
+      dLeftHandle.position.set(1.25, 0, 0.08);
+      doorLeft.add(dLeftPane, dLeftHandle);
+      doorLeft.position.set(-1.5, 2.5, 10);
+      scene.add(doorLeft);
+
+      doorRight = new THREE.Group();
+      const dRightPane = new THREE.Mesh(new THREE.BoxGeometry(2.95, 5.0, 0.1), doorGlassMat);
+      const dRightHandle = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 0.18), doorEdgeMat);
+      dRightHandle.position.set(-1.25, 0, 0.08);
+      doorRight.add(dRightPane, dRightHandle);
+      doorRight.position.set(1.5, 2.5, 10);
+      scene.add(doorRight);
+
+      // Visitor Chair in front of Reception Desk (customer sits here)
+      const vChair = buildVisitorChair(0x0284c7);
+      vChair.position.set(0, 0, 0.45);
+      vChair.rotation.y = Math.PI; // Faces reception desk (-Z)
+      scene.add(vChair);
+
+      // Real Logo Badge on Front of Reception Desk (circular gold frame)
+      const deskLogoBadge = createRoundLogoBadge(0.46);
+      deskLogoBadge.position.set(0, 0.56, -1.11);
+      scene.add(deskLogoBadge);
+    }
+
+    // Reusable Visitor Chair Builder
+    function buildVisitorChair(accentColor = 0x1e3a8a) {
+      const g = new THREE.Group();
+      const seatMat = new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.6 });
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.4 });
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.1, 0.64), seatMat);
+      seat.position.y = 0.48;
+      seat.castShadow = true;
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.62, 0.1), seatMat);
+      back.position.set(0, 0.79, -0.27);
+      back.castShadow = true;
+      [[-0.26, -0.24], [0.26, -0.24], [-0.26, 0.24], [0.26, 0.24]].forEach(([lx, lz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.46, 8), legMat);
+        leg.position.set(lx, 0.23, lz);
+        g.add(leg);
+      });
+      g.add(seat, back);
+      return g;
+    }
+
+    function buildReceptionArea() {
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.25 });
+      const topMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.25, metalness: 0.1 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 });
+
+      // Reception Counter Body
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.15, 1.3), deskMat);
+      desk.position.set(0, 0.58, -1.8);
+      desk.castShadow = true;
+      desk.receiveShadow = true;
+      scene.add(desk);
+
+      // Gold accent strip
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(5.22, 0.08, 1.32), goldMat);
+      strip.position.set(0, 1.0, -1.8);
+      scene.add(strip);
+
+      // Marble Counter Top
+      const top = new THREE.Mesh(new THREE.BoxGeometry(5.45, 0.1, 1.48), topMat);
+      top.position.set(0, 1.2, -1.8);
+      top.castShadow = true;
+      scene.add(top);
+
+      // Computer Monitor on Reception Desk
+      const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.55, 0.05), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+      monitor.position.set(-1.3, 1.65, -2.0);
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.28, 0.12), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+      stand.position.set(-1.3, 1.35, -2.0);
+      scene.add(monitor, stand);
+
+      // Reception Chair
+      const chair = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.7), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+      chair.position.set(0, 0.6, -3.2);
+      scene.add(chair);
+    }
+
+    function buildLoungesAndPlants() {
+      // Waiting Sofa Lounge (Left-front inside)
+      const sofaMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.5, 1.0), sofaMat);
+      sofaBase.position.set(-3.8, 0.3, 5.2);
+      sofaBase.rotation.y = Math.PI / 2;
+      sofaBase.castShadow = true;
+      const sofaBack = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.8, 0.25), sofaMat);
+      sofaBack.position.set(-4.2, 0.65, 5.2);
+      sofaBack.rotation.y = Math.PI / 2;
+      scene.add(sofaBase, sofaBack);
+
+      // Potted Indoor Plants
+      const plantCoords = [
+        [-3.2, 8.8], [3.2, 8.8],
+        [-3.4, -2.2], [3.4, -2.2],
+        [-12.8, -8.5], [12.8, -8.5]
+      ];
+      plantCoords.forEach(([x, z]) => {
+        const group = new THREE.Group();
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.55, 12), new THREE.MeshStandardMaterial({ color: 0xd6d3d1 }));
+        pot.position.y = 0.28;
+        const leaf1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.7 }));
+        leaf1.position.y = 0.85;
+        const leaf2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.7 }));
+        leaf2.position.set(0.18, 1.15, 0.1);
+        group.add(pot, leaf1, leaf2);
+        group.position.set(x, 0, z);
+        scene.add(group);
+      });
+    }
+
+    function buildCabins() {
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe0f2fe,
+        transparent: true,
+        opacity: 0.22,
+        roughness: 0.1
+      });
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4 });
+      const deskMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.45 });
+
+      const cabins = [
+        { key: 'contact', label: 'CONTACT DESK', sub: 'support@scshelp.in', x: -10, z: -5.5, side: 'left', color: '#0284c7', staffColor: 0x0284c7 },
+        { key: 'founder', label: "FOUNDER'S CABIN", sub: 'Dishank Modi', x: -10, z: 3.5, side: 'left', color: '#fbbf24', staffColor: 0x1e293b },
+        { key: 'ticket', label: 'TICKET / TRACK', sub: 'Complaint Redressal', x: 10, z: -5.5, side: 'right', color: '#10b981', staffColor: 0x059669 },
+        { key: 'register', label: 'REGISTER COMPLAINT', sub: 'New Grievance Desk', x: 10, z: -1.0, side: 'right', color: '#0ea5e9', staffColor: 0x0369a1 },
+        { key: 'terms', label: 'TERMS & LEGAL', sub: 'Compliance Room', x: 10, z: 3.5, side: 'right', color: '#a855f7', staffColor: 0x6b21a8 }
+      ];
+
+      cabins.forEach(c => {
+        const wallX = c.side === 'left' ? -6.2 : 6.2;
+
+        // Partition Divider between front & back cabins (on left side only; right side has 3 clean bays)
+        if (c.side === 'left' && c.z < 0) {
+          const divider = new THREE.Mesh(new THREE.BoxGeometry(7.6, 4.4, 0.16), glassMat);
+          divider.position.set(-10, 2.2, -1);
+          scene.add(divider);
+        }
+
+        // Glass wall facing corridor
+        const panelLen = c.side === 'right' ? 3.8 : 6.2;
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.12, 4.4, panelLen), glassMat);
+        panel.position.set(wallX, 2.2, c.z);
+        scene.add(panel);
+
+        // Cabin Door (animated pivot)
+        const pivot = new THREE.Group();
+        pivot.position.set(wallX, 0, c.z + 1.1);
+        const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(0.1, 3.2, 1.5), new THREE.MeshStandardMaterial({ color: c.color, transparent: true, opacity: 0.55 }));
+        doorMesh.position.set(0, 1.6, -0.75);
+        pivot.add(doorMesh);
+        scene.add(pivot);
+        cabinDoors[c.key] = { pivot, openTarget: 0, progress: 0, side: c.side };
+
+        // Signboard above cabin
+        const sign = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.2, 0.9),
+          new THREE.MeshBasicMaterial({ map: createSignTexture(c.label, c.sub, '#0f172a', c.color) })
+        );
+        sign.position.set(wallX + (c.side === 'left' ? 0.12 : -0.12), 4.0, c.z);
+        sign.rotation.y = c.side === 'left' ? Math.PI / 2 : -Math.PI / 2;
+        scene.add(sign);
+
+        // Cabin Desk & Monitor
+        const desk = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.9, 1.1), deskMat);
+        desk.position.set(c.x, 0.45, c.z - 0.6);
+        desk.castShadow = true;
+        scene.add(desk);
+
+        const mon = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.5, 0.06), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+        mon.position.set(c.x, 1.2, c.z - 0.8);
+        scene.add(mon);
+
+        // Staff Avatar seated behind cabin desk
+        const staff = createHumanoid({ shirtColor: c.staffColor, pantsColor: 0x0f172a });
+        staff.group.position.set(c.x, -0.22, c.z - 1.45);
+        staff.group.rotation.y = 0;
+        staff.leftLeg.rotation.x = -Math.PI * 0.46;
+        staff.rightLeg.rotation.x = -Math.PI * 0.46;
+        scene.add(staff.group);
+
+        // Visitor Chair inside Cabin (customer walks through door and sits here)
+        const cabinChair = buildVisitorChair(c.color);
+        cabinChair.position.set(c.x, 0, c.z + 0.95);
+        cabinChair.rotation.y = Math.PI; // Faces cabin desk (-Z)
+        scene.add(cabinChair);
+
+        // Accent floor mat inside cabin
+        const mat = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.6), new THREE.MeshStandardMaterial({ color: c.color, transparent: true, opacity: 0.18 }));
+        mat.rotation.x = -Math.PI / 2;
+        mat.position.set(c.x, 0.02, c.z);
+        scene.add(mat);
+      });
+    }
+
+    function buildWallSignage() {
+      // Back wall SCS-HELP Main Signage (Clock completely removed)
+      const logoWall = new THREE.Mesh(
+        new THREE.PlaneGeometry(8.5, 2.4),
+        new THREE.MeshBasicMaterial({ map: createSignTexture('SMART CONSUMER SOLUTION', 'SCS-HELP • BIKANER, RAJASTHAN', '#0b1329', '#10b981') })
+      );
+      logoWall.position.set(0, 3.35, -9.82);
+      scene.add(logoWall);
+
+      // Prominent Round Logo Emblem centered on main back wall inside glowing gold frame
+      const wallLogoBadge = createRoundLogoBadge(0.88);
+      wallLogoBadge.position.set(0, 5.15, -9.74);
+      scene.add(wallLogoBadge);
+    }
+
+    function buildGlowingPathMarkers() {
+      const markerMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
+      for (let z = 14; z >= -1; z -= 2.2) {
+        const dot = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), markerMat);
+        dot.rotation.x = -Math.PI / 2;
+        dot.position.set(0, 0.03, z);
+        scene.add(dot);
+      }
+    }
+
+    // Stylized Humanoid Character Factory
+    function createHumanoid({ shirtColor, pantsColor, skinColor = 0xd69e6c, hairColor = 0x1e1b18, isGuard = false }) {
+      const group = new THREE.Group();
+
+      const pantsMat = new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.8 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.65 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: skinColor, roughness: 0.6 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.8 });
+
+      // Legs
+      const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.85, 10), pantsMat);
+      leftLeg.position.set(-0.14, 0.42, 0);
+      leftLeg.castShadow = true;
+      const rightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.85, 10), pantsMat);
+      rightLeg.position.set(0.14, 0.42, 0);
+      rightLeg.castShadow = true;
+
+      // Torso
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.72, 0.28), shirtMat);
+      torso.position.y = 1.2;
+      torso.castShadow = true;
+
+      // Arms
+      const leftArm = new THREE.Group();
+      leftArm.position.set(-0.34, 1.48, 0);
+      const lArmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.62, 10), shirtMat);
+      lArmMesh.position.y = -0.28;
+      leftArm.add(lArmMesh);
+
+      const rightArm = new THREE.Group();
+      rightArm.position.set(0.34, 1.48, 0);
+      const rArmMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.62, 10), shirtMat);
+      rArmMesh.position.y = -0.28;
+      rightArm.add(rArmMesh);
+
+      // Head
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), skinMat);
+      head.position.y = 1.82;
+      head.castShadow = true;
+
+      // Hair or Guard Cap
+      if (isGuard) {
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.22, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+        cap.position.y = 1.98;
+        const visor = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 0.22), new THREE.MeshStandardMaterial({ color: 0x020617 }));
+        visor.position.set(0, 1.92, 0.18);
+        group.add(cap, visor);
+      } else {
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.225, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+        hair.position.y = 1.84;
+        group.add(hair);
+      }
+
+      group.add(leftLeg, rightLeg, torso, leftArm, rightArm, head);
+      return { group, leftLeg, rightLeg, leftArm, rightArm };
+    }
+
+    function buildCharacters() {
+      // 1. Visitor (Smart casual sky-blue blazer)
+      const v = createHumanoid({ shirtColor: 0x0284c7, pantsColor: 0x1e293b });
+      visitorGroup = v.group;
+      visitorLeftLeg = v.leftLeg;
+      visitorRightLeg = v.rightLeg;
+      visitorLeftArm = v.leftArm;
+      visitorRightArm = v.rightArm;
+      visitorGroup.position.set(0, 0, 16.5);
+      visitorGroup.rotation.y = Math.PI; // Facing into office (-Z)
+      scene.add(visitorGroup);
+
+      // 2. Security Guard (Uniformed navy beside gate)
+      const g = createHumanoid({ shirtColor: 0x1e3a8a, pantsColor: 0x0f172a, isGuard: true });
+      guardGroup = g.group;
+      guardRightArm = g.rightArm;
+      guardLeftArm = g.leftArm;
+      guardGroup.position.set(2.8, 0, 11.4);
+      guardGroup.rotation.y = -Math.PI * 0.25; // Facing approaching visitor
+      scene.add(guardGroup);
+
+      // 3. Receptionist (Emerald corporate kurta/blazer behind desk)
+      const r = createHumanoid({ shirtColor: 0x059669, pantsColor: 0x0f172a, hairColor: 0x1c1917 });
+      recepGroup = r.group;
+      recepLeftLeg = r.leftLeg;
+      recepRightLeg = r.rightLeg;
+      recepRightArm = r.rightArm;
+      recepGroup.position.set(0, 0, -2.9);
+      recepGroup.rotation.y = 0; // Facing visitor (+Z)
+      scene.add(recepGroup);
+    }
+
+    // =========================================================================
+    // INTERACTIVE JOURNEY CONTROLS & STRICT LANGUAGE SWITCHER
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = I18N[lang];
+
+      document.getElementById('hudBrandTitle').textContent = t.brandTitle;
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? t.voiceOn : t.voiceOff;
+      document.getElementById('backBtnLabel').textContent = t.backBtn;
+      document.getElementById('restartBtnLabel').textContent = t.restartBtn;
+      document.getElementById('panelBackLabel').textContent = t.backBtn;
+      document.getElementById('panelWebsiteLabel').textContent = t.websiteBtn;
+      document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+      document.getElementById('welcomeDesc').innerHTML = t.welcomeDesc;
+      document.getElementById('enterBtnLabel').textContent = t.enterBtn;
+      document.getElementById('welcomeTip').textContent = t.welcomeTip;
+      document.getElementById('camFirstLabel').textContent = t.camFirst;
+      document.getElementById('camThirdLabel').textContent = t.camThird;
+      document.getElementById('camTopLabel').textContent = t.camTop;
+      document.getElementById('camOrbitLabel').textContent = t.camOrbit;
+
+      const activeClass = 'bg-sky-500 text-slate-950';
+      const inactiveClass = 'text-slate-200 hover:bg-white/10';
+      document.getElementById('langEnBtn').className = `px-2.5 py-1.5 rounded-lg transition ${lang === 'en' ? activeClass : inactiveClass}`;
+      document.getElementById('langHiBtn').className = `px-2.5 py-1.5 rounded-lg transition ${lang === 'hi' ? activeClass : inactiveClass}`;
+      document.getElementById('welcomeEnBtn').className = `px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${lang === 'en' ? 'bg-sky-500 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}`;
+      document.getElementById('welcomeHiBtn').className = `px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${lang === 'hi' ? 'bg-sky-500 text-slate-950' : 'bg-white/10 text-white hover:bg-white/20'}`;
+
+      // Refresh active dialogue/panel text strictly in selected language
+      if (state === 'idle') setStatus(t.stOutside);
+      else if (state === 'hospitality') showHospitalityPrompt(false);
+      else if (state === 'menu') showMainMenu();
+      else if (state === 'in_room' && selectedRoom) openRoomInfo(selectedRoom);
+    }
+
+    function speak(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = I18N[currentLang].speechLang;
+        u.rate = 0.98;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      document.getElementById('voiceIcon').className = voiceEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+      document.getElementById('voiceLabel').textContent = voiceEnabled ? I18N[currentLang].voiceOn : I18N[currentLang].voiceOff;
+      if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function setStatus(text) {
+      document.getElementById('statusText').innerHTML = `<i class="fa-solid fa-location-dot text-amber-400 mr-1"></i>${text}`;
+    }
+
+    function showDialogue({ speaker, avatarIcon, colorClass, text, buttons = [] }) {
+      const box = document.getElementById('speechBox');
+      document.getElementById('speakerName').textContent = speaker;
+      document.getElementById('speakerName').className = `text-xs font-extrabold uppercase tracking-wider mb-1 ${colorClass}`;
+      document.getElementById('speakerAvatar').innerHTML = `<i class="${avatarIcon}"></i>`;
+      document.getElementById('speakerText').textContent = text;
+
+      const act = document.getElementById('dialogueActions');
+      act.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = `btn-pill px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${b.classes}`;
+        btn.innerHTML = `${b.icon ? `<i class="${b.icon}"></i>` : ''}<span>${b.label}</span>`;
+        btn.onclick = b.onClick;
+        act.appendChild(btn);
+      });
+
+      box.classList.remove('hidden');
+    }
+
+    function hideDialogue() {
+      document.getElementById('speechBox').classList.add('hidden');
+    }
+
+    function enterOffice() {
+      document.getElementById('startOverlay').classList.add('hidden');
+      visitorSitTarget = 0;
+      state = 'to_gate';
+      visitorPath = [new THREE.Vector3(0, 0, 11.4)];
+      setStatus(I18N[currentLang].stToGate);
+    }
+
+    function showHospitalityPrompt(shouldSpeak = true) {
+      const t = I18N[currentLang];
+      state = 'hospitality';
+      visitorSitTarget = 1;
+      visitorSeatFacing = Math.PI;
+      setStatus(t.stHospitality);
+      if (shouldSpeak) speak(t.hospText);
+      showDialogue({
+        speaker: t.recepSpeaker,
+        avatarIcon: 'fa-solid fa-user-tie',
+        colorClass: 'text-emerald-300',
+        text: t.hospText,
+        buttons: [
+          { label: t.btnWater, icon: 'fa-solid fa-glass-water', classes: 'bg-sky-500 text-slate-950', onClick: () => serveDrink('water') },
+          { label: t.btnTea, icon: 'fa-solid fa-mug-hot', classes: 'bg-amber-500 text-slate-950', onClick: () => serveDrink('chai') },
+          { label: t.btnCoffee, icon: 'fa-solid fa-coffee', classes: 'bg-orange-400 text-slate-950', onClick: () => serveDrink('coffee') },
+          { label: t.btnNoThanks, icon: 'fa-solid fa-forward', classes: 'bg-white/15 text-white border border-white/20', onClick: () => showMainMenu() }
+        ]
+      });
+    }
+
+    function serveDrink(type) {
+      const t = I18N[currentLang];
+      if (drinkMesh) scene.remove(drinkMesh);
+      drinkAnimProgress = 0;
+
+      const group = new THREE.Group();
+      if (type === 'water') {
+        const glass = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.11, 0.085, 0.28, 16),
+          new THREE.MeshPhysicalMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.75, roughness: 0.05 })
+        );
+        group.add(glass);
+      } else {
+        const cupColor = type === 'chai' ? 0xfbbf24 : 0x78350f;
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.09, 0.2, 16), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+        const liquid = new THREE.Mesh(new THREE.CircleGeometry(0.11, 16), new THREE.MeshBasicMaterial({ color: cupColor }));
+        liquid.rotation.x = -Math.PI / 2;
+        liquid.position.y = 0.09;
+        group.add(cup, liquid);
+      }
+      group.position.set(0.35, 1.38, -2.15);
+      drinkMesh = group;
+      scene.add(drinkMesh);
+
+      state = 'serving';
+      stateTimer = 0;
+      const reply = t.drinkReply[type];
+      speak(reply);
+      showDialogue({
+        speaker: t.recepSpeaker,
+        avatarIcon: 'fa-solid fa-mug-hot',
+        colorClass: 'text-amber-300',
+        text: reply,
+        buttons: [
+          { label: t.btnProceed, classes: 'bg-emerald-500 text-slate-950', onClick: () => showMainMenu() }
+        ]
+      });
+    }
+
+    function showMainMenu() {
+      const t = I18N[currentLang];
+      state = 'menu';
+      visitorSitTarget = 1;
+      visitorSeatFacing = Math.PI;
+      setStatus(t.stMenu);
+      document.getElementById('roomInfoPanel').classList.add('hidden');
+      document.getElementById('backBtn').classList.add('hidden');
+
+      showDialogue({
+        speaker: t.recepSpeaker,
+        avatarIcon: 'fa-solid fa-compass',
+        colorClass: 'text-sky-300',
+        text: t.menuText,
+        buttons: [
+          { label: t.btnContact, icon: 'fa-solid fa-headset', classes: 'bg-sky-500 text-slate-950', onClick: () => escortToRoom('contact') },
+          { label: t.btnFounder, icon: 'fa-solid fa-crown', classes: 'bg-amber-400 text-slate-950', onClick: () => escortToRoom('founder') },
+          { label: t.btnTicket, icon: 'fa-solid fa-ticket', classes: 'bg-emerald-500 text-slate-950', onClick: () => escortToRoom('ticket') },
+          { label: t.btnRegister, icon: 'fa-solid fa-file-pen', classes: 'bg-cyan-400 text-slate-950', onClick: () => escortToRoom('register') },
+          { label: t.btnTerms, icon: 'fa-solid fa-scale-balanced', classes: 'bg-purple-400 text-slate-950', onClick: () => escortToRoom('terms') }
+        ]
+      });
+    }
+
+    function escortToRoom(key) {
+      selectedRoom = key;
+      const room = ROOM_INFO[key];
+      const localized = room[currentLang];
+      const t = I18N[currentLang];
+
+      // Stand up before walking
+      visitorSitTarget = 0;
+      state = 'escorting';
+      hideDialogue();
+      document.getElementById('backBtn').classList.remove('hidden');
+      setStatus(t.stEscorting(localized.title));
+
+      // Open target cabin door
+      Object.keys(cabinDoors).forEach(k => cabinDoors[k].openTarget = (k === key ? 1 : 0));
+
+      const sideSign = room.side === 'left' ? -1 : 1;
+      const doorOutsideX = sideSign * 4.9;
+      const doorInsideX = sideSign * 7.6;
+
+      // Receptionist walks safely around reception counter (x=3.7) -> corridor -> stops outside cabin doorway
+      recepPath = [
+        new THREE.Vector3(3.7, 0, -2.9),
+        new THREE.Vector3(3.7, 0, 0.2),
+        new THREE.Vector3(0.8, 0, 0.2),
+        new THREE.Vector3(0.8, 0, room.doorZ),
+        new THREE.Vector3(sideSign * 4.5, 0, room.doorZ)
+      ];
+
+      // Visitor walks cleanly in central corridor -> straight through doorway -> straight to cabin chair (never hits walls or desks)
+      visitorPath = [
+        new THREE.Vector3(0, 0, 1.3),
+        new THREE.Vector3(0, 0, room.doorZ),
+        new THREE.Vector3(doorOutsideX, 0, room.doorZ),
+        new THREE.Vector3(doorInsideX, 0, room.doorZ),
+        new THREE.Vector3(room.seatPos.x, 0, room.seatPos.z)
+      ];
+
+      speak(t.escortSpeak(localized.title));
+    }
+
+    function openRoomInfo(key) {
+      const localized = ROOM_INFO[key][currentLang];
+      document.getElementById('roomBadge').textContent = localized.badge;
+      document.getElementById('roomTitle').textContent = localized.title;
+      document.getElementById('roomContent').innerHTML = localized.html;
+      document.getElementById('roomInfoPanel').classList.remove('hidden');
+      setStatus(I18N[currentLang].stInside(localized.title));
+    }
+
+    function closeRoomPanel() {
+      document.getElementById('roomInfoPanel').classList.add('hidden');
+    }
+
+    function goBackToReception() {
+      closeRoomPanel();
+      hideDialogue();
+      visitorSitTarget = 0;
+
+      const room = selectedRoom ? ROOM_INFO[selectedRoom] : ROOM_INFO.contact;
+      const sideSign = room.side === 'left' ? -1 : 1;
+
+      Object.keys(cabinDoors).forEach(k => cabinDoors[k].openTarget = (k === selectedRoom ? 1 : 0));
+      state = 'returning';
+      setStatus(I18N[currentLang].stReturning);
+
+      // Exit cleanly through the doorway -> corridor -> reception chair
+      visitorPath = [
+        new THREE.Vector3(sideSign * 7.6, 0, room.doorZ),
+        new THREE.Vector3(sideSign * 4.9, 0, room.doorZ),
+        new THREE.Vector3(0, 0, room.doorZ),
+        new THREE.Vector3(0, 0, 0.45)
+      ];
+
+      // Receptionist walks safely around right side of reception desk
+      recepPath = [
+        new THREE.Vector3(0.8, 0, room.doorZ),
+        new THREE.Vector3(3.7, 0, 0.2),
+        new THREE.Vector3(3.7, 0, -2.9),
+        new THREE.Vector3(0, 0, -2.9)
+      ];
+    }
+
+    function restartTour() {
+      closeRoomPanel();
+      hideDialogue();
+      if (drinkMesh) { scene.remove(drinkMesh); drinkMesh = null; }
+      Object.keys(cabinDoors).forEach(k => cabinDoors[k].openTarget = 0);
+      doorTargetOpen = 0;
+      guardSaluteTarget = 0;
+      visitorSitTarget = 0;
+      visitorSitAmount = 0;
+      visitorGroup.position.set(0, 0, 16.5);
+      visitorGroup.rotation.y = Math.PI;
+      recepGroup.position.set(0, 0, -2.9);
+      recepGroup.rotation.y = 0;
+      visitorPath = [];
+      recepPath = [];
+      dragYaw = 0;
+      dragPitch = 0;
+      document.getElementById('backBtn').classList.add('hidden');
+      document.getElementById('startOverlay').classList.remove('hidden');
+      state = 'idle';
+      setStatus(I18N[currentLang].stOutside);
+    }
+
+    function setCameraMode(mode) {
+      cameraMode = mode;
+      dragYaw = 0;
+      dragPitch = 0;
+      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      const active = document.getElementById(`cam-${mode}`);
+      if (active) active.classList.add('active');
+    }
+
+    // =========================================================================
+    // MOVEMENT & ANIMATION LOOP
+    // =========================================================================
+    function moveAlongPath(obj, path, speed, dt, leftLeg, rightLeg, leftArm, rightArm, t) {
+      if (!path.length) {
+        if (leftLeg) leftLeg.rotation.x *= 0.85;
+        if (rightLeg) rightLeg.rotation.x *= 0.85;
+        if (leftArm) leftArm.rotation.x *= 0.85;
+        if (rightArm) rightArm.rotation.x *= 0.85;
+        return false; // arrived
+      }
+      const target = path[0];
+      const dir = new THREE.Vector3().subVectors(target, obj.position);
+      dir.y = 0;
+      const dist = dir.length();
+
+      if (dist < 0.14) {
+        obj.position.set(target.x, 0, target.z);
+        path.shift();
+        return path.length > 0;
+      }
+
+      dir.normalize();
+      obj.position.addScaledVector(dir, Math.min(speed * dt, dist));
+      const targetYaw = Math.atan2(dir.x, dir.z);
+      obj.rotation.y = lerpAngle(obj.rotation.y, targetYaw, dt * 8);
+
+      // Walking limb swing
+      const swing = Math.sin(t * 9) * 0.45;
+      if (leftLeg) leftLeg.rotation.x = swing;
+      if (rightLeg) rightLeg.rotation.x = -swing;
+      if (leftArm) leftArm.rotation.x = -swing * 0.7;
+      if (rightArm) rightArm.rotation.x = swing * 0.7;
+      return true;
+    }
+
+    function lerpAngle(a, b, t) {
+      let diff = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+      return a + diff * Math.min(t, 1);
+    }
+
+    function updateCamera(dt) {
+      const targetPos = new THREE.Vector3();
+      const lookAtPos = new THREE.Vector3();
+
+      if (cameraMode === 'first') {
+        const fwd = new THREE.Vector3(Math.sin(visitorGroup.rotation.y + dragYaw), 0, Math.cos(visitorGroup.rotation.y + dragYaw));
+        targetPos.copy(visitorGroup.position).add(new THREE.Vector3(0, 1.85, 0)).addScaledVector(fwd, 0.2);
+        lookAtPos.copy(targetPos).addScaledVector(fwd, 6).add(new THREE.Vector3(0, -dragPitch * 4, 0));
+      } else if (cameraMode === 'top') {
+        targetPos.set(Math.sin(dragYaw) * 6, 25, 4 + Math.cos(dragYaw) * 6);
+        lookAtPos.set(0, 0, 0);
+      } else if (cameraMode === 'orbit') {
+        const t = performance.now() * 0.00025 + dragYaw;
+        targetPos.set(Math.sin(t) * 11.5, 5.2 + dragPitch * 3, Math.cos(t) * 11.5);
+        lookAtPos.set(0, 1.4, -1.5);
+      } else {
+        // Default Third-Person Follow View
+        const yaw = visitorGroup.rotation.y + Math.PI + dragYaw;
+        const dist = 5.6;
+        targetPos.set(
+          visitorGroup.position.x + Math.sin(yaw) * dist,
+          visitorGroup.position.y + 3.1 + dragPitch * 2.5,
+          visitorGroup.position.z + Math.cos(yaw) * dist
+        );
+        lookAtPos.set(visitorGroup.position.x, visitorGroup.position.y + 1.5, visitorGroup.position.z);
+      }
+
+      camera.position.lerp(targetPos, Math.min(dt * 4.5, 1));
+      camera.lookAt(lookAtPos);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.elapsedTime;
+
+      // Automatic Sliding Gate Animation
+      doorOpenProgress += (doorTargetOpen - doorOpenProgress) * dt * 3.5;
+      doorLeft.position.x = -1.5 - doorOpenProgress * 2.6;
+      doorRight.position.x = 1.5 + doorOpenProgress * 2.6;
+
+      // Single-Hand Guard Salute Animation (RIGHT arm raised to cap brim, LEFT arm relaxed at side)
+      guardSaluteAmount += (guardSaluteTarget - guardSaluteAmount) * dt * 6;
+      guardRightArm.rotation.z = guardSaluteAmount * -1.42;
+      guardRightArm.rotation.x = guardSaluteAmount * -1.08;
+      if (guardLeftArm) {
+        guardLeftArm.rotation.set(0, 0, 0);
+      }
+
+      // Smooth Visitor Sitting / Standing Animation
+      visitorSitAmount += (visitorSitTarget - visitorSitAmount) * dt * 5;
+      if (visitorSitAmount > 0.01) {
+        visitorGroup.position.y = -0.24 * visitorSitAmount;
+        if (visitorPath.length === 0) {
+          visitorGroup.rotation.y = lerpAngle(visitorGroup.rotation.y, visitorSeatFacing, dt * 6);
+          visitorLeftLeg.rotation.x = -Math.PI * 0.48 * visitorSitAmount;
+          visitorRightLeg.rotation.x = -Math.PI * 0.48 * visitorSitAmount;
+          visitorLeftArm.rotation.x = -0.25 * visitorSitAmount;
+          visitorRightArm.rotation.x = -0.25 * visitorSitAmount;
+        }
+      } else {
+        visitorGroup.position.y = 0;
+      }
+
+      // Cabin Doors Animation
+      Object.values(cabinDoors).forEach(d => {
+        d.progress += (d.openTarget - d.progress) * dt * 4;
+        const dir = d.side === 'left' ? -1 : 1;
+        d.pivot.rotation.y = dir * d.progress * 1.45;
+      });
+
+      // Drink Serving Slide Animation
+      if (drinkMesh && drinkAnimProgress < 1) {
+        drinkAnimProgress = Math.min(1, drinkAnimProgress + dt * 1.4);
+        drinkMesh.position.z = -2.15 + drinkAnimProgress * 0.72;
+      }
+
+      // State Machine Logic
+      if (state === 'to_gate') {
+        const moving = moveAlongPath(visitorGroup, visitorPath, 3.2, dt, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm, elapsed);
+        if (visitorGroup.position.z < 14.2) doorTargetOpen = 1;
+        if (!moving) {
+          state = 'guard_greet';
+          stateTimer = 0;
+          guardSaluteTarget = 1;
+          const t = I18N[currentLang];
+          setStatus(t.stGuard);
+          speak(t.guardGreet);
+          showDialogue({
+            speaker: t.guardSpeaker,
+            avatarIcon: 'fa-solid fa-shield-halved',
+            colorClass: 'text-amber-300',
+            text: t.guardGreet
+          });
+        }
+      } else if (state === 'guard_greet') {
+        stateTimer += dt;
+        if (stateTimer > 2.6) {
+          guardSaluteTarget = 0;
+          hideDialogue();
+          state = 'to_reception';
+          visitorPath = [new THREE.Vector3(0, 0, 0.45)];
+          setStatus(I18N[currentLang].stToReception);
+        }
+      } else if (state === 'to_reception') {
+        const moving = moveAlongPath(visitorGroup, visitorPath, 3.4, dt, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm, elapsed);
+        if (visitorGroup.position.z < 6.5) doorTargetOpen = 0; // Close gate behind visitor
+        if (!moving) {
+          visitorGroup.rotation.y = Math.PI;
+          showHospitalityPrompt(true);
+        }
+      } else if (state === 'escorting') {
+        const vMoving = moveAlongPath(visitorGroup, visitorPath, 3.3, dt, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm, elapsed);
+        const rMoving = moveAlongPath(recepGroup, recepPath, 3.6, dt, recepLeftLeg, recepRightLeg, null, recepRightArm, elapsed);
+        if (!vMoving && !rMoving && selectedRoom) {
+          state = 'in_room';
+          visitorSitTarget = 1;
+          visitorSeatFacing = Math.PI;
+          openRoomInfo(selectedRoom);
+        }
+      } else if (state === 'returning') {
+        const vMoving = moveAlongPath(visitorGroup, visitorPath, 3.4, dt, visitorLeftLeg, visitorRightLeg, visitorLeftArm, visitorRightArm, elapsed);
+        const rMoving = moveAlongPath(recepGroup, recepPath, 3.8, dt, recepLeftLeg, recepRightLeg, null, recepRightArm, elapsed);
+        if (!vMoving && !rMoving) {
+          Object.keys(cabinDoors).forEach(k => cabinDoors[k].openTarget = 0);
+          visitorGroup.rotation.y = Math.PI;
+          recepGroup.rotation.y = 0;
+          showMainMenu();
+        }
+      }
+
+      updateCamera(dt);
+      renderer.render(scene, camera);
+    }
+
+    // =========================================================================
+    // EVENTS: Resize & Mouse/Touch Orbit Drag
+    // =========================================================================
+    function setupEvents() {
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const el = renderer.domElement;
+      const onStart = (x, y) => { isDragging = true; prevMouse = { x, y }; };
+      const onMove = (x, y) => {
+        if (!isDragging) return;
+        dragYaw -= (x - prevMouse.x) * 0.006;
+        dragPitch = Math.max(-0.45, Math.min(0.6, dragPitch + (y - prevMouse.y) * 0.004));
+        prevMouse = { x, y };
+      };
+      const onEnd = () => { isDragging = false; };
+
+      el.addEventListener('mousedown', e => onStart(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+      window.addEventListener('mouseup', onEnd);
+
+      el.addEventListener('touchstart', e => {
+        if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      window.addEventListener('touchend', onEnd);
+    }
+  </script>
+</body>
+</html>
