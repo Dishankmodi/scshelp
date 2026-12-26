@@ -4,9 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Service Feedback | Smart Consumer Solution (SCS-HELP)</title>
-  <link rel="icon" type="image/png" href="/Favicon Smart Consumer Solution SCS-HELP.png">
-<link rel="shortcut icon" type="image/png" href="/Favicon Smart Consumer Solution SCS-HELP.png">
-<link rel="apple-touch-icon" href="/Favicon Smart Consumer Solution SCS-HELP.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EELG8D4GK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4EELG8D4GK');
+  </script>
+
+  <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+  <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+  <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -48,8 +58,8 @@
         
         <div class="field">
           <label>Case / Ticket Reference No. *</label>
-          <input type="text" id="ticket" placeholder="e.g. SCS-X-XXXX-XXX" required>
-          <div class="error-msg" id="ticketErr">Format: SCS-X-XXXX-XXX</div>
+          <input type="text" id="ticket" placeholder="e.g. SCS-F-2026-101" required>
+          <div class="error-msg" id="ticketErr">Format: SCS-E-2026-XXX or SCS-F-2026-XXX</div>
         </div>
 
         <div class="field">
@@ -216,7 +226,14 @@
       })
       .catch(function() {
         document.getElementById('formArea').style.display = 'none';
-        document.getElementById('statusBox').style.display = 'block';
+        var box = document.getElementById('statusBox');
+        box.style.display = 'block';
+        document.getElementById('statusIcon').className = 'icon warn-icon';
+        document.getElementById('statusIcon').innerText = '!';
+        document.getElementById('statusTitle').innerText = 'Submission Issue';
+        document.getElementById('statusDesc').innerText = 'Could not confirm server response. Please retry or contact support@scshelp.in.';
+        btn.disabled = false;
+        btn.innerText = 'Submit Feedback';
       });
     }
   </script>
