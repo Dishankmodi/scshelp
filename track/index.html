@@ -4,10 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Track Grievance Status | Smart Consumer Solution (SCS-HELP)</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EELG8D4GK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4EELG8D4GK');
+    </script>
     
     <!-- Favicon & Canonical -->
-     <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
-    <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+    <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+    <link rel="shortcut icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="canonical" href="https://www.scshelp.in/track">
     <meta name="robots" content="index, follow">
@@ -149,7 +158,7 @@
         </div>
     </main>
 
-    <!-- 🔍 MODAL: DETAILED HOW TO FIND REFERENCE NUMBER GUIDE -->
+    <!-- MODAL: DETAILED HOW TO FIND REFERENCE NUMBER GUIDE -->
     <div id="refHelpModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white dark:bg-scs-cardDark border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full relative shadow-2xl space-y-5 my-auto">
             <button onclick="toggleRefHelpModal()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500 text-xl font-bold p-1">&times;</button>
@@ -163,7 +172,6 @@
             </div>
 
             <div class="space-y-3.5 text-xs text-slate-700 dark:text-slate-300">
-                <!-- Method 1 -->
                 <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                     <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">1</span>
                     <div>
@@ -172,7 +180,6 @@
                     </div>
                 </div>
 
-                <!-- Method 2 -->
                 <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                     <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">2</span>
                     <div>
@@ -181,7 +188,6 @@
                     </div>
                 </div>
 
-                <!-- Method 3 -->
                 <div class="flex items-start gap-3 p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800">
                     <span class="w-6 h-6 rounded-full bg-scs-blue text-white font-black flex items-center justify-center text-[10px] shrink-0 mt-0.5">3</span>
                     <div>
@@ -192,7 +198,7 @@
             </div>
 
             <div class="flex flex-col sm:flex-row items-center gap-2 pt-2">
-                <a href="https://api.whatsapp.com/send?phone=918955580536&text=Hello%20SCS-HELP%2C%20I%20have%20forgotten%20my%20complaint%20Reference%20Number.%20Please%20help%20me%20retrieve%20it." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-black py-3 px-4 rounded-xl text-center text-xs flex items-center justify-center gap-2 shadow">
+                <a href="https://api.whatsapp.com/send?phone=918955580536&text=Hello%20SCS-HELP%2C%20I%20have%20forgotten%20my%20complaint%20Reference%20Number.%20Please%20help%20me%20retrieve%20it." target="_blank" rel="noopener" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-slate-950 font-black py-3 px-4 rounded-xl text-center text-xs flex items-center justify-center gap-2 shadow">
                     <i class="fab fa-whatsapp text-lg"></i>
                     <span>Retrieve via WhatsApp (+91 89555 80536)</span>
                 </a>
@@ -214,11 +220,10 @@
                 <a href="https://www.scshelp.in/terms" onclick="navigateUrl(event, 'https://www.scshelp.in/terms')" class="hover:text-scs-blue">Terms</a>
             </div>
 
-            <!-- Exact Social Links Provided -->
             <div class="flex justify-center items-center gap-4 text-base">
-                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
-                <a href="https://x.com/Dishankmodi77" target="_blank" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://www.instagram.com/dishankmodi" target="_blank" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com/@smartconsumersolution?si=CfIi5il9Ojt_sa7l" target="_blank" rel="noopener" aria-label="YouTube Channel" class="w-8 h-8 rounded-full bg-red-600/10 text-red-600 border border-red-600/30 flex items-center justify-center hover:bg-red-600 hover:text-white transition"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/Dishankmodi77" target="_blank" rel="noopener" aria-label="X Account" class="w-8 h-8 rounded-full bg-slate-900/10 text-slate-900 dark:bg-white/10 dark:text-white border border-slate-400/30 flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com/dishankmodi" target="_blank" rel="noopener" aria-label="Instagram Account" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 border border-pink-600/30 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
             </div>
 
             <div class="text-[11px] text-slate-400 dark:text-slate-600">
@@ -227,9 +232,7 @@
         </div>
     </footer>
 
-    <!-- SCRIPT WITH BULLETPROOF REDIRECTION -->
     <script>
-        // Bulletproof Navigation across Google Sites Iframes
         function navigateUrl(event, targetUrl) {
             if (event) event.preventDefault();
             try {
@@ -307,6 +310,7 @@
                 modalHelpSub: "यदि आपका रेफरेंस नंबर खो गया है, तो निम्न आसान तरीकों से प्राप्त करें:"
             },
             en: {
+                backHome: "Back to Home",
                 pageTitle: "Real-Time Ticket Tracking",
                 pageSub: "Check case evaluation stage, administrative logging, and corporate responses.",
                 lblTicket: "Reference No / Ticket ID *",
