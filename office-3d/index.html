@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>3D Virtual Office | Smart Consumer Solution (SCS-HELP)</title>
 
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EELG8D4GK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4EELG8D4GK');
+  </script>
+
   <!-- Favicon & Canonical (GitHub Pages Root Path) -->
   <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
   <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
@@ -81,7 +90,6 @@
     .animate-panel {
       animation: fadeSlideUp 0.35s ease-out forwards;
     }
-    /* Custom scrollbar inside info modal */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15,23,42,0.4); }
     ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 99px; }
@@ -176,7 +184,6 @@
 
   <!-- TOP HUD: Brand + Controls -->
   <header class="fixed top-0 left-0 right-0 z-20 p-3 sm:p-4 pointer-events-none flex flex-wrap items-start justify-between gap-2">
-    <!-- Brand Badge -->
     <div class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center gap-3 pointer-events-auto">
       <div class="w-9 h-9 rounded-xl bg-white/95 flex items-center justify-center p-1 shadow-lg overflow-hidden shrink-0">
         <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Smart Consumer Solution" class="w-full h-full object-contain" onerror="this.style.display='none';this.parentElement.textContent='SCS';" />
@@ -191,9 +198,7 @@
       </div>
     </div>
 
-    <!-- Right Quick Actions -->
     <div class="flex flex-wrap items-center gap-2 pointer-events-auto">
-      <!-- Language Switcher -->
       <div class="glass-panel rounded-xl p-0.5 flex items-center text-[11px] font-bold">
         <button id="langEnBtn" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 transition">EN</button>
         <button id="langHiBtn" onclick="setLanguage('hi')" class="px-2.5 py-1.5 rounded-lg text-slate-200 hover:bg-white/10 transition">हिंदी</button>
@@ -249,15 +254,13 @@
         <div class="flex-1 min-w-0">
           <div id="speakerName" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1">Security Guard</div>
           <p id="speakerText" class="text-xs sm:text-sm text-white leading-relaxed font-medium"></p>
-
-          <!-- Dynamic Action Buttons (Chai/Pani OR Room Selection) -->
           <div id="dialogueActions" class="mt-3.5 flex flex-wrap gap-2"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ROOM INFO PANEL (Shown after Escort arrives at chosen cabin) -->
+  <!-- ROOM INFO PANEL -->
   <div id="roomInfoPanel" class="hidden fixed right-3 sm:right-5 top-20 sm:top-24 z-20 w-[92%] sm:w-96 max-h-[68vh] overflow-y-auto glass-panel rounded-3xl p-5 animate-panel border-t-4 border-sky-400">
     <div class="flex items-start justify-between gap-2 mb-3">
       <div>
@@ -302,16 +305,11 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // SCS-HELP 3D VIRTUAL OFFICE — Three.js Scene & Interactive Tour Logic
-    // =========================================================================
-
     const LOGO_URL = 'https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m';
 
     let scene, camera, renderer;
     let clock = new THREE.Clock();
 
-    // Scene Dynamic Objects
     let doorLeft, doorRight;
     let doorOpenProgress = 0;
     let doorTargetOpen = 0;
@@ -332,25 +330,21 @@
     let logoTexture = null;
     let logoCircleMeshes = [];
 
-    // Camera & Mouse Drag Orbit Offset
     let cameraMode = 'third';
     let dragYaw = 0;
     let dragPitch = 0;
     let isDragging = false;
     let prevMouse = { x: 0, y: 0 };
 
-    // Journey State Machine
     let state = 'idle';
     let stateTimer = 0;
     let selectedRoom = null;
     let voiceEnabled = true;
     let currentLang = 'en';
 
-    // Waypoint Movement Helpers
     let visitorPath = [];
     let recepPath = [];
 
-    // Strict English & Hindi Dictionary (Zero Hinglish)
     const I18N = {
       en: {
         speechLang: 'en-IN',
@@ -448,7 +442,6 @@
       }
     };
 
-    // Real Room Data for SCS-HELP (Strict English & Hindi)
     const ROOM_INFO = {
       contact: {
         side: 'left',
@@ -643,9 +636,6 @@
       }
     };
 
-    // =========================================================================
-    // INITIALIZE SCENE
-    // =========================================================================
     window.onload = function () {
       try {
         if (typeof THREE === 'undefined') {
@@ -1278,9 +1268,6 @@
       scene.add(recepGroup);
     }
 
-    // =========================================================================
-    // INTERACTIVE JOURNEY CONTROLS & STRICT LANGUAGE SWITCHER
-    // =========================================================================
     function setLanguage(lang) {
       currentLang = lang;
       const t = I18N[lang];
@@ -1560,9 +1547,6 @@
       if (active) active.classList.add('active');
     }
 
-    // =========================================================================
-    // MOVEMENT & ANIMATION LOOP
-    // =========================================================================
     function moveAlongPath(obj, path, speed, dt, leftLeg, rightLeg, leftArm, rightArm, t) {
       if (!path.length) {
         if (leftLeg) leftLeg.rotation.x *= 0.85;
@@ -1729,9 +1713,6 @@
       renderer.render(scene, camera);
     }
 
-    // =========================================================================
-    // EVENTS: Resize & Mouse/Touch Orbit Drag
-    // =========================================================================
     function setupEvents() {
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
@@ -1765,4 +1746,3 @@
   </script>
 </body>
 </html>
-```[cite: 6, 7]
