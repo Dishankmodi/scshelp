@@ -99,6 +99,19 @@
     </script>
     <style>
         .no-scroll { overflow: hidden !important; }
+        @keyframes confettiFall {
+            0% { transform: translateY(-12px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(140px) rotate(360deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confettiFall 2.8s linear infinite;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-scs-darkBg dark:text-slate-100 font-sans antialiased selection:bg-scs-blue selection:text-white transition-colors duration-300">
@@ -157,13 +170,13 @@
                 <a href="https://x.com/Dishankmodi77" target="_blank" class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white flex items-center justify-center hover:bg-slate-900 hover:text-white transition"><i class="fab fa-x-twitter"></i></a>
                 <a href="https://www.instagram.com/dishankmodi" target="_blank" class="w-8 h-8 rounded-full bg-pink-600/10 text-pink-600 flex items-center justify-center hover:bg-pink-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
             </div>
-            <p class="text-[10px] text-center text-slate-400">&copy; 2026 SCS-HELP Portal</p>
+            <p class="text-[10px] text-center text-slate-400">&copy; 2027 SCS-HELP Portal</p>
         </div>
     </aside>
 
     <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-gradient-to-r from-scs-blue to-scs-green text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-md">
-        🔥 100% FREE Initial Case Diagnostic & Dispute Evaluation &bull; National Consumer Rights Day (24 Dec)
+    <div class="bg-gradient-to-r from-scs-blue via-indigo-600 to-scs-green text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-md">
+        🎉 Happy New Year 2027! &bull; 100% FREE Initial Case Diagnostic & Dispute Evaluation &bull; National Consumer Rights Day (24 Dec 2027)
     </div>
 
     <!-- TOP CONTROL BAR -->
@@ -207,7 +220,15 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section class="py-12 sm:py-16 text-center border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 dark:from-scs-darkBg dark:via-slate-950 dark:to-scs-darkBg">
+    <section class="relative overflow-hidden py-12 sm:py-16 text-center border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 dark:from-scs-darkBg dark:via-slate-950 dark:to-scs-darkBg">
+        <!-- New Year 2027 Celebration Banner -->
+        <div class="max-w-3xl mx-auto px-4 mb-5">
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-700 dark:text-scs-gold text-xs font-black uppercase tracking-wider shadow-sm">
+                <i class="fas fa-champagne-glasses"></i>
+                <span id="nyBadgeText">Welcome 2027 &bull; New Year Consumer Awareness Edition</span>
+            </div>
+        </div>
+
         <div class="max-w-5xl mx-auto px-4">
             <div class="mb-5 flex justify-center">
                 <img src="https://lh3.googleusercontent.com/d/18neCcC7Cbt6bCIC-ySQ7dFyJ3-AAwg2m" alt="Smart Consumer Solution Logo" class="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-lg">
@@ -217,17 +238,18 @@
             <p id="subtitleText" class="text-xs sm:text-sm font-extrabold text-scs-blue uppercase tracking-widest mb-4">Consumer Dispute Redressal & Legal Drafting Desk</p>
             <p id="heroDesc" class="text-slate-600 dark:text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.</p>
 
-            <!-- NATIONAL CONSUMER DAY COUNTDOWN (24 Dec 00:00:00 IST) -->
-            <div id="ncdCountdownBox" class="max-w-3xl mx-auto mb-8 bg-slate-900 text-white rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-xl">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-scs-gold">
-                        <i class="fas fa-calendar-check mr-1.5"></i> National Consumer Rights Day Countdown (24 Dec IST)
+            <!-- NATIONAL CONSUMER DAY COUNTDOWN (24 Dec 2027 00:00:00 IST) -->
+            <div id="ncdCountdownBox" class="relative overflow-hidden max-w-3xl mx-auto mb-8 bg-slate-900 text-white rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-xl">
+                <div id="confettiLayer" class="hidden inset-0 absolute"></div>
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span id="ncdTitle" class="text-xs sm:text-sm font-black uppercase tracking-wider text-scs-gold">
+                        <i class="fas fa-calendar-check mr-1.5"></i> National Consumer Rights Day Countdown (24 Dec 2027 IST)
                     </span>
                     <span id="ncdBadge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
                         LIVE NOW
                     </span>
                 </div>
-                <div id="ncdTimerGrid" class="grid grid-cols-4 gap-2 sm:gap-3">
+                <div id="ncdTimerGrid" class="relative z-10 grid grid-cols-4 gap-2 sm:gap-3">
                     <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
                         <div id="ncdDays" class="text-2xl sm:text-3xl font-black text-scs-gold">00</div>
                         <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Days</div>
@@ -245,8 +267,8 @@
                         <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Seconds</div>
                     </div>
                 </div>
-                <div id="ncdCelebration" class="hidden mt-3 text-sm sm:text-base font-black text-emerald-400">
-                    00 : 00 : 00 — Happy National Consumer Rights Day!
+                <div id="ncdCelebration" class="relative z-10 hidden mt-3 text-sm sm:text-base font-black text-emerald-400">
+                    00 : 00 : 00 — Happy National Consumer Rights Day 2027!
                 </div>
             </div>
 
@@ -416,7 +438,7 @@
                 📧 Primary Support: support@scshelp.in (CC: scshelp.in@gmail.com) | 📞 +91 89555 80536
             </div>
             <div class="text-[11px] text-slate-400 dark:text-slate-600">
-                &copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.<br>
+                &copy; 2027 Smart Consumer Solution (SCS-HELP). All Rights Reserved.<br>
                 Disclaimer: We are an independent consumer dispute assistance consultancy and not an advocate law firm.
             </div>
         </div>
@@ -450,8 +472,25 @@
             navigateUrl(event, "https://www.scshelp.in/office-3d/");
         }
 
+        function spawnConfetti() {
+            var layer = document.getElementById("confettiLayer");
+            if (!layer || layer.dataset.spawned === "true") return;
+            layer.dataset.spawned = "true";
+            layer.classList.remove("hidden");
+            var colors = ["#fbbf24", "#10b981", "#38bdf8", "#f472b6", "#a78bfa"];
+            for (var i = 0; i < 24; i++) {
+                var piece = document.createElement("span");
+                piece.className = "confetti-piece";
+                piece.style.left = (Math.random() * 96) + "%";
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDelay = (Math.random() * 2) + "s";
+                piece.style.animationDuration = (2.2 + Math.random() * 1.5) + "s";
+                layer.appendChild(piece);
+            }
+        }
+
         function updateNCDCountdown() {
-            var target = new Date("2026-12-24T00:00:00+05:30").getTime();
+            var target = new Date("2027-12-24T00:00:00+05:30").getTime();
             var now = Date.now();
             var diff = target - now;
 
@@ -469,6 +508,7 @@
                 secsEl.innerText = "00";
                 badgeEl.classList.remove("hidden");
                 celebEl.classList.remove("hidden");
+                spawnConfetti();
                 return;
             }
 
@@ -507,6 +547,8 @@
 
         var dictionary = {
             hi: {
+                nyBadgeText: "नव वर्ष 2027 की हार्दिक शुभकामनाएं • उपभोक्ता जागरूकता संस्करण",
+                ncdTitle: '<i class="fas fa-calendar-check mr-1.5"></i> राष्ट्रीय उपभोक्ता अधिकार दिवस काउंटडाउन (24 Dec 2027 IST)',
                 titleText: "SMART CONSUMER SOLUTION (SCS-HELP)",
                 subtitleText: "उपभोक्ता विवाद निवारण एवं कानूनी प्रारूप डेस्क",
                 heroDesc: "गलत वारंटी रिजेक्शन, अटका हुआ इन्श्योरेंस क्लेम, अनधिकृत बैंकिंग कटौती अथवा ई-कॉमर्स सेवा में कमी से परेशान हैं? अपनी शिकायत दर्ज करें और पाएं कस्टमाइज्ड कानूनी ड्राफ्टिंग व कॉर्पोरेट एस्केलेशन सहयोग।",
@@ -547,6 +589,8 @@
                 faqA4: "प्रारंभिक केस परीक्षण 100% निशुल्क है। इसके बाद मामले की जटिलता और विवादित राशि के आधार पर आपसी सहमति से पारदर्शी रूप से सेवा शुल्क तय होता है।"
             },
             en: {
+                nyBadgeText: "Welcome 2027 • New Year Consumer Awareness Edition",
+                ncdTitle: '<i class="fas fa-calendar-check mr-1.5"></i> National Consumer Rights Day Countdown (24 Dec 2027 IST)',
                 titleText: "SMART CONSUMER SOLUTION (SCS-HELP)",
                 subtitleText: "Consumer Dispute Redressal & Legal Drafting Desk",
                 heroDesc: "Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.",
@@ -591,6 +635,8 @@
         function translateLang() {
             currentLang = (currentLang === "en") ? "hi" : "en";
             var data = dictionary[currentLang];
+            document.getElementById("nyBadgeText").innerText = data.nyBadgeText;
+            document.getElementById("ncdTitle").innerHTML = data.ncdTitle;
             document.getElementById("titleText").innerText = data.titleText;
             document.getElementById("subtitleText").innerText = data.subtitleText;
             document.getElementById("heroDesc").innerText = data.heroDesc;
