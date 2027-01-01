@@ -15,7 +15,7 @@
     </script>
     
     <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
-    <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+    <link rel="shortcut icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="canonical" href="https://www.scshelp.in/contact">
     <meta name="robots" content="index, follow">
@@ -91,7 +91,11 @@
     <main class="max-w-5xl mx-auto px-4 py-10 sm:py-16">
         
         <div class="text-center mb-12">
-            <span class="inline-block bg-scs-blue/10 text-scs-blue border border-scs-blue/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3">Institutional Helpdesk Architecture</span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-700 dark:text-scs-gold text-[11px] font-black uppercase tracking-wider mb-3">
+                <i class="fas fa-champagne-glasses"></i>
+                <span id="nyBadge">Happy New Year 2027 &bull; Desk Open</span>
+            </div>
+            <span class="block text-xs font-bold text-scs-blue uppercase tracking-widest mb-2">Institutional Helpdesk Architecture</span>
             <h1 id="pageTitle" class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Contact & Escalation Hierarchy</h1>
             <p id="pageSub" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">Comprehensive directory of specialized communication channels and operational desks</p>
             <div class="w-16 h-1 bg-scs-blue mx-auto rounded-full mt-4"></div>
@@ -249,7 +253,7 @@
                 📍 Central Administrative HQ: 8/274 Mukta Prasad Colony, Bikaner, Rajasthan (334004)<br>
                 📧 Primary: support@scshelp.in (CC: scshelp.in@gmail.com) | 📞 +91 89555 80536
             </div>
-            <div class="text-[11px] text-slate-400 dark:text-slate-600">&copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.</div>
+            <div class="text-[11px] text-slate-400 dark:text-slate-600">&copy; 2027 Smart Consumer Solution (SCS-HELP). All Rights Reserved.</div>
         </div>
     </footer>
 
@@ -294,6 +298,7 @@
         var langData = {
             hi: {
                 backHome: "मुख्य पृष्ठ",
+                nyBadge: "नव वर्ष 2027 की शुभकामनाएं • डेस्क चालू",
                 pageTitle: "संपर्क एवं एस्केलेशन पदानुक्रम",
                 pageSub: "विभागीय संचार माध्यमों एवं प्रशासनिक डेस्क की विस्तृत निर्देशिका",
                 hierHead: '<i class="fas fa-sitemap text-scs-blue"></i> विभागीय ईमेल चैनल एवं कार्यक्षेत्र',
@@ -312,6 +317,7 @@
             },
             en: {
                 backHome: "Back to Home",
+                nyBadge: "Happy New Year 2027 • Desk Open",
                 pageTitle: "Contact & Escalation Hierarchy",
                 pageSub: "Comprehensive directory of specialized communication channels and operational desks",
                 hierHead: '<i class="fas fa-sitemap text-scs-blue"></i> Departmental Email Channels & Scope of Work',
@@ -334,6 +340,7 @@
             currentLang = (currentLang === "en") ? "hi" : "en";
             var d = langData[currentLang];
             document.getElementById("backHome").innerText = d.backHome;
+            document.getElementById("nyBadge").innerText = d.nyBadge;
             document.getElementById("pageTitle").innerText = d.pageTitle;
             document.getElementById("pageSub").innerText = d.pageSub;
             document.getElementById("hierHead").innerHTML = d.hierHead;
