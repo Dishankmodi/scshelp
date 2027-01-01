@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting — Smart Consumer Solution (SCS-HELP)</title>
+  <title>Happy New Year 2027 — Redirecting | Smart Consumer Solution (SCS-HELP)</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EELG8D4GK"></script>
@@ -18,13 +18,104 @@
   <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
   <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png" />
 
-  <meta http-equiv="refresh" content="0; url=https://www.scshelp.in/" />
+  <meta http-equiv="refresh" content="2; url=https://www.scshelp.in/" />
   <link rel="canonical" href="https://www.scshelp.in/" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #030712;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      width: 100%;
+      padding: 2rem;
+      border-radius: 1.5rem;
+      background: rgba(11, 19, 41, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    a {
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: fall 2.6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+
   <script>
-    window.location.replace("https://www.scshelp.in/");
+    setTimeout(function () {
+      window.location.replace("https://www.scshelp.in/");
+    }, 1500);
   </script>
 </head>
 <body>
-  <p>Redirecting to <a href="https://www.scshelp.in/">Smart Consumer Solution (SCS-HELP)</a>...</p>
+  <div class="card">
+    <div class="badge">🎉 Happy New Year 2027</div>
+    <h1>Redirecting to SCS-HELP...</h1>
+    <p>Taking you to <a href="https://www.scshelp.in/">Smart Consumer Solution (SCS-HELP)</a>.</p>
+  </div>
+
+  <script>
+    var colors = ["#fbbf24", "#10b981", "#38bdf8", "#f472b6", "#a78bfa"];
+    for (var i = 0; i < 24; i++) {
+      var dot = document.createElement("span");
+      dot.className = "confetti";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.backgroundColor = colors[i % colors.length];
+      dot.style.animationDelay = Math.random() * 2 + "s";
+      dot.style.animationDuration = (2 + Math.random() * 1.5) + "s";
+      document.body.appendChild(dot);
+    }
+  </script>
 </body>
 </html>
