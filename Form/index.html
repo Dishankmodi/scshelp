@@ -15,7 +15,7 @@
     </script>
     
     <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
-    <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+    <link rel="shortcut icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
     <link rel="canonical" href="https://www.scshelp.in/Form">
     <meta name="robots" content="index, follow">
@@ -81,7 +81,11 @@
             </div>
 
             <div class="space-y-2">
-                <span class="inline-block bg-scs-blue/10 text-scs-blue border border-scs-blue/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-700 dark:text-scs-gold text-[11px] font-black uppercase tracking-wider mb-1">
+                    <i class="fas fa-champagne-glasses"></i>
+                    <span id="nyBadge">Happy New Year 2027 &bull; Intake Open</span>
+                </div>
+                <span class="block text-xs font-bold text-scs-blue uppercase tracking-widest">
                     Official Digital Intake Terminal
                 </span>
                 <h1 id="pageTitle" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -202,7 +206,7 @@
             </div>
 
             <div class="text-[11px] text-slate-400 dark:text-slate-600">
-                &copy; 2026 Smart Consumer Solution (SCS-HELP). All Rights Reserved.
+                &copy; 2027 Smart Consumer Solution (SCS-HELP). All Rights Reserved.
             </div>
         </div>
     </footer>
@@ -241,6 +245,7 @@
         var langData = {
             hi: {
                 backHome: "मुख्य पृष्ठ",
+                nyBadge: "नव वर्ष 2027 की शुभकामनाएं • फॉर्म चालू",
                 pageTitle: "उपभोक्ता शिकायत ऑनलाइन दर्ज करें",
                 pageSub: "अपनी शिकायत का पूरा विवरण जमा करने के लिए नीचे दिए गए बटन पर क्लिक करें। प्रारंभिक केस परीक्षण 100% निशुल्क है।",
                 btnFormText: "शिकायत फॉर्म भरें",
@@ -258,6 +263,7 @@
             },
             en: {
                 backHome: "Back to Home",
+                nyBadge: "Happy New Year 2027 • Intake Open",
                 pageTitle: "File Consumer Complaint Online",
                 pageSub: "Click the button below to complete your grievance dossier. Preliminary legal evaluation and case diagnostic is 100% free of charge.",
                 btnFormText: "Fill Complaint Form",
@@ -279,6 +285,7 @@
             currentLang = (currentLang === "en") ? "hi" : "en";
             var d = langData[currentLang];
             document.getElementById("backHome").innerText = d.backHome;
+            document.getElementById("nyBadge").innerText = d.nyBadge;
             document.getElementById("pageTitle").innerText = d.pageTitle;
             document.getElementById("pageSub").innerText = d.pageSub;
             document.getElementById("btnFormText").innerText = d.btnFormText;
