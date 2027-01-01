@@ -175,8 +175,8 @@
     </aside>
 
     <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-gradient-to-r from-scs-blue via-indigo-600 to-scs-green text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-md">
-        🎉 Happy New Year 2027! &bull; 100% FREE Initial Case Diagnostic & Dispute Evaluation &bull; National Consumer Rights Day (24 Dec 2027)
+    <div id="topAnnouncement" class="bg-gradient-to-r from-scs-blue via-indigo-600 to-scs-green text-white text-xs sm:text-sm py-2 px-4 text-center font-bold tracking-wide shadow-md">
+        🎉 Happy New Year 2027! &bull; 100% FREE Initial Case Diagnostic & Dispute Evaluation
     </div>
 
     <!-- TOP CONTROL BAR -->
@@ -225,7 +225,7 @@
         <div class="max-w-3xl mx-auto px-4 mb-5">
             <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-700 dark:text-scs-gold text-xs font-black uppercase tracking-wider shadow-sm">
                 <i class="fas fa-champagne-glasses"></i>
-                <span id="nyBadgeText">Welcome 2027 &bull; New Year Consumer Awareness Edition</span>
+                <span id="nyBadgeText">Happy New Year 2027 &bull; Consumer Awareness Edition</span>
             </div>
         </div>
 
@@ -238,38 +238,17 @@
             <p id="subtitleText" class="text-xs sm:text-sm font-extrabold text-scs-blue uppercase tracking-widest mb-4">Consumer Dispute Redressal & Legal Drafting Desk</p>
             <p id="heroDesc" class="text-slate-600 dark:text-slate-300 text-xs sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.</p>
 
-            <!-- NATIONAL CONSUMER DAY COUNTDOWN (24 Dec 2027 00:00:00 IST) -->
-            <div id="ncdCountdownBox" class="relative overflow-hidden max-w-3xl mx-auto mb-8 bg-slate-900 text-white rounded-3xl p-5 sm:p-6 border border-slate-700 shadow-xl">
-                <div id="confettiLayer" class="hidden inset-0 absolute"></div>
-                <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span id="ncdTitle" class="text-xs sm:text-sm font-black uppercase tracking-wider text-scs-gold">
-                        <i class="fas fa-calendar-check mr-1.5"></i> National Consumer Rights Day Countdown (24 Dec 2027 IST)
-                    </span>
-                    <span id="ncdBadge" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                        LIVE NOW
+            <!-- NEW YEAR 2027 CELEBRATION CARD -->
+            <div id="newYearCelebrationBox" class="relative overflow-hidden max-w-3xl mx-auto mb-8 bg-slate-900 text-white rounded-3xl p-5 sm:p-7 border border-amber-400/40 shadow-xl">
+                <div id="confettiLayer" class="inset-0 absolute"></div>
+                <div class="relative z-10 flex flex-wrap items-center justify-center gap-2 mb-2">
+                    <span class="text-xs sm:text-sm font-black uppercase tracking-wider text-scs-gold">
+                        <i class="fas fa-sparkles mr-1.5"></i> Happy New Year 2027
                     </span>
                 </div>
-                <div id="ncdTimerGrid" class="relative z-10 grid grid-cols-4 gap-2 sm:gap-3">
-                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
-                        <div id="ncdDays" class="text-2xl sm:text-3xl font-black text-scs-gold">00</div>
-                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Days</div>
-                    </div>
-                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
-                        <div id="ncdHours" class="text-2xl sm:text-3xl font-black text-white">00</div>
-                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Hours</div>
-                    </div>
-                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
-                        <div id="ncdMinutes" class="text-2xl sm:text-3xl font-black text-sky-400">00</div>
-                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Minutes</div>
-                    </div>
-                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3">
-                        <div id="ncdSeconds" class="text-2xl sm:text-3xl font-black text-emerald-400">00</div>
-                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Seconds</div>
-                    </div>
-                </div>
-                <div id="ncdCelebration" class="relative z-10 hidden mt-3 text-sm sm:text-base font-black text-emerald-400">
-                    00 : 00 : 00 — Happy National Consumer Rights Day 2027!
-                </div>
+                <p id="nyCardMsg" class="relative z-10 text-sm sm:text-base font-bold text-emerald-300">
+                    Wishing you transparent resolutions, strong consumer rights, and a smooth 2027.
+                </p>
             </div>
 
             <!-- Action Gateway Buttons -->
@@ -444,7 +423,7 @@
         </div>
     </footer>
 
-    <!-- SCRIPT WITH BULLETPROOF REDIRECTION & NCD COUNTDOWN -->
+    <!-- SCRIPT WITH BULLETPROOF REDIRECTION & NEW YEAR CELEBRATION -->
     <script>
         window.addEventListener("load", function () {
             var loader = document.getElementById("pageLoader");
@@ -476,7 +455,6 @@
             var layer = document.getElementById("confettiLayer");
             if (!layer || layer.dataset.spawned === "true") return;
             layer.dataset.spawned = "true";
-            layer.classList.remove("hidden");
             var colors = ["#fbbf24", "#10b981", "#38bdf8", "#f472b6", "#a78bfa"];
             for (var i = 0; i < 24; i++) {
                 var piece = document.createElement("span");
@@ -488,44 +466,7 @@
                 layer.appendChild(piece);
             }
         }
-
-        function updateNCDCountdown() {
-            var target = new Date("2027-12-24T00:00:00+05:30").getTime();
-            var now = Date.now();
-            var diff = target - now;
-
-            var daysEl = document.getElementById("ncdDays");
-            var hoursEl = document.getElementById("ncdHours");
-            var minsEl = document.getElementById("ncdMinutes");
-            var secsEl = document.getElementById("ncdSeconds");
-            var badgeEl = document.getElementById("ncdBadge");
-            var celebEl = document.getElementById("ncdCelebration");
-
-            if (diff <= 0) {
-                daysEl.innerText = "00";
-                hoursEl.innerText = "00";
-                minsEl.innerText = "00";
-                secsEl.innerText = "00";
-                badgeEl.classList.remove("hidden");
-                celebEl.classList.remove("hidden");
-                spawnConfetti();
-                return;
-            }
-
-            var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-            var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-            var minutes = Math.floor((diff / (1000 * 60)) % 60);
-            var seconds = Math.floor((diff / 1000) % 60);
-
-            daysEl.innerText = String(days).padStart(2, "0");
-            hoursEl.innerText = String(hours).padStart(2, "0");
-            minsEl.innerText = String(minutes).padStart(2, "0");
-            secsEl.innerText = String(seconds).padStart(2, "0");
-            badgeEl.classList.add("hidden");
-            celebEl.classList.add("hidden");
-        }
-        updateNCDCountdown();
-        setInterval(updateNCDCountdown, 1000);
+        spawnConfetti();
 
         var currentLang = "en";
         function switchTheme() { document.getElementById("html-root").classList.toggle("dark"); }
@@ -547,8 +488,9 @@
 
         var dictionary = {
             hi: {
+                topAnnouncement: "🎉 नव वर्ष 2027 की हार्दिक शुभकामनाएं! • 100% निशुल्क प्रारंभिक केस परीक्षण एवं मूल्यांकन",
                 nyBadgeText: "नव वर्ष 2027 की हार्दिक शुभकामनाएं • उपभोक्ता जागरूकता संस्करण",
-                ncdTitle: '<i class="fas fa-calendar-check mr-1.5"></i> राष्ट्रीय उपभोक्ता अधिकार दिवस काउंटडाउन (24 Dec 2027 IST)',
+                nyCardMsg: "पारदर्शी समाधान, मजबूत उपभोक्ता अधिकार और शानदार 2027 की शुभकामनाएं।",
                 titleText: "SMART CONSUMER SOLUTION (SCS-HELP)",
                 subtitleText: "उपभोक्ता विवाद निवारण एवं कानूनी प्रारूप डेस्क",
                 heroDesc: "गलत वारंटी रिजेक्शन, अटका हुआ इन्श्योरेंस क्लेम, अनधिकृत बैंकिंग कटौती अथवा ई-कॉमर्स सेवा में कमी से परेशान हैं? अपनी शिकायत दर्ज करें और पाएं कस्टमाइज्ड कानूनी ड्राफ्टिंग व कॉर्पोरेट एस्केलेशन सहयोग।",
@@ -589,8 +531,9 @@
                 faqA4: "प्रारंभिक केस परीक्षण 100% निशुल्क है। इसके बाद मामले की जटिलता और विवादित राशि के आधार पर आपसी सहमति से पारदर्शी रूप से सेवा शुल्क तय होता है।"
             },
             en: {
-                nyBadgeText: "Welcome 2027 • New Year Consumer Awareness Edition",
-                ncdTitle: '<i class="fas fa-calendar-check mr-1.5"></i> National Consumer Rights Day Countdown (24 Dec 2027 IST)',
+                topAnnouncement: "🎉 Happy New Year 2027! • 100% FREE Initial Case Diagnostic & Dispute Evaluation",
+                nyBadgeText: "Happy New Year 2027 • Consumer Awareness Edition",
+                nyCardMsg: "Wishing you transparent resolutions, strong consumer rights, and a smooth 2027.",
                 titleText: "SMART CONSUMER SOLUTION (SCS-HELP)",
                 subtitleText: "Consumer Dispute Redressal & Legal Drafting Desk",
                 heroDesc: "Facing unfair warranty rejection, stuck insurance claim, unauthorized banking debit, or deficient e-commerce service? File your dispute for statutory legal drafting and multi-tier corporate escalation.",
@@ -635,8 +578,9 @@
         function translateLang() {
             currentLang = (currentLang === "en") ? "hi" : "en";
             var data = dictionary[currentLang];
+            document.getElementById("topAnnouncement").innerHTML = data.topAnnouncement;
             document.getElementById("nyBadgeText").innerText = data.nyBadgeText;
-            document.getElementById("ncdTitle").innerHTML = data.ncdTitle;
+            document.getElementById("nyCardMsg").innerText = data.nyCardMsg;
             document.getElementById("titleText").innerText = data.titleText;
             document.getElementById("subtitleText").innerText = data.subtitleText;
             document.getElementById("heroDesc").innerText = data.heroDesc;
