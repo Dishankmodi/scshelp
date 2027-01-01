@@ -15,7 +15,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
-  <link rel="shortcut icon" type="image/png" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
+  <link rel="shortcut icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
   <link rel="apple-touch-icon" href="/Favicon%20Smart%20Consumer%20Solution%20SCS-HELP.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -58,8 +58,8 @@
         
         <div class="field">
           <label>Case / Ticket Reference No. *</label>
-          <input type="text" id="ticket" placeholder="e.g. SCS-F-2026-101" required>
-          <div class="error-msg" id="ticketErr">Format: SCS-E-2026-XXX or SCS-F-2026-XXX</div>
+          <input type="text" id="ticket" placeholder="e.g. SCS-F-2027-101" required>
+          <div class="error-msg" id="ticketErr">Format: SCS-E-2026/2027-XXX or SCS-F-2026/2027-XXX</div>
         </div>
 
         <div class="field">
@@ -148,7 +148,7 @@
       var mobEl = document.getElementById('mobile');
       var emEl = document.getElementById('email');
 
-      var tktPattern = /^SCS-[EF]-2026-\d{3,4}$/i;
+      var tktPattern = /^SCS-[EF]-202[67]-\d{3,4}$/i;
       var namePattern = /^[A-Za-z\s]{3,40}$/;
       var mobPattern = /^[6-9]\d{9}$/;
       var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
